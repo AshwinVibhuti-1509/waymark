@@ -12,7 +12,7 @@ import type {
   ValidationIssue,
 } from '../../contracts';
 
-/* Consistency checks on documents that already have the right shape. */
+/* Consistency checks. They assume the right shape; `validation/index.ts` checks both. */
 
 type Path = readonly (string | number)[];
 
@@ -44,7 +44,7 @@ class Issues {
   }
 }
 
-export function validateEvent(event: EventConfig, at: Path = ['event']): readonly ValidationIssue[] {
+export function checkEvent(event: EventConfig, at: Path = ['event']): readonly ValidationIssue[] {
   const issues = new Issues();
   const { venue } = event;
   const inVenue: Path = [...at, 'venue'];
@@ -138,37 +138,47 @@ export function validateEvent(event: EventConfig, at: Path = ['event']): readonl
   return issues.list;
 }
 
-export function validateProject(project: ProjectDocument): readonly ValidationIssue[] {
+export function checkProject(project: ProjectDocument): readonly ValidationIssue[] {
   const { event, plan, installed, teams } = project;
   return [
-    ...validateEvent(event),
-    ...validatePlan(plan, event, ['plan']),
+    ...checkEvent(event),
+    ...checkPlan(plan, event, ['plan']),
     ...(installed
       ? [
-          ...validateEvent(installed.event, ['installed', 'event']),
-          ...validatePlan(installed.plan, installed.event, ['installed', 'plan']),
+          ...checkEvent(installed.event, ['installed', 'event']),
+          ...checkPlan(installed.plan, installed.event, ['installed', 'plan']),
         ]
       : []),
-    ...validateTeams(teams, event),
+    ...checkTeams(teams, event),
   ];
 }
 
-export function validateTeamPass(document: TeamPassDocument): readonly ValidationIssue[] {
+export function checkTeamPass(document: TeamPassDocument): readonly ValidationIssue[] {
   // Its destination references can only be checked against the event it belongs to.
   const issues = new Issues();
   issues.unique(document.pass.team.members, ['pass', 'team', 'members']);
   return issues.list;
 }
 
-export function validatePlan(plan: SignagePlan, event: EventConfig, at: Path): readonly ValidationIssue[] {
+export function checkPlan(plan: SignagePlan, event: EventConfig, at: Path): readonly ValidationIssue[] {
   const issues = new Issues();
-  const checkpoints = new Map(event.checkpoints.map((c) => [c.id, c]));
+  const checkpointIds = new Set(event.checkpoints.map((c) => c.id));
   const destinations = new Set(event.destinations.map((d) => d.id));
-  const edges = new Map<EdgeId, NavigationEdge>(event.venue.edges.map((e) => [e.id, e]));
-  const checkpointIds = new Set(checkpoints.keys());
 
   plan.checkpointIds.forEach((id, i) => issues.reference(checkpointIds, id, [...at, 'checkpointIds', i], 'checkpoint'));
   plan.destinationIds.forEach((id, i) => issues.reference(destinations, id, [...at, 'destinationIds', i], 'destination'));
+
+  for (const i of staleOverrides(plan, event)) {
+    issues.warn('stale-override', [...at, 'overrides', i], `A manual sign change at "${plan.overrides[i]!.nodeId}" no longer fits the venue and is ignored.`);
+  }
+  return issues.list;
+}
+
+/** Positions in `plan.overrides` of entries that no longer fit the venue. */
+export function staleOverrides(plan: SignagePlan, event: EventConfig): ReadonlySet<number> {
+  const checkpoints = new Map(event.checkpoints.map((c) => [c.id, c]));
+  const destinations = new Set(event.destinations.map((d) => d.id));
+  const edges = new Map<EdgeId, NavigationEdge>(event.venue.edges.map((e) => [e.id, e]));
 
   const arrivesAt = (approach: Approach, nodeId: NodeId): boolean => {
     if (approach.kind === 'checkpoint') return checkpoints.get(approach.checkpointId)?.nodeId === nodeId;
@@ -176,6 +186,7 @@ export function validatePlan(plan: SignagePlan, event: EventConfig, at: Path): r
     return edge !== undefined && (edge.to === nodeId || (edge.from === nodeId && edge.direction === 'both'));
   };
 
+  const stale = new Set<number>();
   plan.overrides.forEach((override, i) => {
     let fits = arrivesAt(override.approach, override.nodeId);
     if (override.kind !== 'suppress-face') fits &&= destinations.has(override.destinationId);
@@ -183,14 +194,12 @@ export function validatePlan(plan: SignagePlan, event: EventConfig, at: Path): r
       const out = edges.get(override.outgoingEdgeId);
       fits &&= out !== undefined && (out.from === override.nodeId || out.to === override.nodeId);
     }
-    if (!fits) {
-      issues.warn('stale-override', [...at, 'overrides', i], `A manual sign change at "${override.nodeId}" no longer fits the venue and is ignored.`);
-    }
+    if (!fits) stale.add(i);
   });
-  return issues.list;
+  return stale;
 }
 
-function validateTeams(teams: readonly Team[], event: EventConfig): readonly ValidationIssue[] {
+function checkTeams(teams: readonly Team[], event: EventConfig): readonly ValidationIssue[] {
   const issues = new Issues();
   const destinations = new Set(event.destinations.map((d) => d.id));
   issues.unique(teams, ['teams']);

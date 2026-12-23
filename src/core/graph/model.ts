@@ -1,6 +1,7 @@
 import type {
   Activity,
   ActivityId,
+  Approach,
   Checkpoint,
   CheckpointId,
   Destination,
@@ -9,12 +10,16 @@ import type {
   EventConfig,
   Floor,
   FloorId,
+  FloorTransition,
+  HeadingDegrees,
   NavigationEdge,
   NavigationNode,
   NodeId,
+  RelativeTurn,
   Result,
 } from '../../contracts';
-import { validateEvent } from '../validation/semantics';
+import { validateEvent } from '../validation';
+import { edgeHeadings, relativeTurn, type EdgeHeadings } from './geometry';
 
 declare const validated: unique symbol;
 
@@ -76,6 +81,63 @@ export function buildVenueModel(event: EventConfig): Result<VenueModel> {
 export function changesLevel(model: VenueModel, edge: NavigationEdge): boolean {
   const levelOf = (id: NodeId) => model.floors.get(model.nodes.get(id)!.floorId)!.level;
   return levelOf(edge.from) !== levelOf(edge.to);
+}
+
+/** Headings for walking `edge` from `startNodeId` to its other end. */
+export function headingsAlong(model: VenueModel, edge: NavigationEdge, startNodeId: NodeId): EdgeHeadings {
+  const from = model.nodes.get(edge.from)!;
+  const to = model.nodes.get(edge.to)!;
+  return edgeHeadings(edge, from, to, startNodeId, changesLevel(model, edge));
+}
+
+/** The way a visitor faces at `nodeId` after this approach, or null if unknown. */
+export function facingAfter(model: VenueModel, nodeId: NodeId, approach: Approach): HeadingDegrees | null {
+  if (approach.kind === 'checkpoint') return model.checkpoints.get(approach.checkpointId)!.facing;
+  const edge = model.edges.get(approach.edgeId)!;
+  return headingsAlong(model, edge, edge.to === nodeId ? edge.from : edge.to).arrival;
+}
+
+/**
+ * The ways on that a visitor sees: open, permitted, and not straight back the way they
+ * came. Step-free status is irrelevant here, since stairs are visible to everyone.
+ */
+export function onwardOptions(model: VenueModel, nodeId: NodeId, approach: Approach): readonly Connection[] {
+  return model.outgoing.get(nodeId)!.filter(
+    ({ edge }) =>
+      edge.availability.status === 'open' && !(approach.kind === 'edge' && approach.edgeId === edge.id),
+  );
+}
+
+export interface Movement {
+  readonly turn: RelativeTurn | null;
+  readonly heading: HeadingDegrees | null;
+  readonly transition: FloorTransition | null;
+}
+
+/** What to tell a visitor at `nodeId`, facing `facing`, who should leave along `edge`. */
+export function movement(
+  model: VenueModel,
+  nodeId: NodeId,
+  facing: HeadingDegrees | null,
+  edge: NavigationEdge,
+): Movement {
+  const toNodeId = edge.from === nodeId ? edge.to : edge.from;
+  const fromFloor = model.floors.get(model.nodes.get(nodeId)!.floorId)!;
+  const toFloor = model.floors.get(model.nodes.get(toNodeId)!.floorId)!;
+  const heading = headingsAlong(model, edge, nodeId).departure;
+  return {
+    turn: facing !== null && heading !== null ? relativeTurn(facing, heading) : null,
+    heading,
+    transition:
+      fromFloor.level === toFloor.level
+        ? null
+        : {
+            fromFloorId: fromFloor.id,
+            toFloorId: toFloor.id,
+            change: toFloor.level > fromFloor.level ? 'up' : 'down',
+            by: edge.kind,
+          },
+  };
 }
 
 function byId<K extends string, T extends { readonly id: K }>(items: readonly T[]): Map<K, T> {

@@ -6,6 +6,6 @@ export default defineConfig({
   server: { port: 5173, strictPort: false },
   test: {
     environment: 'node',
-    include: ['src/**/*.test.{ts,tsx}', 'tests/unit/**/*.test.ts', 'tests/integration/**/*.test.ts'],
+    include: ['examples/**/*.test.ts', 'src/**/*.test.{ts,tsx}', 'tests/unit/**/*.test.ts', 'tests/integration/**/*.test.ts'],
   },
 });

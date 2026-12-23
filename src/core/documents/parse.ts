@@ -10,22 +10,20 @@ import {
   type ValidationIssue,
   type WaymarkDocument,
 } from '../../contracts';
-import { projectSchema, publishedEventSchema, teamPassSchema } from '../validation/schema';
-import { validateEvent, validateProject, validateTeamPass } from '../validation/semantics';
-
-const MAX_REPORTED_SHAPE_ISSUES = 50;
+import { projectSchema, publishedEventSchema, shapeIssues, teamPassSchema } from '../validation/schema';
+import { checkEvent, checkProject, checkTeamPass } from '../validation/semantics';
 
 /** The only ways to turn outside text into a document. */
 export function parseProject(text: string): ParseResult<ProjectDocument> {
-  return parse(text, 'waymark.project', projectSchema, validateProject);
+  return parse(text, 'waymark.project', projectSchema, checkProject);
 }
 
 export function parsePublishedEvent(text: string): ParseResult<PublishedEventDocument> {
-  return parse(text, 'waymark.event', publishedEventSchema, (document) => validateEvent(document.event));
+  return parse(text, 'waymark.event', publishedEventSchema, (document) => checkEvent(document.event));
 }
 
 export function parseTeamPass(text: string): ParseResult<TeamPassDocument> {
-  return parse(text, 'waymark.team-pass', teamPassSchema, validateTeamPass);
+  return parse(text, 'waymark.team-pass', teamPassSchema, checkTeamPass);
 }
 
 function parse<D extends WaymarkDocument>(
@@ -49,19 +47,10 @@ function parse<D extends WaymarkDocument>(
     return failure('unsupported-version', ['schemaVersion'], 'This file was made by an unsupported version of WAYMARK.');
   }
 
-  const shape = schema.safeParse(data);
-  if (!shape.success) {
-    return {
-      ok: false,
-      issues: shape.error.issues.slice(0, MAX_REPORTED_SHAPE_ISSUES).map((issue) => ({
-        code: 'invalid-shape',
-        severity: 'error',
-        path: issue.path.map((key) => (typeof key === 'symbol' ? String(key) : key)),
-        message: issue.message,
-      })),
-    };
-  }
-  return { ok: true, document: shape.data, issues: validate(shape.data) };
+  const malformed = shapeIssues(schema, data);
+  if (malformed.length > 0) return { ok: false, issues: malformed };
+  const document = data as D;
+  return { ok: true, document, issues: validate(document) };
 }
 
 function failure(code: ValidationCode, path: readonly string[], message: string) {

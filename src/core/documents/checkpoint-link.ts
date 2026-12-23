@@ -7,7 +7,7 @@ import { ID_PATTERN, LIMITS, type CheckpointId, type EventId } from '../../contr
  * nothing about the person scanning it.
  */
 export function checkpointLink(appUrl: string, eventId: EventId, checkpointId: CheckpointId): string {
-  return `${appUrl.replace(/#.*$/, '')}#/go/${eventId}/at/${checkpointId}`;
+  return `${appUrl.replace(/[?#].*$/, '')}#/go/${eventId}/at/${checkpointId}`;
 }
 
 export interface CheckpointTarget {

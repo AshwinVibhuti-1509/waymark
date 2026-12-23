@@ -5,5 +5,5 @@
     "types": []
   },
   "include": ["src/contracts", "src/core"],
-  "exclude": ["**/*.test.ts"]
+  "exclude": ["**/*.test.ts", "**/__tests__"]
 }

@@ -1,0 +1,413 @@
+{
+  "format": "waymark.project",
+  "schemaVersion": 1,
+  "event": {
+    "schemaVersion": 1,
+    "id": "sample-day",
+    "name": "Sample day",
+    "timeZone": "Asia/Kolkata",
+    "startsAt": "2027-02-12T09:00:00+05:30",
+    "endsAt": "2027-02-12T18:00:00+05:30",
+    "origin": {
+      "kind": "demonstration",
+      "notice": "Fictional venue used in the engine examples."
+    },
+    "venue": {
+      "schemaVersion": 1,
+      "name": "Sample hall",
+      "buildings": [
+        {
+          "id": "hall",
+          "name": "Hall"
+        }
+      ],
+      "floors": [
+        {
+          "id": "site",
+          "buildingId": null,
+          "level": 0,
+          "label": "Site"
+        },
+        {
+          "id": "ground",
+          "buildingId": "hall",
+          "level": 0,
+          "label": "Ground floor"
+        },
+        {
+          "id": "first",
+          "buildingId": "hall",
+          "level": 1,
+          "label": "First floor"
+        }
+      ],
+      "spaces": [],
+      "nodes": [
+        {
+          "id": "gate",
+          "floorId": "site",
+          "kind": "entrance",
+          "name": "Main gate",
+          "position": {
+            "x": 100,
+            "y": 400
+          }
+        },
+        {
+          "id": "courtyard",
+          "floorId": "site",
+          "kind": "waypoint",
+          "name": "Courtyard",
+          "position": {
+            "x": 300,
+            "y": 400
+          }
+        },
+        {
+          "id": "foyer",
+          "floorId": "ground",
+          "kind": "junction",
+          "name": "Foyer",
+          "position": {
+            "x": 100,
+            "y": 300
+          }
+        },
+        {
+          "id": "crossing",
+          "floorId": "ground",
+          "kind": "junction",
+          "name": "Crossing",
+          "position": {
+            "x": 200,
+            "y": 300
+          }
+        },
+        {
+          "id": "desk",
+          "floorId": "ground",
+          "kind": "room",
+          "name": "Registration desk",
+          "position": {
+            "x": 300,
+            "y": 300
+          }
+        },
+        {
+          "id": "lift-ground",
+          "floorId": "ground",
+          "kind": "landing",
+          "name": "Lift, ground floor",
+          "position": {
+            "x": 200,
+            "y": 200
+          }
+        },
+        {
+          "id": "lift-first",
+          "floorId": "first",
+          "kind": "landing",
+          "name": "Lift, first floor",
+          "position": {
+            "x": 200,
+            "y": 200
+          }
+        },
+        {
+          "id": "gallery",
+          "floorId": "first",
+          "kind": "junction",
+          "name": "Gallery",
+          "position": {
+            "x": 100,
+            "y": 200
+          }
+        },
+        {
+          "id": "lab",
+          "floorId": "first",
+          "kind": "room",
+          "name": "Lab",
+          "position": {
+            "x": 300,
+            "y": 200
+          }
+        },
+        {
+          "id": "loft",
+          "floorId": "first",
+          "kind": "room",
+          "name": "Loft",
+          "position": {
+            "x": 0,
+            "y": 200
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "gate-foyer",
+          "from": "gate",
+          "to": "foyer",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Fictional sample data"
+          },
+          "distance": 12
+        },
+        {
+          "id": "foyer-crossing",
+          "from": "foyer",
+          "to": "crossing",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Fictional sample data"
+          },
+          "distance": 10
+        },
+        {
+          "id": "crossing-desk",
+          "from": "crossing",
+          "to": "desk",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Fictional sample data"
+          },
+          "distance": 10
+        },
+        {
+          "id": "gate-courtyard",
+          "from": "gate",
+          "to": "courtyard",
+          "direction": "both",
+          "kind": "outdoor-path",
+          "cost": 25,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Fictional sample data"
+          },
+          "landmark": "the fountain"
+        },
+        {
+          "id": "courtyard-desk",
+          "from": "courtyard",
+          "to": "desk",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 20,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "unknown"
+          }
+        },
+        {
+          "id": "crossing-lift",
+          "from": "crossing",
+          "to": "lift-ground",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 8,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Fictional sample data"
+          }
+        },
+        {
+          "id": "lift",
+          "from": "lift-ground",
+          "to": "lift-first",
+          "direction": "both",
+          "kind": "lift",
+          "cost": 15,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Fictional sample data"
+          },
+          "exitHeading": {
+            "atFrom": 180,
+            "atTo": 0
+          }
+        },
+        {
+          "id": "main-stairs",
+          "from": "foyer",
+          "to": "gallery",
+          "direction": "both",
+          "kind": "stairs",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "not-step-free"
+          },
+          "exitHeading": {
+            "atFrom": 180,
+            "atTo": 0
+          }
+        },
+        {
+          "id": "gallery-lift",
+          "from": "gallery",
+          "to": "lift-first",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Fictional sample data"
+          }
+        },
+        {
+          "id": "lift-lab",
+          "from": "lift-first",
+          "to": "lab",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Fictional sample data"
+          }
+        },
+        {
+          "id": "loft-steps",
+          "from": "gallery",
+          "to": "loft",
+          "direction": "both",
+          "kind": "stairs",
+          "cost": 6,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "not-step-free"
+          }
+        }
+      ]
+    },
+    "destinations": [
+      {
+        "id": "registration",
+        "nodeId": "desk",
+        "name": "Registration",
+        "category": "registration",
+        "enabled": true
+      },
+      {
+        "id": "workshop-lab",
+        "nodeId": "lab",
+        "name": "Workshop lab",
+        "category": "workshop",
+        "enabled": true
+      },
+      {
+        "id": "reading-loft",
+        "nodeId": "loft",
+        "name": "Reading loft",
+        "category": "other",
+        "enabled": true
+      }
+    ],
+    "activities": [
+      {
+        "id": "soldering",
+        "title": "Soldering workshop",
+        "destinationId": "workshop-lab",
+        "startsAt": "2027-02-12T11:00:00+05:30",
+        "endsAt": "2027-02-12T12:30:00+05:30",
+        "status": "scheduled"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp-gate",
+        "nodeId": "gate",
+        "name": "Main gate",
+        "facing": 0
+      },
+      {
+        "id": "cp-desk",
+        "nodeId": "desk",
+        "name": "Registration desk",
+        "facing": 270
+      }
+    ],
+    "notices": []
+  },
+  "plan": {
+    "checkpointIds": [
+      "cp-gate",
+      "cp-desk"
+    ],
+    "destinationIds": [
+      "registration",
+      "workshop-lab",
+      "reading-loft"
+    ],
+    "profiles": [
+      "standard",
+      "step-free"
+    ],
+    "overrides": []
+  },
+  "installed": null,
+  "publication": {
+    "status": "unpublished"
+  },
+  "teams": [
+    {
+      "id": "team-lantern",
+      "name": "Lantern",
+      "workspaceId": "workshop-lab",
+      "members": [
+        {
+          "id": "member-ada",
+          "displayName": "Ada Example",
+          "role": "Hardware",
+          "fictional": true
+        }
+      ],
+      "meetingPoint": {
+        "destinationId": "registration",
+        "setAt": "2027-02-12T09:30:00+05:30",
+        "note": "By the notice board"
+      }
+    }
+  ]
+}

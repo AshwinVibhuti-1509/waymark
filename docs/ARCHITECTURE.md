@@ -35,6 +35,7 @@ returns is computed and is never saved. A stored result could disagree with the 
 | `core/signage` | Sign compiler | contracts, graph, routing |
 | `core/coverage` | Modeled visitor walk | contracts, graph, signage |
 | `core/disruption` | Venue changes, before and after | contracts and the engine modules above |
+| `core/explain` | Failures as plain sentences | contracts, graph |
 | `services` | Storage behind `WaymarkDataService` | contracts, core |
 | `organizer`, `attendee`, `components` | Studio, Go, shared interface parts | contracts, core, services, demo |
 | `app` | Entry point and hash routes | all of the above |
@@ -89,9 +90,24 @@ team access, unguessable credentials, expiry of meeting points, and the owner's 
 | Hash routes | No server rewrites | `#` in links |
 | Drafts with errors can be opened | Organizers can save unfinished work | Callers must check `issues` |
 
+## Algorithms
+
+Routing is Dijkstra's algorithm run backwards from the destination, so one search serves
+every starting point. Cost and edge count form one integer key, which makes "cheapest, then
+fewest edges" exact; the smaller edge id settles what is left. All routes to a destination
+therefore form a tree, and the compiler stops following a journey once it meets a point that
+an earlier one has handled.
+
+Measured on the development laptop with random venues at the full limits (2,000 nodes, 5,000
+connections, 60,000 journeys): about 3 s to compile, 1 s to check coverage, 6 s to compare a
+closure. `src/core/__tests__/limits.test.ts` prints the figures for the machine it runs on.
+
 ## Limits of the approach
 
 The map is only as true as the organizer's data. The visitor model checks that directions
 are complete, not that people will notice or follow them. Costs are weights, not distances.
 Step-free status is what the organizer confirmed, not a certification. Do not use WAYMARK
 for evacuation or life-safety.
+
+The disruption comparison identifies floors by id, so renaming a floor does not mark the signs
+that print its name as outdated. Instructions are in English only.

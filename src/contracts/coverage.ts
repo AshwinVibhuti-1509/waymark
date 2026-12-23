@@ -46,7 +46,10 @@ export type NavigationFailure =
       readonly cause: 'closed' | 'wrong-way' | 'not-confirmed-step-free';
     }
   | { readonly code: 'dead-end'; readonly nodeId: NodeId }
-  | { readonly code: 'destination-disabled' };
+  | { readonly code: 'destination-disabled' }
+  /** The query names something this event does not contain. */
+  | { readonly code: 'unknown-checkpoint' }
+  | { readonly code: 'unknown-destination' };
 
 export type WalkOutcome =
   | { readonly status: 'arrived' }
