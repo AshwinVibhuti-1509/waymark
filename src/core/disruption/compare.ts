@@ -46,10 +46,9 @@ function printedLines(face: SignFace): ReadonlyMap<DestinationId, string> {
   return new Map([...lines].map(([id, shown]) => [id, shown.sort().join('\n')]));
 }
 
-function printedArrow({ turn, heading, transition, outgoingEdgeId }: SignDirection): unknown {
+/** null if the sign shows no arrow, which happens only between nodes drawn at one point. */
+function printedArrow({ turn, heading, transition }: SignDirection): unknown {
   if (transition) return [transition.by, transition.change, transition.toFloorId];
   if (turn !== null) return turn;
-  if (heading !== null) return Math.round(heading) % 360;
-  // Nothing describes the way except the connection itself.
-  return ['edge', outgoingEdgeId];
+  return heading === null ? null : Math.round(heading) % 360;
 }

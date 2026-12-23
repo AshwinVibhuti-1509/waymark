@@ -30,6 +30,7 @@ If `examples/outputs.json` differs, the engine's answers changed. Record new one
 ## Merge the engine into main (Codex, once authorized)
 
 - [ ] `git merge wm-engine` on `main`, then `npm.cmd ci` and `npm.cmd run verify`
+- [ ] `AI_DISCLOSURE.md` conflicts when several branches append a row: keep every row
 - [ ] Replace the text in `src/app/App.tsx` that says routing and signage do not exist
 
 ## Antigravity
@@ -41,7 +42,7 @@ If `examples/outputs.json` differs, the engine's answers changed. Record new one
 - [ ] `turn: null`, `not-measured` and unknown step-free status each have a visible treatment
 - [ ] The demonstration notice shows in both modes
 
-## Gemini
+## Gemini, branch `wm-01d/deliverables`
 
 - [ ] `demoProject` in `src/demo/index.ts` returns the project's text
 - [ ] The conformance suite passes on the project file

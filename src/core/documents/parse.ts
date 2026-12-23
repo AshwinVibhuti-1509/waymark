@@ -32,7 +32,7 @@ function parse<D extends WaymarkDocument>(
   schema: z.ZodType<D>,
   validate: (document: D) => readonly ValidationIssue[],
 ): ParseResult<D> {
-  if (text.length > LIMITS.documentBytes) return failure('too-large', [], 'The file is larger than 2 MB.');
+  if (exceedsUtf8(text, LIMITS.documentBytes)) return failure('too-large', [], 'The file is larger than 2 MB.');
 
   let data: unknown;
   try {
@@ -51,6 +51,18 @@ function parse<D extends WaymarkDocument>(
   if (malformed.length > 0) return { ok: false, issues: malformed };
   const document = data as D;
   return { ok: true, document, issues: validate(document) };
+}
+
+/** Whether the text takes more than `limit` bytes as UTF-8. Core has no TextEncoder. */
+function exceedsUtf8(text: string, limit: number): boolean {
+  if (text.length > limit) return true;
+  if (text.length * 3 <= limit) return false;
+  let bytes = 0;
+  for (const character of text) {
+    const code = character.codePointAt(0)!;
+    bytes += code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
+  }
+  return bytes > limit;
 }
 
 function failure(code: ValidationCode, path: readonly string[], message: string) {

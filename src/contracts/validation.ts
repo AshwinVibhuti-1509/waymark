@@ -1,6 +1,6 @@
 /** Hard limits, checked before any computation. */
 export const LIMITS = {
-  /** Check File.size against this before reading; the parser checks the text length too. */
+  /** As UTF-8. Check File.size against this before reading; the parser checks again. */
   documentBytes: 2_000_000,
   idLength: 64,
   nameLength: 120,
