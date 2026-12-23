@@ -1,8 +1,8 @@
 node_modules/
-dist/
-coverage/
-test-results/
-playwright-report/
+/dist/
+/coverage/
+/test-results/
+/playwright-report/
 .vercel/
 .env
 .env.*
