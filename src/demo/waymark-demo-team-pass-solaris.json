@@ -1,0 +1,37 @@
+{
+  "format": "waymark.team-pass",
+  "schemaVersion": 1,
+  "pass": {
+    "eventId": "kinetica-2027",
+    "team": {
+      "id": "team-solaris-grid",
+      "name": "Solaris Grid",
+      "workspaceId": "dest-pod-alpha",
+      "members": [
+        {
+          "id": "mem-sol-1",
+          "displayName": "Nadia Varma",
+          "role": "Systems Lead",
+          "fictional": true
+        },
+        {
+          "id": "mem-sol-2",
+          "displayName": "Rohan Kulkarni",
+          "role": "Firmware Engineer",
+          "fictional": true
+        },
+        {
+          "id": "mem-sol-3",
+          "displayName": "Tessa Lin",
+          "role": "UX Designer",
+          "fictional": true
+        }
+      ],
+      "meetingPoint": {
+        "destinationId": "dest-cafeteria",
+        "setAt": "2027-02-12T12:15:00+05:30",
+        "note": "Meeting near the espresso counter before the 13:00 Edge AI workshop."
+      }
+    }
+  }
+}

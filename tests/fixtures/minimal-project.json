@@ -1,0 +1,78 @@
+{
+  "format": "waymark.project",
+  "schemaVersion": 1,
+  "event": {
+    "schemaVersion": 1,
+    "id": "smoke-test",
+    "name": "Smoke test venue",
+    "timeZone": "Asia/Kolkata",
+    "startsAt": "2027-02-12T09:00:00+05:30",
+    "endsAt": "2027-02-12T18:00:00+05:30",
+    "origin": { "kind": "demonstration", "notice": "Fictional venue for automated tests." },
+    "venue": {
+      "schemaVersion": 1,
+      "name": "Test hall",
+      "buildings": [{ "id": "hall", "name": "Hall" }],
+      "floors": [
+        { "id": "site", "buildingId": null, "level": 0, "label": "Site" },
+        { "id": "hall-0", "buildingId": "hall", "level": 0, "label": "Ground floor" },
+        { "id": "hall-1", "buildingId": "hall", "level": 1, "label": "First floor" }
+      ],
+      "spaces": [],
+      "nodes": [
+        { "id": "gate", "floorId": "site", "kind": "entrance", "name": "Gate", "position": { "x": 100, "y": 300 } },
+        { "id": "foyer", "floorId": "hall-0", "kind": "junction", "name": "Foyer", "position": { "x": 100, "y": 200 } },
+        { "id": "desk", "floorId": "hall-0", "kind": "room", "name": "Desk", "position": { "x": 200, "y": 200 } },
+        { "id": "upper-landing", "floorId": "hall-1", "kind": "landing", "name": "Upper landing", "position": { "x": 100, "y": 200 } }
+      ],
+      "edges": [
+        {
+          "id": "gate-foyer", "from": "gate", "to": "foyer", "direction": "both", "kind": "doorway", "cost": 10,
+          "availability": { "status": "open" },
+          "stepFree": { "status": "confirmed", "basis": "Fictional test data" }
+        },
+        {
+          "id": "foyer-desk", "from": "foyer", "to": "desk", "direction": "both", "kind": "corridor", "cost": 10,
+          "availability": { "status": "open" },
+          "stepFree": { "status": "unknown" }
+        },
+        {
+          "id": "foyer-stairs", "from": "foyer", "to": "upper-landing", "direction": "both", "kind": "stairs", "cost": 20,
+          "availability": { "status": "open" },
+          "stepFree": { "status": "not-step-free" },
+          "exitHeading": { "atFrom": 180, "atTo": 0 }
+        }
+      ]
+    },
+    "destinations": [
+      { "id": "registration", "nodeId": "desk", "name": "Registration", "category": "registration", "enabled": true },
+      { "id": "workspace-a", "nodeId": "upper-landing", "name": "Workspace A", "category": "workspace", "enabled": true }
+    ],
+    "activities": [
+      {
+        "id": "check-in", "title": "Check-in", "destinationId": "registration", "status": "scheduled",
+        "startsAt": "2027-02-12T09:00:00+05:30", "endsAt": "2027-02-12T10:00:00+05:30"
+      }
+    ],
+    "checkpoints": [{ "id": "cp-gate", "nodeId": "gate", "name": "Main gate", "facing": 0 }],
+    "notices": []
+  },
+  "plan": {
+    "checkpointIds": ["cp-gate"],
+    "destinationIds": ["registration", "workspace-a"],
+    "profiles": ["standard"],
+    "overrides": []
+  },
+  "installed": null,
+  "publication": { "status": "unpublished" },
+  "teams": [
+    {
+      "id": "team-one", "name": "Team One", "workspaceId": "workspace-a", "meetingPoint": null,
+      "members": [{ "id": "member-one", "displayName": "Test Person One", "fictional": true }]
+    },
+    {
+      "id": "team-two", "name": "Team Two", "workspaceId": null, "meetingPoint": null,
+      "members": [{ "id": "member-two", "displayName": "Test Person Two", "fictional": true }]
+    }
+  ]
+}

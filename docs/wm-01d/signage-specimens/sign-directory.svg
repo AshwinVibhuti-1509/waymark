@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594 840" width="594" height="840">
+  <!-- A2/A1 Scaled Portrait Directory (2:sqrt(2) ISO ratio) -->
+  <rect width="594" height="840" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="594" height="120" fill="#111111"/>
+  <text x="36" y="44" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#F59E0B">KINETICA 2027 · BUILDING DIRECTORY</text>
+  <text x="36" y="90" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF">East Foundry</text>
+
+  <!-- Level 1 Block -->
+  <g transform="translate(36, 152)">
+    <rect x="0" y="0" width="84" height="44" fill="#111111"/>
+    <text x="42" y="30" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">L1</text>
+    <text x="104" y="28" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">LEVEL 1 — CONCOURSE &amp; WORKSPACES</text>
+    <line x1="0" y1="56" x2="522" y2="56" stroke="#111111" stroke-width="2"/>
+    <text x="104" y="92" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">Mentor Lounge</text>
+    <text x="522" y="92" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#0284C7">Main Lift · Step-Free</text>
+    <text x="104" y="130" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">Team Pod Alpha / Beta / Gamma</text>
+    <text x="522" y="130" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#0284C7">Main Lift · Step-Free</text>
+    <text x="104" y="168" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">Skybridge to North Hall L1</text>
+    <text x="522" y="168" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#52525B">Workshops Alpha &amp; Beta</text>
+  </g>
+
+  <!-- Level 0 Block -->
+  <g transform="translate(36, 376)">
+    <rect x="0" y="0" width="84" height="44" fill="#F59E0B"/>
+    <text x="42" y="30" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#111111">G</text>
+    <text x="104" y="28" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">GROUND FLOOR (YOU ARE HERE)</text>
+    <line x1="0" y1="56" x2="522" y2="56" stroke="#111111" stroke-width="2"/>
+    <text x="104" y="92" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">Hack Arena</text>
+    <text x="522" y="92" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#0284C7">Straight Ahead</text>
+    <text x="104" y="130" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">Team Pod Delta</text>
+    <text x="522" y="130" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#0284C7">East Central Spine</text>
+    <text x="104" y="168" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111">East Main Lift &amp; Stairs</text>
+    <text x="522" y="168" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#52525B">South Corridor</text>
+  </g>
+
+  <!-- Reserved QR Block -->
+  <g transform="translate(36, 608)">
+    <rect x="0" y="0" width="150" height="150" fill="#F4F4F5" stroke="#111111" stroke-width="2" stroke-dasharray="8,5"/>
+    <text x="75" y="68" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#111111">RESERVED QR</text>
+    <text x="75" y="86" text-anchor="middle" font-family="monospace" font-size="10" fill="#52525B">cp-east-foyer</text>
+    <text x="174" y="34" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">Need step-by-step directions?</text>
+    <text x="174" y="62" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#52525B">Scan the checkpoint code when printed by</text>
+    <text x="174" y="82" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#52525B">WAYMARK Studio to launch WAYMARK Go.</text>
+    <text x="174" y="122" font-family="monospace" font-size="12" fill="#3F3F46">Accessibility Help: North Hall Ground Floor</text>
+  </g>
+
+  <rect x="0" y="790" width="594" height="50" fill="#F4F4F5"/>
+  <text x="36" y="820" font-family="monospace" font-size="12" fill="#3F3F46">BUILDING DIRECTORY · PRINT AT A1 (594 × 841 mm) OR A2 (420 × 594 mm)</text>
+</svg>

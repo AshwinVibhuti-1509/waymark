@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 594" width="840" height="594">
+  <!-- A3 Landscape (420 x 297 mm @ 2px/mm) -->
+  <rect width="840" height="594" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="840" height="84" fill="#111111"/>
+  <text x="36" y="38" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#F59E0B">KINETICA 2027 · WAYMARK DIRECTIONAL</text>
+  <text x="36" y="64" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">NORTH-EAST LINK JUNCTION · GROUND FLOOR</text>
+  <text x="804" y="54" text-anchor="end" font-family="monospace" font-size="13" fill="#A1A1AA">FACE: n-north-east-jct:edge:e-atrium-ne-jct</text>
+
+  <!-- Row 1: Straight -->
+  <g transform="translate(36, 118)">
+    <rect x="0" y="0" width="88" height="88" fill="#111111"/>
+    <path d="M44 68 L44 22 M26 40 L44 22 L62 40" stroke="#FFFFFF" stroke-width="8" stroke-linecap="square" fill="none"/>
+    <text x="112" y="42" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="38" font-weight="800" fill="#111111">Hack Arena</text>
+    <text x="112" y="72" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#52525B">East Foundry · Ground Floor · Step-Free Confirmed</text>
+    <rect x="656" y="14" width="112" height="32" rx="4" fill="#0284C7"/>
+    <text x="712" y="35" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">STEP-FREE</text>
+  </g>
+  <line x1="36" y1="228" x2="804" y2="228" stroke="#E4E4E7" stroke-width="2"/>
+
+  <!-- Row 2: Left -->
+  <g transform="translate(36, 250)">
+    <rect x="0" y="0" width="88" height="88" fill="#111111"/>
+    <path d="M68 44 L22 44 M40 26 L22 44 L40 62" stroke="#FFFFFF" stroke-width="8" stroke-linecap="square" fill="none"/>
+    <text x="112" y="38" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#111111">Workshop Alpha &amp; Beta</text>
+    <text x="112" y="70" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#52525B">North Hall · Level 1 via Accessible Ramp</text>
+    <rect x="656" y="14" width="112" height="32" rx="4" fill="#0284C7"/>
+    <text x="712" y="35" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">STEP-FREE</text>
+  </g>
+  <line x1="36" y1="360" x2="804" y2="360" stroke="#E4E4E7" stroke-width="2"/>
+
+  <!-- Row 3: Right -->
+  <g transform="translate(36, 382)">
+    <rect x="0" y="0" width="88" height="88" fill="#111111"/>
+    <path d="M20 44 L66 44 M48 26 L66 44 L48 62" stroke="#FFFFFF" stroke-width="8" stroke-linecap="square" fill="none"/>
+    <text x="112" y="38" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#111111">Cafeteria &amp; Exhibition Hall</text>
+    <text x="112" y="70" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="#52525B">South Commons · Ground Floor via Central Plaza</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="0" y="534" width="840" height="60" fill="#F4F4F5"/>
+  <text x="36" y="569" font-family="monospace" font-size="13" fill="#3F3F46">REV 1 · SPECIMEN ONLY · A3 LANDSCAPE (420 × 297 mm) · MOUNT AT 1500 mm CENTERLINE</text>
+</svg>

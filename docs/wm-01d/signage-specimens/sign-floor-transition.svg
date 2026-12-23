@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 594" width="420" height="594">
+  <!-- A4 Portrait (210 x 297 mm @ 2px/mm) -->
+  <rect width="420" height="594" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="420" height="96" fill="#0284C7"/>
+  <text x="28" y="38" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.8" fill="#E0F2FE">FLOOR TRANSITION · STEP-FREE CONFIRMED</text>
+  <text x="28" y="74" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">EAST MAIN LIFT</text>
+
+  <text x="28" y="142" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2" fill="#52525B">GO UP TO LEVEL 1 FOR</text>
+  <line x1="28" y1="154" x2="392" y2="154" stroke="#111111" stroke-width="3"/>
+
+  <g transform="translate(28, 178)">
+    <text x="0" y="28" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#111111">Mentor Lounge</text>
+    <text x="0" y="50" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#52525B">Exit lift straight ahead, then bear left</text>
+
+    <text x="0" y="102" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#111111">Team Pods Alpha, Beta, Gamma</text>
+    <text x="0" y="124" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#52525B">Exit lift straight ahead toward East Concourse</text>
+
+    <text x="0" y="176" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#111111">Skybridge to North Hall L1</text>
+    <text x="0" y="198" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" fill="#52525B">Workshop Rooms Alpha &amp; Beta</text>
+  </g>
+
+  <rect x="28" y="424" width="364" height="90" rx="4" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="44" y="454" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#0369A1">ACCESSIBILITY BASIS</text>
+  <text x="44" y="476" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="12.5" fill="#0C4A6E">1100 mm clear door · Tactile controls · Level cab</text>
+  <text x="44" y="496" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="12.5" fill="#0C4A6E">Current landing: East Foundry Ground Floor (Level 0)</text>
+
+  <rect x="0" y="544" width="420" height="50" fill="#111111"/>
+  <text x="28" y="574" font-family="monospace" font-size="11.5" fill="#D4D4D8">NODE: n-east-lift-0 · A4 PORTRAIT (210 × 297 mm)</text>
+</svg>

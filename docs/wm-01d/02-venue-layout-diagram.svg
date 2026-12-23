@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1660" width="1240" height="1660">
+  <defs>
+    <marker id="arrow-oneway" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="1660" fill="#FFFFFF"/>
+  <!-- Header -->
+  <rect x="20" y="16" width="1200" height="72" rx="6" fill="#111827"/>
+  <text x="44" y="47" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#FFFFFF">WAYMARK — KINETICA 2027 VENUE GRAPH DIAGRAM</text>
+  <text x="44" y="70" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#D4D4D8">Veridian Civic Tech Pavilion (Fictional) · 46 Nodes · 56 Edges · 17 Destinations · 6 Checkpoints · Scale: 10 diagram units = 1.0 m (Illustrative)</text>
+
+  <g transform="translate(0, 104)">
+<rect x="20" y="0" width="1200" height="750" rx="8" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="1.5"/>
+<text x="44" y="34" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#111827">LEVEL 0 — GROUND FLOOR &amp; CENTRAL PLAZA</text>
+<text x="44" y="52" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#52525B">Shared SVG coordinate frame (0 = Up, 90 = Right). Red corridor marks Covered Link Corridor (Scenario D closure target).</text>
+<polygon points="60,60 540,60 540,320 60,320" fill="#FFFFFF" stroke="#27272A" stroke-width="2" stroke-dasharray="none"/>
+<text x="70" y="52" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4" fill="#18181B">NORTH HALL (ATRIUM &amp; AUDITORIUM)</text>
+<polygon points="660,60 1140,60 1140,560 660,560" fill="#FFFFFF" stroke="#27272A" stroke-width="2" stroke-dasharray="none"/>
+<text x="670" y="52" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4" fill="#18181B">EAST FOUNDRY (HACK ARENA &amp; WORKSPACES)</text>
+<polygon points="60,420 540,420 540,700 60,700" fill="#FFFFFF" stroke="#27272A" stroke-width="2" stroke-dasharray="none"/>
+<text x="70" y="412" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4" fill="#18181B">SOUTH COMMONS (EXHIBITION, CAFETERIA &amp; QUIET LOFT)</text>
+<polygon points="60,330 650,330 650,410 60,410" fill="#ECFDF5" fill-opacity="0.7" stroke="#6EE7B7" stroke-width="1"/>
+<polygon points="140,170 520,170 520,315 140,315" fill="#EFF6FF" fill-opacity="0.7" stroke="#93C5FD" stroke-width="1"/>
+<polygon points="70,70 250,70 250,165 70,165" fill="#EFF6FF" fill-opacity="0.7" stroke="#93C5FD" stroke-width="1"/>
+<polygon points="820,80 1120,80 1120,290 820,290" fill="#EFF6FF" fill-opacity="0.7" stroke="#93C5FD" stroke-width="1"/>
+<polygon points="70,450 260,450 260,680 70,680" fill="#EFF6FF" fill-opacity="0.7" stroke="#93C5FD" stroke-width="1"/>
+<polygon points="340,450 530,450 530,680 340,680" fill="#EFF6FF" fill-opacity="0.7" stroke="#93C5FD" stroke-width="1"/>
+<path d="M140,370 L300,370" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="5,3"/>
+<rect x="196" y="353" width="48" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="220" y="363" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#1F2937">16m</text>
+<path d="M140,370 L140,400" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="5,3"/>
+<path d="M140,400 L300,400" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="5,3"/>
+<path d="M300,370 L300,320" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="5,3"/>
+<path d="M300,370 L580,370" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="5,3"/>
+<rect x="416" y="353" width="48" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="440" y="363" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#1F2937">28m</text>
+<path d="M300,370 L300,400" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="5,3"/>
+<path d="M580,370 L660,370" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M300,400 L300,420" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M300,320 L300,220" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M300,220 L180,220" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M180,220 L180,290" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M180,290 L300,320" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M300,220 L180,120" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M180,120 L90,120 L90,400 L140,400" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="5,3" marker-end="url(#arrow-oneway)"/>
+<path d="M300,220 L300,120" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M300,220 L480,220" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M300,220 L400,120" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M480,220 L480,120" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M400,120 L480,120" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M480,220 L660,220" fill="none" stroke="#DC2626" stroke-width="3.5" />
+<rect x="546" y="203" width="48" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="570" y="213" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#B91C1C">18m</text>
+<rect x="376" y="131" width="48" height="14" rx="3" fill="#DC2626"/>
+<text x="400" y="141" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">STAIRS</text>
+<rect x="456" y="131" width="48" height="14" rx="3" fill="#0284C7"/>
+<text x="480" y="141" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">RAMP</text>
+<path d="M660,220 L760,300" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M660,370 L760,300" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M760,300 L960,200" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M760,300 L960,340" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M960,340 L960,200" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M960,340 L1060,340" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M1060,340 L1160,340" fill="none" stroke="#2563EB" stroke-width="2.4"  marker-end="url(#arrow-oneway)"/>
+<path d="M760,300 L760,460" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M760,300 L860,460" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M960,340 L860,460" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M960,340 L1060,460" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<rect x="736" y="471" width="48" height="14" rx="3" fill="#DC2626"/>
+<text x="760" y="481" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">STAIRS</text>
+<rect x="836" y="471" width="48" height="14" rx="3" fill="#0284C7"/>
+<text x="860" y="481" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">LIFT</text>
+<rect x="1036" y="471" width="48" height="14" rx="3" fill="#D97706"/>
+<text x="1060" y="481" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">LIFT</text>
+<path d="M300,420 L300,520" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M300,520 L160,560" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M300,520 L440,560" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M300,520 L300,640" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<rect x="276" y="651" width="48" height="14" rx="3" fill="#DC2626"/>
+<text x="300" y="661" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">STAIRS</text>
+<circle cx="140" cy="370" r="11" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+<circle cx="140" cy="370" r="5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="140" y="359" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Main Entrance / Exit</text>
+<circle cx="300" cy="370" r="11" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+<circle cx="300" cy="370" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="300" y="359" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">Central Plaza Hub</text>
+<circle cx="580" cy="370" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="580" y="359" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">Plaza East Junction</text>
+<circle cx="300" cy="400" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="300" y="389" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">Plaza South Walk</text>
+<circle cx="140" cy="400" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="140" y="389" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">West Garden Walk</text>
+<circle cx="1160" cy="340" r="5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1160" y="329" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">East Courtyard Exit</text>
+<circle cx="300" cy="320" r="5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="300" y="309" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">North Hall Main Doors</text>
+<circle cx="300" cy="220" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="300" y="209" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">North Atrium Hub</text>
+<circle cx="180" cy="220" r="11" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+<circle cx="180" cy="220" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="180" y="209" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Registration Desk</text>
+<circle cx="180" cy="290" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="180" y="279" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Help Desk</text>
+<circle cx="180" cy="120" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="180" y="109" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Main Auditorium</text>
+<circle cx="480" cy="220" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="480" y="209" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">North-East Link Junction</text>
+<circle cx="400" cy="120" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="400" y="109" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">North Stairs Landing (G)</text>
+<circle cx="480" cy="120" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="480" y="109" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">North Ramp Foot (G)</text>
+<circle cx="300" cy="120" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="300" y="109" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">North Restrooms</text>
+<circle cx="660" cy="220" r="5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="660" y="209" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Foundry Link Door</text>
+<circle cx="660" cy="370" r="5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="660" y="359" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Plaza Entrance</text>
+<circle cx="760" cy="300" r="11" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+<circle cx="760" cy="300" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="760" y="289" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Foundry Foyer</text>
+<circle cx="960" cy="200" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="960" y="189" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Hack Arena</text>
+<circle cx="960" cy="340" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="960" y="329" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Central Spine</text>
+<circle cx="760" cy="460" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="760" y="449" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Main Stairs (G)</text>
+<circle cx="860" cy="460" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="860" y="449" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Main Lift (G)</text>
+<circle cx="1060" cy="460" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1060" y="449" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Service Lift (G)</text>
+<circle cx="1060" cy="340" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1060" y="329" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Team Pod Delta</text>
+<circle cx="300" cy="420" r="5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="300" y="409" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">South Commons Main Entry</text>
+<circle cx="300" cy="520" r="11" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+<circle cx="300" cy="520" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="300" y="509" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">South Commons Foyer</text>
+<circle cx="160" cy="560" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="160" y="549" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Exhibition Hall</text>
+<circle cx="440" cy="560" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="440" y="549" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Cafeteria</text>
+<circle cx="300" cy="640" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="300" y="629" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">South Loft Stairs (G)</text>
+</g>
+  <g transform="translate(0, 874)">
+<rect x="20" y="0" width="1200" height="750" rx="8" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="1.5"/>
+<text x="44" y="34" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#111827">LEVEL 1 — UPPER GALLERIES, WORKSHOPS, TEAM PODS &amp; QUIET LOFT</text>
+<text x="44" y="52" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#52525B">Stacked directly above Level 0 coordinates. Quiet Loft (South Commons L1) is stairs-only (no confirmed step-free route).</text>
+<polygon points="60,60 540,60 540,320 60,320" fill="#FFFFFF" stroke="#27272A" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="70" y="52" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4" fill="#18181B">NORTH HALL (ATRIUM &amp; AUDITORIUM)</text>
+<polygon points="660,60 1140,60 1140,560 660,560" fill="#FFFFFF" stroke="#27272A" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="670" y="52" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4" fill="#18181B">EAST FOUNDRY (HACK ARENA &amp; WORKSPACES)</text>
+<polygon points="60,420 540,420 540,700 60,700" fill="#FFFFFF" stroke="#27272A" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="70" y="412" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4" fill="#18181B">SOUTH COMMONS (EXHIBITION, CAFETERIA &amp; QUIET LOFT)</text>
+<polygon points="80,90 300,90 300,205 80,205" fill="#F4F4F5" fill-opacity="0.7" stroke="#A1A1AA" stroke-width="1"/>
+<polygon points="80,215 300,215 300,310 80,310" fill="#F4F4F5" fill-opacity="0.7" stroke="#A1A1AA" stroke-width="1"/>
+<polygon points="680,80 860,80 860,210 680,210" fill="#F4F4F5" fill-opacity="0.7" stroke="#A1A1AA" stroke-width="1"/>
+<polygon points="80,560 350,560 350,690 80,690" fill="#F4F4F5" fill-opacity="0.7" stroke="#A1A1AA" stroke-width="1"/>
+<rect x="376" y="131" width="48" height="14" rx="3" fill="#DC2626"/>
+<text x="400" y="141" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">STAIRS</text>
+<rect x="456" y="131" width="48" height="14" rx="3" fill="#0284C7"/>
+<text x="480" y="141" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">RAMP</text>
+<path d="M400,120 L400,220" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M480,120 L400,220" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M400,220 L200,160" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M400,220 L200,260" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M400,220 L540,220" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M540,220 L660,220" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<rect x="576" y="203" width="48" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.9"/>
+<text x="600" y="213" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#1F2937">12m</text>
+<rect x="736" y="471" width="48" height="14" rx="3" fill="#DC2626"/>
+<text x="760" y="481" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">STAIRS</text>
+<rect x="836" y="471" width="48" height="14" rx="3" fill="#0284C7"/>
+<text x="860" y="481" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">LIFT</text>
+<rect x="1036" y="471" width="48" height="14" rx="3" fill="#D97706"/>
+<text x="1060" y="481" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">LIFT</text>
+<path d="M660,220 L860,300" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M760,460 L860,300" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M860,460 L860,300" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M1060,460 L1060,340" fill="none" stroke="#3F3F46" stroke-width="2.4" />
+<path d="M860,300 L760,160" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M860,300 L960,160" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M860,300 L1060,240" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<path d="M860,300 L1060,340" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<rect x="276" y="651" width="48" height="14" rx="3" fill="#DC2626"/>
+<text x="300" y="661" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">STAIRS</text>
+<path d="M300,640 L180,640" fill="none" stroke="#2563EB" stroke-width="2.4" />
+<circle cx="400" cy="120" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="400" y="109" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">North Stairs Landing (L1)</text>
+<circle cx="480" cy="120" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="480" y="109" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">North Ramp Top (L1)</text>
+<circle cx="400" cy="220" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="400" y="209" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">North Level 1 Gallery</text>
+<circle cx="200" cy="160" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="200" y="149" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Workshop Alpha</text>
+<circle cx="200" cy="260" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="200" y="249" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Workshop Beta</text>
+<circle cx="540" cy="220" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="540" y="209" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">Skybridge West Portal</text>
+<circle cx="660" cy="220" r="5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="660" y="209" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">Skybridge East Portal</text>
+<circle cx="860" cy="300" r="11" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+<circle cx="860" cy="300" r="5.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="860" y="289" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Level 1 Concourse</text>
+<circle cx="760" cy="460" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="760" y="449" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Main Stairs (L1)</text>
+<circle cx="860" cy="460" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="860" y="449" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Main Lift (L1)</text>
+<circle cx="1060" cy="460" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1060" y="449" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">East Service Lift (L1)</text>
+<circle cx="760" cy="160" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="760" y="149" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Mentor Lounge</text>
+<circle cx="960" cy="160" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="960" y="149" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Team Pod Alpha</text>
+<circle cx="1060" cy="240" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1060" y="229" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Team Pod Beta</text>
+<circle cx="1060" cy="340" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1060" y="329" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Team Pod Gamma</text>
+<circle cx="300" cy="640" r="5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="300" y="629" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="500" fill="#111827">South Loft Stairs (L1)</text>
+<circle cx="180" cy="640" r="6.5" fill="#111827" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="180" y="629" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#111827">Quiet Loft</text>
+</g>
+
+  <!-- Legend -->
+  <g transform="translate(20, 1634)">
+    <text x="0" y="10" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#111827">LEGEND:</text>
+    <circle cx="72" cy="6" r="5" fill="#111827"/><text x="82" y="10" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#3F3F46">Room / Destination</text>
+    <circle cx="204" cy="6" r="5" fill="#2563EB"/><text x="214" y="10" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#3F3F46">Junction / Waypoint</text>
+    <circle cx="338" cy="6" r="5" fill="#059669"/><text x="348" y="10" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#3F3F46">Entrance</text>
+    <circle cx="416" cy="6" r="5" fill="#7C3AED"/><text x="426" y="10" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#3F3F46">Vertical Landing</text>
+    <circle cx="530" cy="6" r="7" fill="none" stroke="#F59E0B" stroke-width="2.5"/><text x="543" y="10" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#3F3F46">QR Checkpoint</text>
+    <line x1="636" y1="6" x2="662" y2="6" stroke="#059669" stroke-width="2.5" stroke-dasharray="5,3"/><text x="668" y="10" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#3F3F46">Outdoor Path</text>
+    <line x1="752" y1="6" x2="778" y2="6" stroke="#DC2626" stroke-width="3.5"/><text x="784" y="10" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#3F3F46">Scenario D Closure Edge</text>
+    <rect x="928" y="-1" width="38" height="13" rx="2" fill="#0284C7"/><text x="947" y="9" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">LIFT/RAMP</text>
+    <text x="972" y="10" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#3F3F46">Confirmed Step-Free</text>
+    <rect x="1090" y="-1" width="36" height="13" rx="2" fill="#D97706"/><text x="1108" y="9" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">SVC LIFT</text>
+    <text x="1132" y="10" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#3F3F46">Unknown</text>
+  </g>
+</svg>

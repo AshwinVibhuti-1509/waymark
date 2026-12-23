@@ -1,0 +1,37 @@
+{
+  "format": "waymark.team-pass",
+  "schemaVersion": 1,
+  "pass": {
+    "eventId": "kinetica-2027",
+    "team": {
+      "id": "team-kestrel-labs",
+      "name": "Kestrel Labs",
+      "workspaceId": "dest-pod-beta",
+      "members": [
+        {
+          "id": "mem-kes-1",
+          "displayName": "Devika Nair",
+          "role": "ML Engineer",
+          "fictional": true
+        },
+        {
+          "id": "mem-kes-2",
+          "displayName": "Arjun Menon",
+          "role": "Backend Developer",
+          "fictional": true
+        },
+        {
+          "id": "mem-kes-3",
+          "displayName": "Samir Haddad",
+          "role": "Product Strategist",
+          "fictional": true
+        }
+      ],
+      "meetingPoint": {
+        "destinationId": "dest-mentor-lounge",
+        "setAt": "2027-02-12T16:50:00+05:30",
+        "note": "Waiting by the amber glass partition for mentor review."
+      }
+    }
+  }
+}

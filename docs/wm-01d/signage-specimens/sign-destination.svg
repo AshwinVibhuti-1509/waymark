@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594 420" width="594" height="420">
+  <!-- A4 Landscape (297 x 210 mm @ 2px/mm) -->
+  <rect width="594" height="420" fill="#111111"/>
+  <rect x="0" y="0" width="24" height="420" fill="#F59E0B"/>
+  <text x="56" y="72" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#F59E0B">DESTINATION CONFIRMATION · EAST FOUNDRY · GROUND FLOOR</text>
+  <text x="56" y="168" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="64" font-weight="800" fill="#FFFFFF">Hack Arena</text>
+  <line x1="56" y1="198" x2="546" y2="198" stroke="#3F3F46" stroke-width="2"/>
+  <text x="56" y="242" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="20" fill="#E4E4E7">Primary Open Hacking Hall · Power Drops · Stage Monitor</text>
+  <text x="56" y="280" font-family="Helvetica Neue, Inter, Arial, sans-serif" font-size="16" fill="#A1A1AA">Landmark: Main Floor Banner · Step-Free Access Confirmed</text>
+  <rect x="56" y="330" width="210" height="36" rx="4" fill="#27272A"/>
+  <text x="72" y="353" font-family="monospace" font-size="13" fill="#F4F4F5">DEST ID: dest-hack-arena</text>
+  <text x="546" y="353" text-anchor="end" font-family="monospace" font-size="12" fill="#71717A">A4 LANDSCAPE (297 × 210 mm)</text>
+</svg>
