@@ -12,7 +12,7 @@ import type {
 } from '../../contracts';
 import { facingAfter, movement, type Connection, type VenueModel } from '../graph';
 import { arriveText, moveText } from './instructions';
-import { followHops, nextHopsTo, usableNetwork, type Network, type NextHops } from './paths';
+import { distancesTo, pathFrom, usableNetwork, type Distances, type Network } from './paths';
 
 type EdgeRule = 'standard' | 'step-free' | 'step-free-or-unknown' | 'ignoring-closures';
 
@@ -36,7 +36,7 @@ export type Way =
 export class RoutePlanner {
   readonly model: VenueModel;
   readonly #networks = new Map<EdgeRule, Network>();
-  readonly #hops = new Map<string, NextHops>();
+  readonly #distances = new Map<string, Distances>();
 
   constructor(model: VenueModel) {
     this.model = model;
@@ -76,14 +76,14 @@ export class RoutePlanner {
 
   #path(start: NodeId, target: NodeId, rule: EdgeRule): readonly Connection[] | null {
     const key = `${rule}:${target}`;
-    let next = this.#hops.get(key);
-    if (!next) {
+    let distances = this.#distances.get(key);
+    if (!distances) {
       const network = this.#networks.get(rule) ?? usableNetwork(this.model, RULES[rule]);
       this.#networks.set(rule, network);
-      next = nextHopsTo(network, target);
-      this.#hops.set(key, next);
+      distances = distancesTo(network, target);
+      this.#distances.set(key, distances);
     }
-    return followHops(next, start);
+    return pathFrom(distances, start);
   }
 
   #describe(query: RouteQuery, start: NodeId, path: readonly Connection[]): RouteFound {
