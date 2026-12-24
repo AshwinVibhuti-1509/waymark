@@ -1,0 +1,170 @@
+/* WAYMARK — RVCE Edition Explore Campus Directory & Reference Map Frame */
+
+.explore-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.explore-main {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.explore-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: var(--rule-heavy);
+}
+
+.explore-title {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.explore-banner {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-left: 3px solid var(--amber);
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: #4f3105;
+  line-height: 1.45;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+.explore-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+.explore-map-slot {
+  background: var(--white);
+  border: var(--rule-heavy);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.explore-map-head {
+  padding: 10px 12px;
+  background: var(--ink);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.explore-map-foot {
+  padding: 8px 12px;
+  background: var(--paper-raised);
+  border-top: var(--rule);
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+.explore-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.explore-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.explore-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.landmark-card {
+  background: var(--white);
+  border: var(--rule-strong);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.landmark-card[data-selected='true'] {
+  border-color: var(--signal);
+  border-width: 2px;
+  padding: 11px;
+}
+
+.landmark-card h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.landmark-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.42;
+}
+
+.landmark-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.explore-exclusions {
+  background: var(--paper-raised);
+  border: var(--rule-strong);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.explore-exclusions ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+@media (max-width: 860px) {
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+}

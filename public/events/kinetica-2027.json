@@ -1,0 +1,2231 @@
+{
+  "format": "waymark.event",
+  "schemaVersion": 1,
+  "revision": 1,
+  "publishedAt": "2027-02-12T08:00:00+05:30",
+  "event": {
+    "schemaVersion": 1,
+    "id": "kinetica-2027",
+    "name": "KINETICA 2027",
+    "description": "Fictional 36-hour civic technology festival and student hackathon at Veridian Civic Tech Pavilion.",
+    "timeZone": "Asia/Kolkata",
+    "startsAt": "2027-02-12T08:30:00+05:30",
+    "endsAt": "2027-02-13T20:30:00+05:30",
+    "origin": {
+      "kind": "demonstration",
+      "notice": "Fictional demonstration event (KINETICA 2027 at Veridian Civic Tech Pavilion). All buildings, coordinates, distances, durations, teams, and participant aliases are illustrative and do not represent a real venue or real people."
+    },
+    "venue": {
+      "schemaVersion": 1,
+      "name": "Veridian Civic Tech Pavilion (Fictional)",
+      "buildings": [
+        {
+          "id": "bldg-north",
+          "name": "North Hall (Atrium & Auditorium)",
+          "footprint": [
+            {
+              "x": 60,
+              "y": 60
+            },
+            {
+              "x": 540,
+              "y": 60
+            },
+            {
+              "x": 540,
+              "y": 320
+            },
+            {
+              "x": 60,
+              "y": 320
+            }
+          ]
+        },
+        {
+          "id": "bldg-east",
+          "name": "East Foundry (Hack Arena & Workspaces)",
+          "footprint": [
+            {
+              "x": 660,
+              "y": 60
+            },
+            {
+              "x": 1140,
+              "y": 60
+            },
+            {
+              "x": 1140,
+              "y": 560
+            },
+            {
+              "x": 660,
+              "y": 560
+            }
+          ]
+        },
+        {
+          "id": "bldg-south",
+          "name": "South Commons (Exhibition, Cafeteria & Quiet Loft)",
+          "footprint": [
+            {
+              "x": 60,
+              "y": 420
+            },
+            {
+              "x": 540,
+              "y": 420
+            },
+            {
+              "x": 540,
+              "y": 700
+            },
+            {
+              "x": 60,
+              "y": 700
+            }
+          ]
+        }
+      ],
+      "floors": [
+        {
+          "id": "fl-site-0",
+          "buildingId": null,
+          "level": 0,
+          "label": "Central Plaza (Ground)"
+        },
+        {
+          "id": "fl-north-0",
+          "buildingId": "bldg-north",
+          "level": 0,
+          "label": "North Hall — Ground Floor"
+        },
+        {
+          "id": "fl-north-1",
+          "buildingId": "bldg-north",
+          "level": 1,
+          "label": "North Hall — Level 1"
+        },
+        {
+          "id": "fl-east-0",
+          "buildingId": "bldg-east",
+          "level": 0,
+          "label": "East Foundry — Ground Floor"
+        },
+        {
+          "id": "fl-east-1",
+          "buildingId": "bldg-east",
+          "level": 1,
+          "label": "East Foundry — Level 1"
+        },
+        {
+          "id": "fl-south-0",
+          "buildingId": "bldg-south",
+          "level": 0,
+          "label": "South Commons — Ground Floor"
+        },
+        {
+          "id": "fl-south-1",
+          "buildingId": "bldg-south",
+          "level": 1,
+          "label": "South Commons — Quiet Loft (Level 1)"
+        }
+      ],
+      "spaces": [
+        {
+          "id": "sp-plaza",
+          "floorId": "fl-site-0",
+          "kind": "open-area",
+          "name": "Central Plaza",
+          "outline": [
+            {
+              "x": 60,
+              "y": 330
+            },
+            {
+              "x": 650,
+              "y": 330
+            },
+            {
+              "x": 650,
+              "y": 410
+            },
+            {
+              "x": 60,
+              "y": 410
+            }
+          ]
+        },
+        {
+          "id": "sp-north-atrium",
+          "floorId": "fl-north-0",
+          "kind": "hall",
+          "name": "North Atrium",
+          "outline": [
+            {
+              "x": 140,
+              "y": 170
+            },
+            {
+              "x": 520,
+              "y": 170
+            },
+            {
+              "x": 520,
+              "y": 315
+            },
+            {
+              "x": 140,
+              "y": 315
+            }
+          ]
+        },
+        {
+          "id": "sp-auditorium",
+          "floorId": "fl-north-0",
+          "kind": "hall",
+          "name": "Main Auditorium",
+          "outline": [
+            {
+              "x": 70,
+              "y": 70
+            },
+            {
+              "x": 250,
+              "y": 70
+            },
+            {
+              "x": 250,
+              "y": 165
+            },
+            {
+              "x": 70,
+              "y": 165
+            }
+          ]
+        },
+        {
+          "id": "sp-workshop-alpha",
+          "floorId": "fl-north-1",
+          "kind": "room",
+          "name": "Workshop Room Alpha",
+          "outline": [
+            {
+              "x": 80,
+              "y": 90
+            },
+            {
+              "x": 300,
+              "y": 90
+            },
+            {
+              "x": 300,
+              "y": 205
+            },
+            {
+              "x": 80,
+              "y": 205
+            }
+          ]
+        },
+        {
+          "id": "sp-workshop-beta",
+          "floorId": "fl-north-1",
+          "kind": "room",
+          "name": "Workshop Room Beta",
+          "outline": [
+            {
+              "x": 80,
+              "y": 215
+            },
+            {
+              "x": 300,
+              "y": 215
+            },
+            {
+              "x": 300,
+              "y": 310
+            },
+            {
+              "x": 80,
+              "y": 310
+            }
+          ]
+        },
+        {
+          "id": "sp-hack-arena",
+          "floorId": "fl-east-0",
+          "kind": "hall",
+          "name": "Hack Arena",
+          "outline": [
+            {
+              "x": 820,
+              "y": 80
+            },
+            {
+              "x": 1120,
+              "y": 80
+            },
+            {
+              "x": 1120,
+              "y": 290
+            },
+            {
+              "x": 820,
+              "y": 290
+            }
+          ]
+        },
+        {
+          "id": "sp-mentor-lounge",
+          "floorId": "fl-east-1",
+          "kind": "room",
+          "name": "Mentor Lounge",
+          "outline": [
+            {
+              "x": 680,
+              "y": 80
+            },
+            {
+              "x": 860,
+              "y": 80
+            },
+            {
+              "x": 860,
+              "y": 210
+            },
+            {
+              "x": 680,
+              "y": 210
+            }
+          ]
+        },
+        {
+          "id": "sp-exhibition",
+          "floorId": "fl-south-0",
+          "kind": "hall",
+          "name": "Exhibition Hall",
+          "outline": [
+            {
+              "x": 70,
+              "y": 450
+            },
+            {
+              "x": 260,
+              "y": 450
+            },
+            {
+              "x": 260,
+              "y": 680
+            },
+            {
+              "x": 70,
+              "y": 680
+            }
+          ]
+        },
+        {
+          "id": "sp-cafeteria",
+          "floorId": "fl-south-0",
+          "kind": "hall",
+          "name": "Cafeteria & Coffee Bar",
+          "outline": [
+            {
+              "x": 340,
+              "y": 450
+            },
+            {
+              "x": 530,
+              "y": 450
+            },
+            {
+              "x": 530,
+              "y": 680
+            },
+            {
+              "x": 340,
+              "y": 680
+            }
+          ]
+        },
+        {
+          "id": "sp-quiet-loft",
+          "floorId": "fl-south-1",
+          "kind": "room",
+          "name": "Quiet Loft",
+          "outline": [
+            {
+              "x": 80,
+              "y": 560
+            },
+            {
+              "x": 350,
+              "y": 560
+            },
+            {
+              "x": 350,
+              "y": 690
+            },
+            {
+              "x": 80,
+              "y": 690
+            }
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "id": "n-main-gate",
+          "floorId": "fl-site-0",
+          "kind": "entrance",
+          "name": "Main Entrance Gate",
+          "position": {
+            "x": 140,
+            "y": 370
+          },
+          "spaceId": "sp-plaza",
+          "landmark": "Veridian Archway"
+        },
+        {
+          "id": "n-plaza-hub",
+          "floorId": "fl-site-0",
+          "kind": "junction",
+          "name": "Central Plaza Hub",
+          "position": {
+            "x": 300,
+            "y": 370
+          },
+          "spaceId": "sp-plaza",
+          "landmark": "Solar Clock Sculpture"
+        },
+        {
+          "id": "n-plaza-east-jct",
+          "floorId": "fl-site-0",
+          "kind": "junction",
+          "name": "Plaza East Junction",
+          "position": {
+            "x": 580,
+            "y": 370
+          },
+          "spaceId": "sp-plaza",
+          "landmark": "Wayfinding Totem East"
+        },
+        {
+          "id": "n-plaza-south-jct",
+          "floorId": "fl-site-0",
+          "kind": "junction",
+          "name": "Plaza South Walk",
+          "position": {
+            "x": 300,
+            "y": 400
+          },
+          "spaceId": "sp-plaza",
+          "landmark": "Planter Benches"
+        },
+        {
+          "id": "n-plaza-west-walk",
+          "floorId": "fl-site-0",
+          "kind": "waypoint",
+          "name": "West Garden Walk",
+          "position": {
+            "x": 140,
+            "y": 400
+          },
+          "spaceId": "sp-plaza",
+          "landmark": "Bamboo Screen"
+        },
+        {
+          "id": "n-east-exit-gate",
+          "floorId": "fl-site-0",
+          "kind": "entrance",
+          "name": "East Courtyard Exit",
+          "position": {
+            "x": 1160,
+            "y": 340
+          },
+          "landmark": "East Perimeter Gate"
+        },
+        {
+          "id": "n-north-south-door",
+          "floorId": "fl-north-0",
+          "kind": "entrance",
+          "name": "North Hall Main Doors",
+          "position": {
+            "x": 300,
+            "y": 320
+          },
+          "spaceId": "sp-north-atrium",
+          "landmark": "Glass Revolving Doors"
+        },
+        {
+          "id": "n-north-atrium",
+          "floorId": "fl-north-0",
+          "kind": "junction",
+          "name": "North Atrium Hub",
+          "position": {
+            "x": 300,
+            "y": 220
+          },
+          "spaceId": "sp-north-atrium",
+          "landmark": "Hanging Light Ring"
+        },
+        {
+          "id": "n-reg-desk",
+          "floorId": "fl-north-0",
+          "kind": "room",
+          "name": "Registration Desk",
+          "position": {
+            "x": 180,
+            "y": 220
+          },
+          "spaceId": "sp-north-atrium",
+          "landmark": "Badge Counters 1 to 6"
+        },
+        {
+          "id": "n-help-desk",
+          "floorId": "fl-north-0",
+          "kind": "room",
+          "name": "Help Desk",
+          "position": {
+            "x": 180,
+            "y": 290
+          },
+          "spaceId": "sp-north-atrium",
+          "landmark": "Orange Info Counter"
+        },
+        {
+          "id": "n-auditorium",
+          "floorId": "fl-north-0",
+          "kind": "room",
+          "name": "Main Auditorium",
+          "position": {
+            "x": 180,
+            "y": 120
+          },
+          "spaceId": "sp-auditorium",
+          "landmark": "Acoustic Timber Doors"
+        },
+        {
+          "id": "n-north-east-jct",
+          "floorId": "fl-north-0",
+          "kind": "junction",
+          "name": "North-East Link Junction",
+          "position": {
+            "x": 480,
+            "y": 220
+          },
+          "spaceId": "sp-north-atrium",
+          "landmark": "Glass Corridor Portal"
+        },
+        {
+          "id": "n-north-stairs-0",
+          "floorId": "fl-north-0",
+          "kind": "landing",
+          "name": "North Stairs Landing (G)",
+          "position": {
+            "x": 400,
+            "y": 120
+          },
+          "landmark": "Concrete Stairwell A"
+        },
+        {
+          "id": "n-north-ramp-0",
+          "floorId": "fl-north-0",
+          "kind": "landing",
+          "name": "North Ramp Foot (G)",
+          "position": {
+            "x": 480,
+            "y": 120
+          },
+          "landmark": "Accessible Ramp Entry"
+        },
+        {
+          "id": "n-north-restrooms",
+          "floorId": "fl-north-0",
+          "kind": "room",
+          "name": "North Restrooms",
+          "position": {
+            "x": 300,
+            "y": 120
+          },
+          "landmark": "Blue Tile Wall"
+        },
+        {
+          "id": "n-north-stairs-1",
+          "floorId": "fl-north-1",
+          "kind": "landing",
+          "name": "North Stairs Landing (L1)",
+          "position": {
+            "x": 400,
+            "y": 120
+          },
+          "landmark": "Stairwell A Upper Rail"
+        },
+        {
+          "id": "n-north-ramp-1",
+          "floorId": "fl-north-1",
+          "kind": "landing",
+          "name": "North Ramp Top (L1)",
+          "position": {
+            "x": 480,
+            "y": 120
+          },
+          "landmark": "Accessible Ramp Top"
+        },
+        {
+          "id": "n-north-l1-jct",
+          "floorId": "fl-north-1",
+          "kind": "junction",
+          "name": "North Level 1 Gallery",
+          "position": {
+            "x": 400,
+            "y": 220
+          },
+          "landmark": "Atrium Overlook Rail"
+        },
+        {
+          "id": "n-workshop-alpha",
+          "floorId": "fl-north-1",
+          "kind": "room",
+          "name": "Workshop Room Alpha",
+          "position": {
+            "x": 200,
+            "y": 160
+          },
+          "spaceId": "sp-workshop-alpha",
+          "landmark": "Whiteboard Glass Wall"
+        },
+        {
+          "id": "n-workshop-beta",
+          "floorId": "fl-north-1",
+          "kind": "room",
+          "name": "Workshop Room Beta",
+          "position": {
+            "x": 200,
+            "y": 260
+          },
+          "spaceId": "sp-workshop-beta",
+          "landmark": "Hardware Bench Bay"
+        },
+        {
+          "id": "n-skybridge-west",
+          "floorId": "fl-north-1",
+          "kind": "waypoint",
+          "name": "Skybridge West Portal",
+          "position": {
+            "x": 540,
+            "y": 220
+          },
+          "landmark": "Steel Truss Portal W"
+        },
+        {
+          "id": "n-east-west-door",
+          "floorId": "fl-east-0",
+          "kind": "entrance",
+          "name": "East Foundry Link Door",
+          "position": {
+            "x": 660,
+            "y": 220
+          },
+          "landmark": "Link Corridor Arch"
+        },
+        {
+          "id": "n-east-south-door",
+          "floorId": "fl-east-0",
+          "kind": "entrance",
+          "name": "East Plaza Entrance",
+          "position": {
+            "x": 660,
+            "y": 370
+          },
+          "landmark": "Steel Canopy Entry"
+        },
+        {
+          "id": "n-east-foyer",
+          "floorId": "fl-east-0",
+          "kind": "junction",
+          "name": "East Foundry Foyer",
+          "position": {
+            "x": 760,
+            "y": 300
+          },
+          "landmark": "Digital Schedule Board"
+        },
+        {
+          "id": "n-hack-arena",
+          "floorId": "fl-east-0",
+          "kind": "room",
+          "name": "Hack Arena",
+          "position": {
+            "x": 960,
+            "y": 200
+          },
+          "spaceId": "sp-hack-arena",
+          "landmark": "Main Floor Banner"
+        },
+        {
+          "id": "n-east-corridor-mid",
+          "floorId": "fl-east-0",
+          "kind": "junction",
+          "name": "East Central Spine",
+          "position": {
+            "x": 960,
+            "y": 340
+          },
+          "landmark": "Power Distribution Pillar"
+        },
+        {
+          "id": "n-east-stairs-0",
+          "floorId": "fl-east-0",
+          "kind": "landing",
+          "name": "East Main Stairs (G)",
+          "position": {
+            "x": 760,
+            "y": 460
+          },
+          "landmark": "Yellow Stair Balustrade"
+        },
+        {
+          "id": "n-east-lift-0",
+          "floorId": "fl-east-0",
+          "kind": "landing",
+          "name": "East Main Lift (G)",
+          "position": {
+            "x": 860,
+            "y": 460
+          },
+          "landmark": "Glass Lift Shaft"
+        },
+        {
+          "id": "n-east-svc-lift-0",
+          "floorId": "fl-east-0",
+          "kind": "landing",
+          "name": "East Service Lift (G)",
+          "position": {
+            "x": 1060,
+            "y": 460
+          },
+          "landmark": "Utility Alcove Door"
+        },
+        {
+          "id": "n-pod-d",
+          "floorId": "fl-east-0",
+          "kind": "room",
+          "name": "Team Pod Delta",
+          "position": {
+            "x": 1060,
+            "y": 340
+          },
+          "landmark": "Pod D Cyan Marker"
+        },
+        {
+          "id": "n-skybridge-east",
+          "floorId": "fl-east-1",
+          "kind": "waypoint",
+          "name": "Skybridge East Portal",
+          "position": {
+            "x": 660,
+            "y": 220
+          },
+          "landmark": "Steel Truss Portal E"
+        },
+        {
+          "id": "n-east-l1-jct",
+          "floorId": "fl-east-1",
+          "kind": "junction",
+          "name": "East Level 1 Concourse",
+          "position": {
+            "x": 860,
+            "y": 300
+          },
+          "landmark": "Mezzanine Balcony Rail"
+        },
+        {
+          "id": "n-east-stairs-1",
+          "floorId": "fl-east-1",
+          "kind": "landing",
+          "name": "East Main Stairs (L1)",
+          "position": {
+            "x": 760,
+            "y": 460
+          },
+          "landmark": "Yellow Stair Upper Rail"
+        },
+        {
+          "id": "n-east-lift-1",
+          "floorId": "fl-east-1",
+          "kind": "landing",
+          "name": "East Main Lift (L1)",
+          "position": {
+            "x": 860,
+            "y": 460
+          },
+          "landmark": "Glass Lift Lobby L1"
+        },
+        {
+          "id": "n-east-svc-lift-1",
+          "floorId": "fl-east-1",
+          "kind": "landing",
+          "name": "East Service Lift (L1)",
+          "position": {
+            "x": 1060,
+            "y": 460
+          },
+          "landmark": "Utility Landing L1"
+        },
+        {
+          "id": "n-mentor-lounge",
+          "floorId": "fl-east-1",
+          "kind": "room",
+          "name": "Mentor Lounge",
+          "position": {
+            "x": 760,
+            "y": 160
+          },
+          "spaceId": "sp-mentor-lounge",
+          "landmark": "Amber Glass Partition"
+        },
+        {
+          "id": "n-pod-a",
+          "floorId": "fl-east-1",
+          "kind": "room",
+          "name": "Team Pod Alpha",
+          "position": {
+            "x": 960,
+            "y": 160
+          },
+          "landmark": "Pod A Green Marker"
+        },
+        {
+          "id": "n-pod-b",
+          "floorId": "fl-east-1",
+          "kind": "room",
+          "name": "Team Pod Beta",
+          "position": {
+            "x": 1060,
+            "y": 240
+          },
+          "landmark": "Pod B Blue Marker"
+        },
+        {
+          "id": "n-pod-c",
+          "floorId": "fl-east-1",
+          "kind": "room",
+          "name": "Team Pod Gamma",
+          "position": {
+            "x": 1060,
+            "y": 340
+          },
+          "landmark": "Pod C Violet Marker"
+        },
+        {
+          "id": "n-south-north-door",
+          "floorId": "fl-south-0",
+          "kind": "entrance",
+          "name": "South Commons Main Entry",
+          "position": {
+            "x": 300,
+            "y": 420
+          },
+          "landmark": "Timber Louver Porch"
+        },
+        {
+          "id": "n-south-foyer",
+          "floorId": "fl-south-0",
+          "kind": "junction",
+          "name": "South Commons Foyer",
+          "position": {
+            "x": 300,
+            "y": 520
+          },
+          "landmark": "Hanging Exhibition Map"
+        },
+        {
+          "id": "n-exhibition",
+          "floorId": "fl-south-0",
+          "kind": "room",
+          "name": "Exhibition Hall",
+          "position": {
+            "x": 160,
+            "y": 560
+          },
+          "spaceId": "sp-exhibition",
+          "landmark": "Demo Booth Row 1"
+        },
+        {
+          "id": "n-cafeteria",
+          "floorId": "fl-south-0",
+          "kind": "room",
+          "name": "Cafeteria & Coffee Bar",
+          "position": {
+            "x": 440,
+            "y": 560
+          },
+          "spaceId": "sp-cafeteria",
+          "landmark": "Espresso Counter"
+        },
+        {
+          "id": "n-south-stairs-0",
+          "floorId": "fl-south-0",
+          "kind": "landing",
+          "name": "South Loft Stairs (G)",
+          "position": {
+            "x": 300,
+            "y": 640
+          },
+          "landmark": "Oak Staircase"
+        },
+        {
+          "id": "n-south-stairs-1",
+          "floorId": "fl-south-1",
+          "kind": "landing",
+          "name": "South Loft Stairs (L1)",
+          "position": {
+            "x": 300,
+            "y": 640
+          },
+          "landmark": "Oak Staircase Top"
+        },
+        {
+          "id": "n-quiet-loft",
+          "floorId": "fl-south-1",
+          "kind": "room",
+          "name": "Quiet Loft",
+          "position": {
+            "x": 180,
+            "y": 640
+          },
+          "spaceId": "sp-quiet-loft",
+          "landmark": "Acoustic Felt Alcove"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-gate-plaza",
+          "from": "n-main-gate",
+          "to": "n-plaza-hub",
+          "direction": "both",
+          "kind": "outdoor-path",
+          "cost": 16,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 16,
+          "duration": 13,
+          "landmark": "Main Entry Promenade"
+        },
+        {
+          "id": "e-gate-west-walk",
+          "from": "n-main-gate",
+          "to": "n-plaza-west-walk",
+          "direction": "both",
+          "kind": "outdoor-path",
+          "cost": 3,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 3,
+          "duration": 2,
+          "landmark": "West Garden Border"
+        },
+        {
+          "id": "e-west-walk-south",
+          "from": "n-plaza-west-walk",
+          "to": "n-plaza-south-jct",
+          "direction": "both",
+          "kind": "outdoor-path",
+          "cost": 16,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 16,
+          "duration": 13
+        },
+        {
+          "id": "e-plaza-north-door",
+          "from": "n-plaza-hub",
+          "to": "n-north-south-door",
+          "direction": "both",
+          "kind": "outdoor-path",
+          "cost": 5,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 5,
+          "duration": 4,
+          "landmark": "North Entry Apron"
+        },
+        {
+          "id": "e-plaza-east",
+          "from": "n-plaza-hub",
+          "to": "n-plaza-east-jct",
+          "direction": "both",
+          "kind": "outdoor-path",
+          "cost": 28,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 28,
+          "duration": 22,
+          "landmark": "Plaza Central Spine"
+        },
+        {
+          "id": "e-plaza-south",
+          "from": "n-plaza-hub",
+          "to": "n-plaza-south-jct",
+          "direction": "both",
+          "kind": "outdoor-path",
+          "cost": 3,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 3,
+          "duration": 2
+        },
+        {
+          "id": "e-plaza-east-door",
+          "from": "n-plaza-east-jct",
+          "to": "n-east-south-door",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 8,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 8,
+          "duration": 6,
+          "landmark": "East Canopy Threshold"
+        },
+        {
+          "id": "e-plaza-south-door",
+          "from": "n-plaza-south-jct",
+          "to": "n-south-north-door",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 2,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 2,
+          "duration": 2,
+          "landmark": "South Louver Threshold"
+        },
+        {
+          "id": "e-north-entry-atrium",
+          "from": "n-north-south-door",
+          "to": "n-north-atrium",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 10,
+          "duration": 8
+        },
+        {
+          "id": "e-atrium-reg",
+          "from": "n-north-atrium",
+          "to": "n-reg-desk",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 12,
+          "duration": 10
+        },
+        {
+          "id": "e-reg-help",
+          "from": "n-reg-desk",
+          "to": "n-help-desk",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 7,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 7,
+          "duration": 6
+        },
+        {
+          "id": "e-help-entry",
+          "from": "n-help-desk",
+          "to": "n-north-south-door",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 12.4,
+          "duration": 10
+        },
+        {
+          "id": "e-atrium-aud",
+          "from": "n-north-atrium",
+          "to": "n-auditorium",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 16,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 15.6,
+          "duration": 12,
+          "landmark": "Auditorium Main Foyer"
+        },
+        {
+          "id": "e-aud-side-exit",
+          "from": "n-auditorium",
+          "to": "n-plaza-west-walk",
+          "direction": "forward",
+          "kind": "outdoor-path",
+          "cost": 42,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 42,
+          "duration": 34,
+          "bends": [
+            {
+              "x": 90,
+              "y": 120
+            },
+            {
+              "x": 90,
+              "y": 400
+            }
+          ],
+          "landmark": "One-Way Auditorium Side Exit"
+        },
+        {
+          "id": "e-atrium-restrooms",
+          "from": "n-north-atrium",
+          "to": "n-north-restrooms",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 10,
+          "duration": 8
+        },
+        {
+          "id": "e-atrium-ne-jct",
+          "from": "n-north-atrium",
+          "to": "n-north-east-jct",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 18,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 18,
+          "duration": 14
+        },
+        {
+          "id": "e-atrium-n-stairs",
+          "from": "n-north-atrium",
+          "to": "n-north-stairs-0",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 14,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 14.1,
+          "duration": 11
+        },
+        {
+          "id": "e-ne-jct-n-ramp",
+          "from": "n-north-east-jct",
+          "to": "n-north-ramp-0",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 10,
+          "duration": 8
+        },
+        {
+          "id": "e-n-stairs-ramp-0",
+          "from": "n-north-stairs-0",
+          "to": "n-north-ramp-0",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 8,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 8,
+          "duration": 6
+        },
+        {
+          "id": "e-link-corridor",
+          "from": "n-north-east-jct",
+          "to": "n-east-west-door",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 18,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 18,
+          "duration": 14,
+          "landmark": "Covered Glass Link Corridor"
+        },
+        {
+          "id": "e-north-stairs-01",
+          "from": "n-north-stairs-0",
+          "to": "n-north-stairs-1",
+          "direction": "both",
+          "kind": "stairs",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "not-step-free",
+            "reason": "22 concrete risers between Ground and Level 1"
+          },
+          "exitHeading": {
+            "atFrom": 180,
+            "atTo": 180
+          },
+          "distance": 9,
+          "duration": 14,
+          "landmark": "North Stairwell A"
+        },
+        {
+          "id": "e-north-ramp-01",
+          "from": "n-north-ramp-0",
+          "to": "n-north-ramp-1",
+          "direction": "both",
+          "kind": "ramp",
+          "cost": 42,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: 1:12 switchback ramp with handrails and mid-landing"
+          },
+          "exitHeading": {
+            "atFrom": 180,
+            "atTo": 270
+          },
+          "distance": 42,
+          "duration": 38,
+          "landmark": "North Accessible Ramp"
+        },
+        {
+          "id": "e-n-stairs1-jct",
+          "from": "n-north-stairs-1",
+          "to": "n-north-l1-jct",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 10,
+          "duration": 8
+        },
+        {
+          "id": "e-n-ramp1-jct",
+          "from": "n-north-ramp-1",
+          "to": "n-north-l1-jct",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 13,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 12.8,
+          "duration": 10
+        },
+        {
+          "id": "e-n-l1-ws-alpha",
+          "from": "n-north-l1-jct",
+          "to": "n-workshop-alpha",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 21,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 20.9,
+          "duration": 17
+        },
+        {
+          "id": "e-n-l1-ws-beta",
+          "from": "n-north-l1-jct",
+          "to": "n-workshop-beta",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 20,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 20.4,
+          "duration": 16
+        },
+        {
+          "id": "e-n-l1-skybridge-w",
+          "from": "n-north-l1-jct",
+          "to": "n-skybridge-west",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 14,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 14,
+          "duration": 11
+        },
+        {
+          "id": "e-skybridge-ne",
+          "from": "n-skybridge-west",
+          "to": "n-skybridge-east",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 12,
+          "duration": 10,
+          "landmark": "Level 1 Steel Skybridge"
+        },
+        {
+          "id": "e-east-link-foyer",
+          "from": "n-east-west-door",
+          "to": "n-east-foyer",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 13,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 12.8,
+          "duration": 10
+        },
+        {
+          "id": "e-east-south-foyer",
+          "from": "n-east-south-door",
+          "to": "n-east-foyer",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 12.2,
+          "duration": 10
+        },
+        {
+          "id": "e-east-foyer-arena",
+          "from": "n-east-foyer",
+          "to": "n-hack-arena",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 22,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 22.4,
+          "duration": 18,
+          "landmark": "Hack Arena West Doors"
+        },
+        {
+          "id": "e-east-foyer-spine",
+          "from": "n-east-foyer",
+          "to": "n-east-corridor-mid",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 20,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 20.4,
+          "duration": 16
+        },
+        {
+          "id": "e-east-spine-arena",
+          "from": "n-east-corridor-mid",
+          "to": "n-hack-arena",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 14,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 14,
+          "duration": 11,
+          "landmark": "Hack Arena South Doors"
+        },
+        {
+          "id": "e-east-spine-pod-d",
+          "from": "n-east-corridor-mid",
+          "to": "n-pod-d",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 10,
+          "duration": 8
+        },
+        {
+          "id": "e-east-pod-d-exit",
+          "from": "n-pod-d",
+          "to": "n-east-exit-gate",
+          "direction": "forward",
+          "kind": "doorway",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 10,
+          "duration": 8,
+          "landmark": "One-Way East Courtyard Exit"
+        },
+        {
+          "id": "e-east-foyer-stairs",
+          "from": "n-east-foyer",
+          "to": "n-east-stairs-0",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 16,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 16,
+          "duration": 13
+        },
+        {
+          "id": "e-east-foyer-lift",
+          "from": "n-east-foyer",
+          "to": "n-east-lift-0",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 19,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 18.9,
+          "duration": 15
+        },
+        {
+          "id": "e-east-spine-lift",
+          "from": "n-east-corridor-mid",
+          "to": "n-east-lift-0",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 16,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 15.6,
+          "duration": 12
+        },
+        {
+          "id": "e-east-spine-svclift",
+          "from": "n-east-corridor-mid",
+          "to": "n-east-svc-lift-0",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 16,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 15.6,
+          "duration": 12
+        },
+        {
+          "id": "e-east-stairs-01",
+          "from": "n-east-stairs-0",
+          "to": "n-east-stairs-1",
+          "direction": "both",
+          "kind": "stairs",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "not-step-free",
+            "reason": "24 steel risers between Ground and Level 1"
+          },
+          "exitHeading": {
+            "atFrom": 0,
+            "atTo": 0
+          },
+          "distance": 9,
+          "duration": 14,
+          "landmark": "East Main Staircase"
+        },
+        {
+          "id": "e-east-lift-01",
+          "from": "n-east-lift-0",
+          "to": "n-east-lift-1",
+          "direction": "both",
+          "kind": "lift",
+          "cost": 22,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: 1100mm clear door, tactile buttons, level cab threshold"
+          },
+          "exitHeading": {
+            "atFrom": 0,
+            "atTo": 0
+          },
+          "distance": 4.5,
+          "duration": 28,
+          "landmark": "East Main Glass Lift"
+        },
+        {
+          "id": "e-east-svc-lift-01",
+          "from": "n-east-svc-lift-0",
+          "to": "n-east-svc-lift-1",
+          "direction": "both",
+          "kind": "lift",
+          "cost": 30,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "unknown"
+          },
+          "exitHeading": {
+            "atFrom": 0,
+            "atTo": 0
+          },
+          "distance": 4.5,
+          "duration": 35,
+          "landmark": "East Service Lift (Unverified)"
+        },
+        {
+          "id": "e-east-sky-l1",
+          "from": "n-skybridge-east",
+          "to": "n-east-l1-jct",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 22,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 21.5,
+          "duration": 17
+        },
+        {
+          "id": "e-east-stairs1-l1",
+          "from": "n-east-stairs-1",
+          "to": "n-east-l1-jct",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 19,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 18.9,
+          "duration": 15
+        },
+        {
+          "id": "e-east-lift1-l1",
+          "from": "n-east-lift-1",
+          "to": "n-east-l1-jct",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 16,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 16,
+          "duration": 13
+        },
+        {
+          "id": "e-east-svclift1-l1",
+          "from": "n-east-svc-lift-1",
+          "to": "n-pod-c",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 12,
+          "duration": 10
+        },
+        {
+          "id": "e-east-l1-mentor",
+          "from": "n-east-l1-jct",
+          "to": "n-mentor-lounge",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 17,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 17.2,
+          "duration": 14
+        },
+        {
+          "id": "e-east-l1-pod-a",
+          "from": "n-east-l1-jct",
+          "to": "n-pod-a",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 17,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 17.2,
+          "duration": 14
+        },
+        {
+          "id": "e-east-l1-pod-b",
+          "from": "n-east-l1-jct",
+          "to": "n-pod-b",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 21,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 20.9,
+          "duration": 17
+        },
+        {
+          "id": "e-east-l1-pod-c",
+          "from": "n-east-l1-jct",
+          "to": "n-pod-c",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 20,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 20.4,
+          "duration": 16
+        },
+        {
+          "id": "e-south-entry-foyer",
+          "from": "n-south-north-door",
+          "to": "n-south-foyer",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 10,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 10,
+          "duration": 8
+        },
+        {
+          "id": "e-south-foyer-expo",
+          "from": "n-south-foyer",
+          "to": "n-exhibition",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 15,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 14.6,
+          "duration": 12
+        },
+        {
+          "id": "e-south-foyer-cafe",
+          "from": "n-south-foyer",
+          "to": "n-cafeteria",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 15,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 14.6,
+          "duration": 12
+        },
+        {
+          "id": "e-south-foyer-stairs",
+          "from": "n-south-foyer",
+          "to": "n-south-stairs-0",
+          "direction": "both",
+          "kind": "corridor",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 12,
+          "duration": 10
+        },
+        {
+          "id": "e-south-stairs-01",
+          "from": "n-south-stairs-0",
+          "to": "n-south-stairs-1",
+          "direction": "both",
+          "kind": "stairs",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "not-step-free",
+            "reason": "20 timber risers; no lift or ramp serves the Quiet Loft"
+          },
+          "exitHeading": {
+            "atFrom": 0,
+            "atTo": 270
+          },
+          "distance": 8.5,
+          "duration": 14,
+          "landmark": "South Oak Staircase"
+        },
+        {
+          "id": "e-south-stairs1-quiet",
+          "from": "n-south-stairs-1",
+          "to": "n-quiet-loft",
+          "direction": "both",
+          "kind": "doorway",
+          "cost": 12,
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Illustrative demo audit: level paved surface, minimum 1800mm clear width"
+          },
+          "distance": 12,
+          "duration": 10
+        }
+      ]
+    },
+    "destinations": [
+      {
+        "id": "dest-registration",
+        "nodeId": "n-reg-desk",
+        "name": "Registration Desk",
+        "category": "registration",
+        "enabled": true,
+        "description": "Badge pickup, welcome kits, and attendee check-in.",
+        "keywords": [
+          "check-in",
+          "badges",
+          "entry"
+        ]
+      },
+      {
+        "id": "dest-help-desk",
+        "nodeId": "n-help-desk",
+        "name": "Help Desk",
+        "category": "help",
+        "enabled": true,
+        "description": "Lost items, accessibility support, Wi-Fi credentials, and organizer assistance.",
+        "keywords": [
+          "info",
+          "support",
+          "accessibility"
+        ]
+      },
+      {
+        "id": "dest-auditorium",
+        "nodeId": "n-auditorium",
+        "name": "Main Auditorium",
+        "category": "stage",
+        "enabled": true,
+        "description": "Keynotes, opening ceremony, and plenary announcements.",
+        "keywords": [
+          "keynote",
+          "stage",
+          "talks"
+        ]
+      },
+      {
+        "id": "dest-north-restrooms",
+        "nodeId": "n-north-restrooms",
+        "name": "North Restrooms",
+        "category": "facilities",
+        "enabled": true,
+        "description": "Ground-floor restrooms including step-free accessible stall.",
+        "keywords": [
+          "washrooms",
+          "toilets",
+          "accessible"
+        ]
+      },
+      {
+        "id": "dest-workshop-alpha",
+        "nodeId": "n-workshop-alpha",
+        "name": "Workshop Alpha",
+        "category": "workshop",
+        "enabled": true,
+        "description": "40-seat software and AI hands-on workshop room on North Hall Level 1.",
+        "keywords": [
+          "session",
+          "training",
+          "room-a"
+        ]
+      },
+      {
+        "id": "dest-workshop-beta",
+        "nodeId": "n-workshop-beta",
+        "name": "Workshop Beta",
+        "category": "workshop",
+        "enabled": true,
+        "description": "40-seat hardware and systems workshop room on North Hall Level 1.",
+        "keywords": [
+          "session",
+          "training",
+          "room-b"
+        ]
+      },
+      {
+        "id": "dest-hack-arena",
+        "nodeId": "n-hack-arena",
+        "name": "Hack Arena",
+        "category": "workspace",
+        "enabled": true,
+        "description": "Primary open hacking hall with power drops, high-density tables, and stage monitor.",
+        "keywords": [
+          "hackathon",
+          "main-hall",
+          "coding"
+        ]
+      },
+      {
+        "id": "dest-mentor-lounge",
+        "nodeId": "n-mentor-lounge",
+        "name": "Mentor Lounge",
+        "category": "mentoring",
+        "enabled": true,
+        "description": "Bookable 1-on-1 architecture, design, and pitch review tables.",
+        "keywords": [
+          "mentors",
+          "advisors",
+          "office-hours"
+        ]
+      },
+      {
+        "id": "dest-pod-alpha",
+        "nodeId": "n-pod-a",
+        "name": "Team Pod Alpha",
+        "category": "workspace",
+        "enabled": true,
+        "description": "Assigned team workspace bay on East Foundry Level 1 (North).",
+        "keywords": [
+          "pod-a",
+          "team-bay"
+        ]
+      },
+      {
+        "id": "dest-pod-beta",
+        "nodeId": "n-pod-b",
+        "name": "Team Pod Beta",
+        "category": "workspace",
+        "enabled": true,
+        "description": "Assigned team workspace bay on East Foundry Level 1 (Northeast).",
+        "keywords": [
+          "pod-b",
+          "team-bay"
+        ]
+      },
+      {
+        "id": "dest-pod-gamma",
+        "nodeId": "n-pod-c",
+        "name": "Team Pod Gamma",
+        "category": "workspace",
+        "enabled": true,
+        "description": "Assigned team workspace bay on East Foundry Level 1 (East).",
+        "keywords": [
+          "pod-c",
+          "team-bay"
+        ]
+      },
+      {
+        "id": "dest-pod-delta",
+        "nodeId": "n-pod-d",
+        "name": "Team Pod Delta",
+        "category": "workspace",
+        "enabled": true,
+        "description": "Step-free ground-floor team workspace bay in East Foundry.",
+        "keywords": [
+          "pod-d",
+          "team-bay",
+          "ground"
+        ]
+      },
+      {
+        "id": "dest-exhibition",
+        "nodeId": "n-exhibition",
+        "name": "Exhibition Hall",
+        "category": "other",
+        "enabled": true,
+        "description": "Sponsor booths, hardware showcases, and final project demos.",
+        "keywords": [
+          "expo",
+          "booths",
+          "demos"
+        ]
+      },
+      {
+        "id": "dest-cafeteria",
+        "nodeId": "n-cafeteria",
+        "name": "Cafeteria",
+        "category": "food",
+        "enabled": true,
+        "description": "Meals, midnight snacks, water refill stations, and coffee bar.",
+        "keywords": [
+          "food",
+          "coffee",
+          "lunch",
+          "dinner"
+        ]
+      },
+      {
+        "id": "dest-quiet-loft",
+        "nodeId": "n-quiet-loft",
+        "name": "Quiet Loft",
+        "category": "facilities",
+        "enabled": true,
+        "description": "Low-noise rest and focus mezzanine above South Commons (stairs only).",
+        "keywords": [
+          "quiet",
+          "rest",
+          "study",
+          "silent"
+        ]
+      },
+      {
+        "id": "dest-main-exit",
+        "nodeId": "n-main-gate",
+        "name": "Main Entrance / Exit",
+        "category": "exit",
+        "enabled": true,
+        "description": "Primary public arrival and departure gate at Central Plaza.",
+        "keywords": [
+          "gate",
+          "drop-off",
+          "exit"
+        ]
+      },
+      {
+        "id": "dest-east-exit",
+        "nodeId": "n-east-exit-gate",
+        "name": "East Courtyard Exit",
+        "category": "exit",
+        "enabled": true,
+        "description": "One-way departure gate from East Foundry ground floor.",
+        "keywords": [
+          "exit",
+          "east-gate"
+        ]
+      }
+    ],
+    "activities": [
+      {
+        "id": "act-opening-keynote",
+        "title": "Opening Keynote & Problem Briefs",
+        "destinationId": "dest-auditorium",
+        "startsAt": "2027-02-12T09:30:00+05:30",
+        "endsAt": "2027-02-12T10:30:00+05:30",
+        "status": "scheduled",
+        "host": "Festival Program Committee",
+        "description": "Welcome address, judging rubric overview, and track announcements."
+      },
+      {
+        "id": "act-hack-kickoff",
+        "title": "Hackathon Build Kickoff",
+        "destinationId": "dest-hack-arena",
+        "startsAt": "2027-02-12T10:45:00+05:30",
+        "endsAt": "2027-02-12T11:30:00+05:30",
+        "status": "scheduled",
+        "host": "Operations Team",
+        "description": "Table check-in, hardware kit distribution, and workspace orientation."
+      },
+      {
+        "id": "act-ws-edge-ai",
+        "title": "Workshop: Edge AI Prototyping",
+        "destinationId": "dest-workshop-alpha",
+        "startsAt": "2027-02-12T13:00:00+05:30",
+        "endsAt": "2027-02-12T14:30:00+05:30",
+        "status": "scheduled",
+        "host": "Dr. Kavitha Rao (Fictional)",
+        "description": "Hands-on quantization and on-device inference session."
+      },
+      {
+        "id": "act-ws-civic-data",
+        "title": "Workshop: Civic Data Pipelines",
+        "destinationId": "dest-workshop-beta",
+        "startsAt": "2027-02-12T15:00:00+05:30",
+        "endsAt": "2027-02-12T16:30:00+05:30",
+        "status": "scheduled",
+        "host": "Vikramaditya Sen (Fictional)",
+        "description": "Building resilient public-transit and utility telemetry feeds."
+      },
+      {
+        "id": "act-mentor-hours",
+        "title": "Architecture Mentor Office Hours",
+        "destinationId": "dest-mentor-lounge",
+        "startsAt": "2027-02-12T17:00:00+05:30",
+        "endsAt": "2027-02-12T19:00:00+05:30",
+        "status": "scheduled",
+        "host": "Visiting Industry Mentors",
+        "description": "15-minute drop-in reviews for system design and demo scope."
+      },
+      {
+        "id": "act-expo-demos",
+        "title": "Final Demo Showcase",
+        "destinationId": "dest-exhibition",
+        "startsAt": "2027-02-13T15:00:00+05:30",
+        "endsAt": "2027-02-13T18:00:00+05:30",
+        "status": "scheduled",
+        "host": "Judging Panel",
+        "description": "Live booth demonstrations and open attendee showcase."
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp-main-gate",
+        "nodeId": "n-main-gate",
+        "name": "Main Entrance Gate",
+        "facing": 90
+      },
+      {
+        "id": "cp-registration",
+        "nodeId": "n-reg-desk",
+        "name": "Registration Desk",
+        "facing": 90
+      },
+      {
+        "id": "cp-plaza-hub",
+        "nodeId": "n-plaza-hub",
+        "name": "Central Plaza Hub",
+        "facing": 0
+      },
+      {
+        "id": "cp-east-foyer",
+        "nodeId": "n-east-foyer",
+        "name": "East Foundry Foyer",
+        "facing": 90
+      },
+      {
+        "id": "cp-south-foyer",
+        "nodeId": "n-south-foyer",
+        "name": "South Commons Foyer",
+        "facing": 180
+      },
+      {
+        "id": "cp-east-l1",
+        "nodeId": "n-east-l1-jct",
+        "name": "East Level 1 Concourse",
+        "facing": 90
+      }
+    ],
+    "notices": []
+  }
+}
