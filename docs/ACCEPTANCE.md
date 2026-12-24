@@ -17,8 +17,8 @@
 
 Definitions are in `docs/CONTRACTS.md`.
 
-**Engine.** Covered by the developer's own tests in `src/core/__tests__/`. Independent
-acceptance by Codex is still open.
+**Engine.** Covered by the developer's own tests in `src/core/__tests__/` and, independently,
+by Codex in `tests/integration/`. Results: `tests/WM-02Q-R1.md`.
 
 | | Requirement |
 | --- | --- |
@@ -41,8 +41,10 @@ acceptance by Codex is still open.
 | E17 | Closing and reopening an edge restores identical signs |
 | E18 | The largest venue allowed by `LIMITS` is handled in seconds, a real one in milliseconds; record the times measured |
 
-**Application.** Not yet met. For A1 to A3 the engine side exists (`src/services/`,
-`src/core/documents/`), but no interface uses it.
+**Application.** A1 to A4 and A6 to A11 are covered by Codex's browser tests in
+`tests/browser/`, on desktop Edge and an emulated phone. Partly covered: A5 (page layout, sizes
+and QR codes in PDFs, never on paper) and A12 (keyboard entry, choosing a destination, focus and
+reduced motion, not every control). Open: A13, which needs a deployment and a real phone.
 
 | | Requirement |
 | --- | --- |

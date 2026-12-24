@@ -62,6 +62,13 @@ const totals = (totalCost: number, metres: number, seconds: number) => ({
   duration: { status: 'measured', value: expect.closeTo(seconds, 6) },
 });
 
+/** docs/SUBMISSION.md quotes these numbers. */
+function count(faces: readonly { readonly status: string }[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const { status } of faces) counts[status] = (counts[status] ?? 0) + 1;
+  return counts;
+}
+
 describe('demonstration scenarios', () => {
   it.each(profiles)('A: registration to Hack Arena, %s', (profile) => {
     const found = route(event, at('cp-registration'), 'dest-hack-arena', profile);
@@ -77,6 +84,7 @@ describe('demonstration scenarios', () => {
 
   it('B: a complete sign package, except step-free to the Quiet Loft', () => {
     const signs = compileSignage(model(event), plan);
+    expect(signs.faces).toHaveLength(44);
     expect(signs.conflicts).toEqual([]);
     expect(signs.unsigned).toHaveLength(6);
     expect(new Set(signs.unsigned.map((journey) => journey.checkpointId)).size).toBe(6);
@@ -108,7 +116,8 @@ describe('demonstration scenarios', () => {
     const signs = compileSignage(model(event), missing);
     expect(signs.faces.map((face) => face.id)).not.toContain('n-north-east-jct:edge:e-atrium-ne-jct');
 
-    const { walks } = checkCoverage(model(event), signs, plan);
+    const { walks, failedCount } = checkCoverage(model(event), signs, plan);
+    expect(failedCount).toBe(6 + 3);
     const outcome = (to: string, profile: RouteProfile) =>
       walks.find(
         (walk) =>
@@ -158,6 +167,7 @@ describe('demonstration scenarios', () => {
     }
     // The document also lists this one, but there is only one way on, so it needs no sign.
     expect(statusesAt('n-plaza-east-jct').size).toBe(0);
+    expect(count(faces)).toEqual({ unchanged: 27, modified: 11, obsolete: 6 });
     // Nothing in South Commons changes.
     expect(statusesAt('n-south-foyer')).toEqual(new Set(['unchanged']));
 
@@ -186,6 +196,7 @@ describe('demonstration scenarios', () => {
       expect(face.status === 'unchanged', face.faceId).toBe(!listed(face.faceId));
       if (face.status === 'modified') expect(face.destinationIds).toEqual(['dest-workshop-alpha']);
     }
+    expect(count(report.signage.faces)).toEqual({ unchanged: 24, modified: 20 });
     const disabled = report.after.unsigned.filter((journey) => journey.destinationId === 'dest-workshop-alpha');
     expect(disabled).toHaveLength(plan.checkpointIds.length * plan.profiles.length);
     expect(new Set(disabled.map((journey) => journey.reason.code))).toEqual(new Set(['destination-disabled']));

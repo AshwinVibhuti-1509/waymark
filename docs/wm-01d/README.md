@@ -4,6 +4,9 @@
 **Fictional Event**: **KINETICA 2027** at **Veridian Civic Tech Pavilion (Fictional)**  
 **Contract Alignment**: Conforms strictly to `src/contracts/*.ts` and `src/core/validation/schema.ts` (`schemaVersion: 1`).
 
+> **Corrections.** Some expected outcomes here were hypotheses that testing disproved. The checked
+> figures are in [`docs/SUBMISSION.md`](../SUBMISSION.md).
+
 ---
 
 ## Package Contents

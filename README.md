@@ -1,23 +1,38 @@
-# WAYMARK
+# WAYMARK — RVCE Edition
 
 **The event navigation compiler.** WAYMARK turns a map of a temporary event (a hackathon,
 festival or exhibition) into directional signs, checks that those signs are complete, and
 works out which printed signs become wrong when the venue changes.
 
-- **WAYMARK Studio**: organizers draw the venue, compile signs, test them and close corridors.
-- **WAYMARK Go**: attendees scan a checkpoint and follow directions on a phone.
+An independent student project, not affiliated with or endorsed by RV College of Engineering.
 
-## Status
+## What it does
 
-| Works | Not built yet |
+- **Studio**, for organizers: edit the venue, compile signs, find where a visitor would get
+  lost, close a corridor, see which signs to reprint or take down, and print them with QR codes.
+- **Attend an Event**, on a phone: scan a checkpoint, choose a place, follow the steps. Step-free
+  routes use confirmed connections only. A team pass shows one team its own workspace.
+- **Explore Campus**: a directory of RVCE places, each with its public source.
+
+## What is real and what is invented
+
+| | |
 | --- | --- |
-| Routing, including confirmed step-free routes | Studio and Go interfaces |
-| Sign compiler, coverage check, before-and-after comparison | QR drawing and print layouts |
-| File import and export, publishing without team data | Bundled demonstration event |
-| Saving in the browser | Deployment |
+| **KINETICA 2027**, its venue, distances, teams and people | Invented for demonstration |
+| **RVCE directory**: 14 places with their sources | Real, from public pages read on 24 December 2026; not checked on site |
+| **RVCE paths** | None. Ten possible connections are stored as unverified, and the app gives no directions on campus |
 
-The engine runs without the interface: `npm run engine:demo` takes a sample venue through
-every step. `examples/workflow-output.txt` shows the result.
+## Limits
+
+- Everything is stored in the browser. There are no accounts and nothing syncs. A published
+  change reaches other phones only when the site is deployed again.
+- A team pass is a file, not a login: whoever holds it can read it. All demonstration teams are
+  part of the public app.
+- The visitor check follows fixed rules. It shows whether the signs are complete, not how people
+  behave. In KINETICA, 114 of 120 journeys arrive; the other six are step-free trips to a place
+  that has no step-free route.
+- Tested in desktop Edge and an emulated phone. Not yet with a physical phone, printer or venue.
+- WAYMARK is not an evacuation, life-safety or certified accessibility system.
 
 ## Run it
 
@@ -25,11 +40,7 @@ Requires Node 22.12 or newer. In PowerShell use `npm.cmd` if scripts are blocked
 
     npm ci
     npm run dev            # development server
-    npm run typecheck
-    npm test               # unit tests
-    npm run build          # static site in dist/
-    npm run test:browser   # needs a build first; uses Edge on Windows
-    npm run verify         # all of the above checks
+    npm run verify         # type check, unit tests, build, browser tests (uses Edge on Windows)
     npm run engine:demo    # the engine without a browser; accepts a project file
 
 ## Dependencies
@@ -42,12 +53,12 @@ Requires Node 22.12 or newer. In PowerShell use `npm.cmd` if scripts are blocked
 | vite, typescript, vitest, @playwright/test | Build, types, unit tests, browser tests |
 | jsqr | Tests only: decodes generated QR codes independently |
 
+Licences and data sources: [third-party-notices.txt](public/third-party-notices.txt).
+
 ## Documentation
 
-[Using the engine](FRONTEND_INTEGRATION.md) · [Integration checklist](INTEGRATION_CHECKLIST.md) ·
-[Contract changes](CONTRACT_CHANGES.md) · [Agent rules](AGENTS.md) · [Contract digest](CONTRACT_DIGEST.md) ·
 [Architecture](docs/ARCHITECTURE.md) · [Contracts](docs/CONTRACTS.md) ·
-[Work plan](docs/PARALLEL_WORK_PLAN.md) · [Acceptance](docs/ACCEPTANCE.md) ·
-[Release](docs/RELEASE.md) · [AI disclosure](AI_DISCLOSURE.md)
-
-WAYMARK is not an evacuation, life-safety or certified accessibility system.
+[Contract digest](CONTRACT_DIGEST.md) · [Contract changes](CONTRACT_CHANGES.md) ·
+[Using the engine](FRONTEND_INTEGRATION.md) · [Integration](INTEGRATION_CHECKLIST.md) ·
+[Acceptance](docs/ACCEPTANCE.md) · [Release](docs/RELEASE.md) · [Submission](docs/SUBMISSION.md) ·
+[Agent rules](AGENTS.md) · [Work plan](docs/PARALLEL_WORK_PLAN.md) · [AI disclosure](AI_DISCLOSURE.md)
