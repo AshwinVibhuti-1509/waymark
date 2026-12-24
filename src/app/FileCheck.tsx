@@ -17,8 +17,8 @@ export function FileCheck() {
   }
 
   return (
-    <section className="index-checker" aria-labelledby="file-check-heading">
-      <h2 id="file-check-heading">Check a project file</h2>
+    <section className="index-checker">
+      <h2>Check a project file</h2>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <input
           type="file"
