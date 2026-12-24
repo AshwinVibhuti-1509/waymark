@@ -1,10 +1,10 @@
 # WAYMARK | Judge's walkthrough
 
-**RVCE Edition · v1.2.0 · DORA-CODE Final Gadget**
+**RVCE Edition · v1.2.1 · DORA-CODE Final Gadget**
 
 An independent student project that makes unfamiliar places easier to navigate and helps event organizers keep directional signs correct when a venue changes.
 
-[Open WAYMARK](https://waymark-seven-zeta.vercel.app) · [Source code](https://github.com/AshwinVibhuti-1509/waymark) · [Exact release](https://github.com/AshwinVibhuti-1509/waymark/tree/v1.2.0)
+[Open WAYMARK](https://waymark-seven-zeta.vercel.app) · [Source code](https://github.com/AshwinVibhuti-1509/waymark) · [Exact release](https://github.com/AshwinVibhuti-1509/waymark/tree/v1.2.1)
 
 **Start here:** open the live app in a normal or private browser window. No account or installation is required. Use the same browser throughout the walkthrough so your example event and task progress remain available. A complete tour takes roughly 5–8 minutes; the quick tour takes about 2–3 minutes.
 
@@ -121,7 +121,7 @@ The computational engine is deterministic. AI was used during development, not a
 
 ## 9. Release and verification evidence
 
-**Accepted release:** v1.2.0 · `a70a85291c09d5503117f50b94fb6115088ccb9d`
+**Accepted release:** v1.2.1 · `26e5972b7b52c666de490e6961c5a840a3753109`
 
 | Independent acceptance | Result |
 | --- | ---: |
@@ -133,7 +133,7 @@ The computational engine is deterministic. AI was used during development, not a
 | Production checks | 8/8 |
 | Release-blocking defects | 0 |
 
-These are the reported independent acceptance results for the exact release. The deployment report also confirms all 144 browser tests on the live application. Tests establish software behavior, not real-world survey accuracy or official institutional adoption. Physical phone, printed-sign and outdoor positioning checks were outstanding at release. Overnight activity date formatting and a crowded narrow Host menu are documented non-blocking observations.
+These are the reported independent acceptance results for the exact release. The deployment report also confirms all 144 browser tests on the live application. Tests establish software behavior, not real-world survey accuracy or official institutional adoption. Physical phone, printed-sign and outdoor positioning checks were outstanding at release. Overnight activity date formatting is a documented non-blocking observation. Version 1.2.1 refines the appearance of 1.2.0; places, routes and events are the same.
 
 ## 10. Human contribution and AI disclosure
 
@@ -145,12 +145,12 @@ The project owner identified the problem, set the product direction, supplied fi
 - Gemini Task: research, campus validation advice and knowledge transfer.
 - OpenAI Codex: independent computational and browser acceptance.
 
-[Full AI disclosure](https://github.com/AshwinVibhuti-1509/waymark/blob/v1.2.0/AI_DISCLOSURE.md) · [Original development mandates](https://github.com/AshwinVibhuti-1509/waymark/tree/v1.2.0/prompts)
+[Full AI disclosure](https://github.com/AshwinVibhuti-1509/waymark/blob/v1.2.1/AI_DISCLOSURE.md) · [Original development mandates](https://github.com/AshwinVibhuti-1509/waymark/tree/v1.2.1/prompts)
 
 ## 11. Scope and limitations
 
 WAYMARK is an independent student project, not an official RVCE service. Campus coordinates and pedestrian distances have not been surveyed, building directions end at an exterior approach, and unverified facilities do not receive directions. GPS position is experimental and optional; automatic route progression and host-side individual tracking are not provided. Events and completion are browser-local, and the sample Campus Welcome Day and KINETICA event are fictional. No paid runtime AI service is required.
 
-[Read the owner guide](https://github.com/AshwinVibhuti-1509/waymark/blob/v1.2.0/docs/OWNER-GUIDE.md) · [Submission facts](https://github.com/AshwinVibhuti-1509/waymark/blob/v1.2.0/docs/SUBMISSION.md) · [OpenStreetMap attribution and ODbL](https://www.openstreetmap.org/copyright)
+[Read the owner guide](https://github.com/AshwinVibhuti-1509/waymark/blob/v1.2.1/docs/OWNER-GUIDE.md) · [Submission facts](https://github.com/AshwinVibhuti-1509/waymark/blob/v1.2.1/docs/SUBMISSION.md) · [OpenStreetMap attribution and ODbL](https://www.openstreetmap.org/copyright)
 
 **The takeaway:** WAYMARK gives a participant directions and gives an organizer a practical way to generate, test and update those directions when the environment changes.
