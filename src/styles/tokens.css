@@ -1,9 +1,58 @@
-/* Proposed palette from the mandate. WM-01U owns and may refine this file. */
+/* WAYMARK Design System — Swiss International Typographic Style / Architectural Drafting */
+
 :root {
+  /* 60% Paper & Drafting Ground */
   --paper: #f3efe5;
-  --ink: #24231f;
-  --signal: #b83c29;
-  --concrete: #d8d2c6;
+  --paper-raised: #f9f6f0;
+  --paper-sunk: #e8e2d5;
   --white: #ffffff;
+
+  /* 30% Architectural Ink & Concrete Structure */
+  --ink: #24231f;
+  --ink-2: #46433c;
+  --ink-3: #5f5a50;
+  --concrete: #d8d2c6;
+  --concrete-strong: #b4ab9a;
+  --concrete-wash: #e5dfd2;
+
+  /* 10% Signal Semantics */
+  --signal: #b83c29;
+  --signal-dark: #8e2c1c;
+  --signal-soft: #f2ddd8;
+  --signal-border: #d99d92;
+
   --team: #8d759e;
+  --team-dark: #604870;
+  --team-soft: #ebe4ef;
+
+  --valid: #295944;
+  --valid-soft: #dde9e2;
+
+  --amber: #8a560c;
+  --amber-soft: #f3e6ce;
+  --amber-border: #d5b278;
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  /* Radii & Hairlines */
+  --radius-xs: 2px;
+  --rule: 1px solid var(--concrete);
+  --rule-strong: 1px solid var(--concrete-strong);
+  --rule-ink: 1px solid var(--ink);
+  --rule-heavy: 2px solid var(--ink);
+
+  /* Accessible touch target floor */
+  --tap-min: 44px;
+
+  /* Layout metrics */
+  --topbar-h: 60px;
+  --rail-w: 60px;
+  --inspector-w: 390px;
+
+  /* Motion */
+  --ease-swiss: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
 }

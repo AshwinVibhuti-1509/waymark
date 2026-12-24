@@ -1,0 +1,353 @@
+/* WAYMARK Go — Mobile-First Attendee Navigation Interface */
+
+.go-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.go-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: var(--paper-sunk);
+  border-bottom: var(--rule);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.go-preview-bar button {
+  min-height: var(--tap-min);
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid var(--concrete-strong);
+  background: var(--paper-raised);
+}
+
+.go-preview-bar button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.go-stage {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 16px 12px 24px;
+  background: var(--paper-sunk);
+}
+
+.go-device {
+  width: 100%;
+  max-width: 440px;
+  min-height: 700px;
+  background: var(--paper);
+  border: var(--rule-heavy);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.go-device[data-width='full'] {
+  max-width: 960px;
+}
+
+.go-device[data-width='320'] {
+  max-width: 320px;
+}
+
+.go-device[data-width='375'] {
+  max-width: 375px;
+}
+
+.go-device[data-width='390'] {
+  max-width: 390px;
+}
+
+.go-head {
+  background: var(--ink);
+  color: var(--white);
+  padding: 12px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.go-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.go-event-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.go-demo-banner {
+  background: var(--amber-soft);
+  color: #4f3105;
+  border-bottom: 1px solid var(--amber-border);
+  padding: 7px 12px;
+  font-size: 11px;
+  line-height: 1.38;
+  flex-shrink: 0;
+}
+
+.go-checkpoint-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--paper-raised);
+  border-bottom: var(--rule-ink);
+  flex-shrink: 0;
+}
+
+.go-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.go-section {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.go-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--white);
+  border: var(--rule-ink);
+  min-height: var(--tap-min);
+}
+
+.go-search-box input {
+  flex: 1;
+  min-height: var(--tap-min);
+  border: none;
+  background: transparent;
+  outline: none;
+  min-width: 0;
+  font-size: 14px;
+}
+
+.go-dest-item {
+  width: 100%;
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  background: var(--white);
+  border: var(--rule-strong);
+  text-align: left;
+}
+
+.go-dest-item:hover {
+  border-color: var(--ink);
+  background: var(--paper-raised);
+}
+
+.go-dest-item[data-active='true'] {
+  border-color: var(--signal);
+  border-width: 2px;
+  padding: 9px;
+}
+
+.go-dest-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 1px solid var(--concrete-strong);
+  color: var(--ink);
+}
+
+.go-dest-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.go-dest-sub {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.go-map-frame {
+  height: 250px;
+  flex-shrink: 0;
+  position: relative;
+  border-bottom: var(--rule-ink);
+  background: var(--paper-sunk);
+  overflow: hidden;
+}
+
+.go-floor-strip {
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  border-bottom: var(--rule);
+  background: var(--paper-raised);
+}
+
+.go-route-summary {
+  background: var(--ink);
+  color: var(--white);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.go-route-summary[data-failed='true'] {
+  background: var(--signal-dark);
+}
+
+.go-step-card {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px;
+  background: var(--white);
+  border: var(--rule-strong);
+  border-left: 3px solid var(--ink);
+}
+
+.go-step-card[data-kind='transition'] {
+  border-left-color: var(--signal);
+  background: #fffaf9;
+}
+
+.go-step-card[data-kind='arrive'] {
+  border-left-color: var(--valid);
+  background: var(--valid-soft);
+}
+
+.go-step-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border: 1px solid var(--concrete-strong);
+}
+
+.go-team-card {
+  background: var(--white);
+  border: 2px solid var(--team);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.go-member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--concrete);
+  font-size: 12.5px;
+}
+
+.go-member-row:last-child {
+  border-bottom: none;
+}
+
+.go-notice-card {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-left: 3px solid var(--amber);
+  padding: 10px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.go-tabbar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: var(--rule-heavy);
+  background: var(--paper-raised);
+  flex-shrink: 0;
+}
+
+.go-tab {
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-right: var(--rule);
+  border-top: 3px solid transparent;
+}
+
+.go-tab:last-child {
+  border-right: none;
+}
+
+.go-tab[aria-selected='true'] {
+  background: var(--white);
+  color: var(--ink);
+  border-top-color: var(--signal);
+}
+
+@media (max-width: 760px) {
+  .go-shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .go-preview-bar {
+    display: none;
+  }
+  .go-stage {
+    padding: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .go-device {
+    max-width: none !important;
+    min-height: 0;
+    height: 100%;
+    border: none;
+  }
+  .go-tabbar {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
