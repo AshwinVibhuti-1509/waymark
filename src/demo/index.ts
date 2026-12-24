@@ -6,5 +6,6 @@ export type DemoProject =
   | { readonly status: 'available'; readonly text: string }
   | { readonly status: 'not-available' };
 
-/* WM-01D: import the dataset with `import text from './event.json?raw'`. */
-export const demoProject: DemoProject = { status: 'not-available' };
+import text from './waymark-demo-project.json?raw';
+
+export const demoProject: DemoProject = { status: 'available', text };
