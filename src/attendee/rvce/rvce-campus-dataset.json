@@ -1,0 +1,368 @@
+{
+  "format": "waymark.explore-campus",
+  "schemaVersion": 1,
+  "waymarkContractCompat": {
+    "targetEventSchemaVersion": 1,
+    "routingReady": false,
+    "reason": "Public institutional sources confirm landmark identities and general descriptions, but do not provide surveyed building coordinates, pedestrian edge distances, or per-edge step-free audits. Unverified candidate connections below MUST NOT be treated as navigable routes."
+  },
+  "campus": {
+    "id": "rvce-bengaluru",
+    "name": "R. V. College of Engineering (RVCE)",
+    "address": "Mysore Road, RV Vidyaniketan Post, Bengaluru, Karnataka 560059, India",
+    "timeZone": "Asia/Kolkata",
+    "areaAcres": 16.85,
+    "referenceCoordinates": {
+      "lat": 12.923925,
+      "lng": 77.499661,
+      "precision": "campus-centroid",
+      "sourceId": "SRC-13",
+      "attribution": "Wikidata Q7273419 / Map data © OpenStreetMap contributors (ODbL)"
+    },
+    "lastVerifiedDate": "2026-12-24"
+  },
+  "verifiedLandmarks": [
+    {
+      "id": "rvce-pattanagere-metro-a",
+      "name": "Pattanagere Metro Station (Exit A)",
+      "waymarkCategory": "exit",
+      "exploreCategory": "transit",
+      "description": "Nearest Namma Metro Purple Line station on Mysore Road; Entry/Exit Point A serves the RVCE and RV University side.",
+      "sourceIds": ["SRC-14"],
+      "verificationStatus": "verified-public",
+      "coordinates": { "lat": 12.924415, "lng": 77.498256, "precision": "station" },
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Public transit station outside campus perimeter; campus gate entry still required."
+      },
+      "defaultStopDurationSeconds": null
+    },
+    {
+      "id": "rvce-campus-main",
+      "name": "RVCE Campus Main Reference",
+      "waymarkCategory": "registration",
+      "exploreCategory": "entrance",
+      "description": "16.85-acre RVCE campus on Mysore Road (est. 1963, RSST, VTU autonomous, NAAC A+).",
+      "sourceIds": ["SRC-01", "SRC-09", "SRC-13"],
+      "verificationStatus": "verified-campus-level",
+      "coordinates": { "lat": 12.923925, "lng": 77.499661, "precision": "campus-centroid" },
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Campus gate entry subject to security check and event registration."
+      },
+      "defaultStopDurationSeconds": null
+    },
+    {
+      "id": "rvce-cafe-mingos",
+      "name": "Food Court (Cafe Mingos)",
+      "waymarkCategory": "food",
+      "exploreCategory": "food",
+      "description": "Two-floor campus food court (~500 sq m) with indoor and outdoor seating for over 1,000 people and self-service counters.",
+      "sourceIds": ["SRC-02", "SRC-03", "SRC-09"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Open to students, staff, and event visitors; exact daily hours not published on official page."
+      },
+      "defaultStopDurationSeconds": 900
+    },
+    {
+      "id": "rvce-mini-canteen",
+      "name": "Mini Canteen / Extension Food Counter",
+      "waymarkCategory": "food",
+      "exploreCategory": "food",
+      "description": "Secondary food counter located on the opposite side of campus from the Main Canteen.",
+      "sourceIds": ["SRC-09"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Verify operating status during weekend or evening events."
+      },
+      "defaultStopDurationSeconds": 600
+    },
+    {
+      "id": "rvce-reprographics",
+      "name": "Reprographic Services",
+      "waymarkCategory": "facilities",
+      "exploreCategory": "services",
+      "description": "On-campus printing and documentation facility located next to the Food Court.",
+      "sourceIds": ["SRC-09"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Operating hours not published on official site."
+      },
+      "defaultStopDurationSeconds": 300
+    },
+    {
+      "id": "rvce-iem-auditorium",
+      "name": "IEM Auditorium & Seminar Halls",
+      "waymarkCategory": "stage",
+      "exploreCategory": "event-venue",
+      "description": "Primary institutional auditorium and seminar spaces for conferences, talks, workshops, and cultural programs.",
+      "sourceIds": ["SRC-04", "SRC-05"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Access governed by scheduled event program."
+      },
+      "defaultStopDurationSeconds": 600
+    },
+    {
+      "id": "rvce-central-library",
+      "name": "Central Library (Library Block, 3rd & 4th Floors)",
+      "waymarkCategory": "other",
+      "exploreCategory": "academic-landmark",
+      "description": "Established 1963; 1,96,915+ volumes, Digital Library (1,730 sq ft), semi-open reading area, and 4th-floor Amphitheatre (2,160 sq ft). Published hours: Mon–Fri 9:00 AM–9:00 PM.",
+      "sourceIds": ["SRC-06", "SRC-07"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": false,
+        "restrictions": "RFID entry gates and borrowing restricted to members; event visitors require organizer or library permission."
+      },
+      "defaultStopDurationSeconds": 600
+    },
+    {
+      "id": "rvce-football-athletics-field",
+      "name": "Football & Athletics Field",
+      "waymarkCategory": "other",
+      "exploreCategory": "open-space",
+      "description": "6,300 sq m outdoor field for football, hockey, athletics, and outdoor events, located adjacent to the Architecture Block.",
+      "sourceIds": ["SRC-08"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Public outdoor area; field surface may be cordoned during matches or fest stage setup."
+      },
+      "defaultStopDurationSeconds": 480
+    },
+    {
+      "id": "rvce-tennis-volleyball-courts",
+      "name": "Tennis & Volleyball Courts (New Sports Complex)",
+      "waymarkCategory": "other",
+      "exploreCategory": "sports",
+      "description": "Two international-standard synthetic tennis courts and adjacent volleyball court in front of the New Sports Complex.",
+      "sourceIds": ["SRC-08"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Perimeter viewing open; playing surface restricted to scheduled participants."
+      },
+      "defaultStopDurationSeconds": 300
+    },
+    {
+      "id": "rvce-old-sports-complex",
+      "name": "Old Sports Complex",
+      "waymarkCategory": "other",
+      "exploreCategory": "sports",
+      "description": "Houses 300 sq m wooden shuttle badminton court, 144 sq m table tennis hall, and indoor chess/carrom room.",
+      "sourceIds": ["SRC-08"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": false,
+        "restrictions": "Indoor courts restricted to students, staff, and registered tournament participants."
+      },
+      "defaultStopDurationSeconds": 300
+    },
+    {
+      "id": "rvce-health-centre",
+      "name": "Campus Health Centre",
+      "waymarkCategory": "help",
+      "exploreCategory": "medical-help",
+      "description": "On-campus health centre with stationed ambulance; published hours 9:00 AM–7:00 PM.",
+      "sourceIds": ["SRC-02", "SRC-09"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Medical assistance; 5:00–7:00 PM clinical slot prioritized for hostel residents."
+      },
+      "defaultStopDurationSeconds": null
+    },
+    {
+      "id": "rvce-kotak-bank-atm",
+      "name": "Kotak Mahindra Bank (RVCE Branch & ATM)",
+      "waymarkCategory": "facilities",
+      "exploreCategory": "services",
+      "description": "On-campus air-conditioned bank branch and ATM facility.",
+      "sourceIds": ["SRC-02", "SRC-09"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Branch follows standard banking hours; ATM subject to campus access."
+      },
+      "defaultStopDurationSeconds": 300
+    },
+    {
+      "id": "rvce-post-office",
+      "name": "R.V. Vidyaniketan Post Office",
+      "waymarkCategory": "facilities",
+      "exploreCategory": "services",
+      "description": "On-campus branch post office (~20 sq m) handling inward and outward mail.",
+      "sourceIds": ["SRC-09"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Standard postal hours (not published on RVCE site)."
+      },
+      "defaultStopDurationSeconds": 300
+    },
+    {
+      "id": "rvce-academic-blocks-zone",
+      "name": "Academic Department Blocks (Exteriors & Event Foyers)",
+      "waymarkCategory": "other",
+      "exploreCategory": "academic-landmark",
+      "description": "14+ engineering and PG departments (Aerospace, AI/ML, Biotechnology, Chemical, Civil, CSE, EEE, ECE, EIE, ETE, IEM, ISE, Mechanical, MCA) plus Architecture Block.",
+      "sourceIds": ["SRC-01", "SRC-08", "SRC-10"],
+      "verificationStatus": "verified-directory-only",
+      "coordinates": null,
+      "visitorAccess": {
+        "publiclyAccessible": true,
+        "restrictions": "Exterior walkways and event-designated seminar halls only; classrooms, faculty offices, and research labs excluded."
+      },
+      "defaultStopDurationSeconds": 600
+    }
+  ],
+  "verifiedPublicConnections": [],
+  "unverifiedCandidateConnections": [
+    {
+      "id": "cand-metro-main-gate",
+      "from": "rvce-pattanagere-metro-a",
+      "to": "rvce-campus-main",
+      "navigable": false,
+      "verificationStatus": "unverified",
+      "basisForCandidacy": "Pattanagere Metro Exit A explicitly serves the RVCE side on Mysore Road (SRC-14).",
+      "distance": null,
+      "duration": null,
+      "stepFree": { "status": "unknown" }
+    },
+    {
+      "id": "cand-main-cafe-mingos",
+      "from": "rvce-campus-main",
+      "to": "rvce-cafe-mingos",
+      "navigable": false,
+      "verificationStatus": "unverified",
+      "basisForCandidacy": "Primary dining hub on campus; exact walkway path and distance require field survey.",
+      "distance": null,
+      "duration": null,
+      "stepFree": { "status": "unknown" }
+    },
+    {
+      "id": "cand-cafe-reprographics",
+      "from": "rvce-cafe-mingos",
+      "to": "rvce-reprographics",
+      "navigable": false,
+      "verificationStatus": "unverified",
+      "basisForCandidacy": "SRC-09 explicitly states Reprographic Services is located next to the Food Court; exact distance/step-free status unverified.",
+      "distance": null,
+      "duration": null,
+      "stepFree": { "status": "unknown" }
+    },
+    {
+      "id": "cand-main-iem-auditorium",
+      "from": "rvce-campus-main",
+      "to": "rvce-iem-auditorium",
+      "navigable": false,
+      "verificationStatus": "unverified",
+      "basisForCandidacy": "Primary event auditorium; walkway segments and entrance headings require field survey.",
+      "distance": null,
+      "duration": null,
+      "stepFree": { "status": "unknown" }
+    },
+    {
+      "id": "cand-main-central-library",
+      "from": "rvce-campus-main",
+      "to": "rvce-central-library",
+      "navigable": false,
+      "verificationStatus": "unverified",
+      "basisForCandidacy": "Central Library (3rd & 4th Floors of Library Block); ground approach and lift verification required.",
+      "distance": null,
+      "duration": null,
+      "stepFree": { "status": "unknown" }
+    },
+    {
+      "id": "cand-academic-football-field",
+      "from": "rvce-academic-blocks-zone",
+      "to": "rvce-football-athletics-field",
+      "navigable": false,
+      "verificationStatus": "unverified",
+      "basisForCandidacy": "SRC-08 explicitly states Football & Athletics Field is adjacent to the Architecture Block; exact path and distance unverified.",
+      "distance": null,
+      "duration": null,
+      "stepFree": { "status": "unknown" }
+    },
+    {
+      "id": "cand-football-tennis-courts",
+      "from": "rvce-football-athletics-field",
+      "to": "rvce-tennis-volleyball-courts",
+      "navigable": false,
+      "verificationStatus": "unverified",
+      "basisForCandidacy": "Outdoor sports precinct; connecting pedestrian path requires field verification.",
+      "distance": null,
+      "duration": null,
+      "stepFree": { "status": "unknown" }
+    },
+    {
+      "id": "cand-main-health-centre",
+      "from": "rvce-campus-main",
+      "to": "rvce-health-centre",
+      "navigable": false,
+      "verificationStatus": "unverified",
+      "basisForCandidacy": "Essential visitor emergency route; path and step-free ambulance apron require field survey.",
+      "distance": null,
+      "duration": null,
+      "stepFree": { "status": "unknown" }
+    },
+    {
+      "id": "cand-main-bank-post",
+      "from": "rvce-campus-main",
+      "to": "rvce-kotak-bank-atm",
+      "navigable": false,
+      "verificationStatus": "unverified",
+      "basisForCandidacy": "Visitor banking/ATM access; path and entrance threshold require field survey.",
+      "distance": null,
+      "duration": null,
+      "stepFree": { "status": "unknown" }
+    },
+    {
+      "id": "cand-bank-post-office",
+      "from": "rvce-kotak-bank-atm",
+      "to": "rvce-post-office",
+      "navigable": false,
+      "verificationStatus": "unverified",
+      "basisForCandidacy": "Campus utility services; exact relative position and connecting walkway require field survey.",
+      "distance": null,
+      "duration": null,
+      "stepFree": { "status": "unknown" }
+    }
+  ],
+  "eventSpecificPlaceholders": {
+    "notes": "Populated per event (e.g., 8th Mile, E-Summit, campus hackathon) by the organizer inside EventConfig without altering the base campus directory.",
+    "exampleEventOverlays": [
+      { "slot": "event-registration-desk", "purpose": "Temporary attendee check-in and badge counter" },
+      { "slot": "innovative-teams-showcase", "purpose": "Public booth row for RVCE Innovative Teams (Ashwa Racing, ASTRA Robotics, Team Antariksh, etc.)" },
+      { "slot": "temporary-closures", "purpose": "Stage rigging or crowd-control cordons modeled as VenueChange close-edge entries" }
+    ]
+  },
+  "accessibilityMetadata": {
+    "campusLevelInstitutionalStatement": "Ramps and lifts have been provided to help the differently abled and sick (SRC-09).",
+    "confirmedStepFreeEdgeCount": 0,
+    "policy": "Do not infer confirmed step-free status from photographs, satellite imagery, or campus-wide statements. Every edge remains 'unknown' until physically audited with a dated basis string."
+  },
+  "excludedNonPublicAreas": [
+    { "category": "private-residence", "examples": "Chamundi Block, Cauvery Block, Cauvery Annex, DJ Block Girls Hostel, staff quarters", "sourceIds": ["SRC-09"] },
+    { "category": "restricted-laboratory", "examples": "20 departmental Centres of Excellence and unescorted equipment labs", "sourceIds": ["SRC-11"] },
+    { "category": "hostel-adjacent-facility", "examples": "Indoor Basketball Stadium (documented as near the hostels; excluded until visitor boundary is defined)", "sourceIds": ["SRC-08"] },
+    { "category": "security-and-utility", "examples": "Network rooms, CCTV control rooms, electrical substations, administrative record offices", "sourceIds": ["SRC-07", "SRC-09"] }
+  ]
+}
