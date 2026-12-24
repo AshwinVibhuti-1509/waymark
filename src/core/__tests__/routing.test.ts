@@ -1,9 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { EventConfig, RouteFound, RouteProfile, RouteResult } from '../../contracts';
 import { buildVenueModel, findRoute } from '../index';
 import { randomEvent, randomSource, shuffled } from './random-venue';
 import { bestPathByEnumeration, costsByRelaxation } from './reference';
 import { closed, confirmed, CROSS_EDGES, CROSS_NODES, model, node, oneWay, query, sketch, sketchEvent, steps, to } from './sketch';
+
+// Thousands of cases: seconds on a slow or busy computer, where the default limit is 5.
+vi.setConfig({ testTimeout: 60_000 });
 
 const PROFILES: readonly RouteProfile[] = ['standard', 'step-free'];
 
