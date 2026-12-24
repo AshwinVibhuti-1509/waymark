@@ -66,6 +66,8 @@ export function GoApp({ scanned, malformedLink = false }: GoAppProps) {
   const [exploreSub, setExploreSub] = useState<'places' | 'schedule'>('places');
   const [activeViewKey, setActiveViewKey] = useState<string>('level:0');
   const [routePulse, setRoutePulse] = useState(0);
+  const [navActive, setNavActive] = useState(false);
+  const [navStepIdx, setNavStepIdx] = useState(0);
 
   const [teamPass, setTeamPass] = useState<TeamPass | null>(null);
   const [teamNotice, setTeamNotice] = useState<string | null>(null);
@@ -166,7 +168,22 @@ export function GoApp({ scanned, malformedLink = false }: GoAppProps) {
 
   useEffect(() => {
     setRoutePulse((p) => p + 1);
+    setNavActive(false);
+    setNavStepIdx(0);
   }, [checkpointId, destinationId, profile]);
+
+  const remainingMeasuredMetres = useMemo<number | null>(() => {
+    if (!model || !route || route.status !== 'found') return null;
+    let total = 0;
+    for (let i = navStepIdx; i < route.steps.length; i += 1) {
+      const s = route.steps[i];
+      if (!s || s.kind !== 'move') continue;
+      const edge = model.edges.get(s.edgeId);
+      if (!edge || edge.distance === undefined) return null;
+      total += edge.distance;
+    }
+    return total;
+  }, [model, navStepIdx, route]);
 
   const selectFloorById = (floorId: FloorId) => {
     const f = model?.floors.get(floorId);
@@ -587,9 +604,29 @@ export function GoApp({ scanned, malformedLink = false }: GoAppProps) {
                         {activeDest?.name ?? destinationId ?? 'Pick destination'}
                       </div>
                       {route?.status === 'found' && (
-                        <div className="mono" style={{ fontSize: 11.5, color: '#EAE4D6' }}>
-                          {route.distance.status === 'measured' ? formatDistance(route.distance.value) : 'Distance unmeasured'} ·{' '}
-                          {route.duration.status === 'measured' ? `~${Math.ceil(route.duration.value / 60)} min (${route.duration.value} s)` : `${route.steps.length - 1} segments`}
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                          <div className="mono" style={{ fontSize: 11.5, color: '#EAE4D6' }}>
+                            {route.distance.status === 'measured' ? formatDistance(route.distance.value) : 'Distance unmeasured'} ·{' '}
+                            {route.duration.status === 'measured' ? `~${Math.ceil(route.duration.value / 60)} min (${route.duration.value} s)` : `${route.steps.length - 1} segments`}
+                          </div>
+                          {!navActive ? (
+                            <button
+                              type="button"
+                              className="btn btn-signal btn-compact"
+                              onClick={() => {
+                                setNavStepIdx(0);
+                                setNavActive(true);
+                                const first = route.steps[0];
+                                if (first) selectFloorById(model.nodes.get(first.nodeId)?.floorId ?? activeView.floorIds[0]!);
+                              }}
+                            >
+                              Start Navigation
+                            </button>
+                          ) : (
+                            <button type="button" className="btn btn-compact" onClick={() => setNavActive(false)}>
+                              Exit Navigation
+                            </button>
+                          )}
                         </div>
                       )}
                     </div>
@@ -619,30 +656,125 @@ export function GoApp({ scanned, malformedLink = false }: GoAppProps) {
                           <div style={{ fontSize: 12.5 }}>{explainRouteFailure(model, route.reason)}</div>
                         </div>
                       )}
-                      {route?.status === 'found' &&
-                        route.steps.map((step, i) => {
-                          const isTrans = step.kind === 'move' && step.transition !== null;
-                          const isArrive = step.kind === 'arrive';
-                          return (
-                            <div key={i} className="go-step-card" data-kind={isArrive ? 'arrive' : isTrans ? 'transition' : 'move'}>
-                              <div className="go-step-icon">
-                                {step.kind === 'move' ? (
-                                  step.transition ? <TransitionIcon kind={step.transition.by} size={20} /> : <DirectionArrow turn={step.turn} heading={step.heading} size={20} />
+
+                      {route?.status === 'found' && navActive && (() => {
+                        const clamped = Math.max(0, Math.min(route.steps.length - 1, navStepIdx));
+                        const cur = route.steps[clamped]!;
+                        const isArrive = cur.kind === 'arrive';
+                        return (
+                          <section
+                            className="insp-card"
+                            aria-label="Active manual navigation"
+                            style={{
+                              borderColor: isArrive ? 'var(--valid)' : 'var(--ink)',
+                              borderWidth: 2,
+                              background: isArrive ? 'var(--valid-soft)' : 'var(--white)',
+                              gap: 10,
+                            }}
+                          >
+                            <div className="insp-row">
+                              <span className="tag tag-amber">Manual Step-Through · No Live GPS</span>
+                              <span className="mono" style={{ fontSize: 11, color: 'var(--ink-3)' }}>
+                                {clamped + 1} / {route.steps.length}
+                              </span>
+                            </div>
+
+                            <div style={{ display: 'grid', gridTemplateColumns: '48px minmax(0, 1fr)', gap: 12, alignItems: 'center' }}>
+                              <div className="go-step-icon" style={{ width: 48, height: 48, background: isArrive ? 'var(--valid)' : 'var(--ink)', color: '#FFFFFF', border: 'none' }}>
+                                {cur.kind === 'move' ? (
+                                  cur.transition ? <TransitionIcon kind={cur.transition.by} size={24} /> : <DirectionArrow turn={cur.turn} heading={cur.heading} size={24} />
                                 ) : (
-                                  <ToolIcon name="check" size={20} />
+                                  <ToolIcon name="check" size={24} />
                                 )}
                               </div>
-                              <div style={{ minWidth: 0 }}>
-                                <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.32 }}>{step.text}</div>
-                                {isTrans && step.kind === 'move' && step.transition && (
-                                  <button type="button" className="btn btn-compact" style={{ marginTop: 6 }} onClick={() => selectFloorById(step.transition!.toFloorId)}>
-                                    Show {model.floors.get(step.transition.toFloorId)?.label ?? 'floor'} →
-                                  </button>
-                                )}
+                              <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.3 }}>
+                                {cur.text}
                               </div>
                             </div>
-                          );
-                        })}
+
+                            <div className="insp-row" style={{ borderTop: '1px solid var(--concrete)', paddingTop: 8 }}>
+                              <span className="mono" style={{ fontSize: 11.5, color: 'var(--ink-2)' }}>
+                                {isArrive
+                                  ? 'Arrived at destination'
+                                  : remainingMeasuredMetres !== null
+                                    ? `Remaining: ${formatDistance(remainingMeasuredMetres)}`
+                                    : 'Remaining distance: Unmeasured'}
+                              </span>
+                              {cur.kind === 'move' && cur.transition && (
+                                <button type="button" className="btn btn-compact" onClick={() => selectFloorById(cur.transition!.toFloorId)}>
+                                  View floor →
+                                </button>
+                              )}
+                            </div>
+
+                            <div className="grid-2">
+                              <button
+                                type="button"
+                                className="btn"
+                                disabled={clamped === 0}
+                                onClick={() => {
+                                  const prev = Math.max(0, clamped - 1);
+                                  setNavStepIdx(prev);
+                                  const s = route.steps[prev];
+                                  if (s) {
+                                    const fl = model.nodes.get(s.nodeId)?.floorId;
+                                    if (fl) selectFloorById(fl);
+                                  }
+                                }}
+                              >
+                                ← Previous
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-primary"
+                                disabled={clamped >= route.steps.length - 1}
+                                onClick={() => {
+                                  const next = Math.min(route.steps.length - 1, clamped + 1);
+                                  setNavStepIdx(next);
+                                  const s = route.steps[next];
+                                  if (s) {
+                                    const fl = model.nodes.get(s.nodeId)?.floorId;
+                                    if (fl) selectFloorById(fl);
+                                  }
+                                }}
+                              >
+                                Next Step →
+                              </button>
+                            </div>
+                          </section>
+                        );
+                      })()}
+
+                      {route?.status === 'found' && !navActive && (
+                        <>
+                          <div style={{ fontSize: 11, color: 'var(--ink-3)', padding: '2px 2px 4px' }}>
+                            Recommended shortest route shown. Alternative routes require a routing-engine contract addition and are not shown here.
+                          </div>
+                          {route.steps.map((step, i) => {
+                            const isTrans = step.kind === 'move' && step.transition !== null;
+                            const isArrive = step.kind === 'arrive';
+                            return (
+                              <div key={i} className="go-step-card" data-kind={isArrive ? 'arrive' : isTrans ? 'transition' : 'move'}>
+                                <div className="go-step-icon">
+                                  {step.kind === 'move' ? (
+                                    step.transition ? <TransitionIcon kind={step.transition.by} size={20} /> : <DirectionArrow turn={step.turn} heading={step.heading} size={20} />
+                                  ) : (
+                                    <ToolIcon name="check" size={20} />
+                                  )}
+                                </div>
+                                <div style={{ minWidth: 0 }}>
+                                  <div style={{ fontSize: 13, fontWeight: 600, lineHeight: 1.32 }}>{step.text}</div>
+                                  {isTrans && step.kind === 'move' && step.transition && (
+                                    <button type="button" className="btn btn-compact" style={{ marginTop: 6 }} onClick={() => selectFloorById(step.transition!.toFloorId)}>
+                                      Show {model.floors.get(step.transition.toFloorId)?.label ?? 'floor'} →
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </>
+                      )}
                     </div>
                   </>
                 )}
