@@ -7,15 +7,17 @@ works out which printed signs become wrong when the venue changes.
 - **WAYMARK Studio**: organizers draw the venue, compile signs, test them and close corridors.
 - **WAYMARK Go**: attendees scan a checkpoint and follow directions on a phone.
 
-## Status: engineering baseline (WM-00)
+## Status
 
-| Works today | Not implemented yet |
+| Works | Not built yet |
 | --- | --- |
-| Data contracts, file parsing and validation | Routing, sign compiler, coverage check, disruption comparison |
-| Venue model, headings and turns | Saving in the browser |
-| Publishing without team data, team passes, checkpoint links | Studio and Go interfaces, demonstration event |
+| Routing, including confirmed step-free routes | Studio and Go interfaces |
+| Sign compiler, coverage check, before-and-after comparison | QR drawing and print layouts |
+| File import and export, publishing without team data | Bundled demonstration event |
+| Saving in the browser | Deployment |
 
-Unimplemented engine functions throw `NotImplementedError`; they never return made-up results.
+The engine runs without the interface: `npm run engine:demo` takes a sample venue through
+every step. `examples/workflow-output.txt` shows the result.
 
 ## Run it
 
@@ -27,8 +29,8 @@ Requires Node 22.12 or newer. In PowerShell use `npm.cmd` if scripts are blocked
     npm test               # unit tests
     npm run build          # static site in dist/
     npm run test:browser   # needs a build first; uses Edge on Windows
-
-To see the validator work, open the app and choose `tests/fixtures/minimal-project.json`.
+    npm run verify         # all of the above checks
+    npm run engine:demo    # the engine without a browser; accepts a project file
 
 ## Dependencies
 
@@ -42,7 +44,8 @@ To see the validator work, open the app and choose `tests/fixtures/minimal-proje
 
 ## Documentation
 
-[Agent rules](AGENTS.md) · [Contract digest](CONTRACT_DIGEST.md) ·
+[Using the engine](FRONTEND_INTEGRATION.md) · [Integration checklist](INTEGRATION_CHECKLIST.md) ·
+[Contract changes](CONTRACT_CHANGES.md) · [Agent rules](AGENTS.md) · [Contract digest](CONTRACT_DIGEST.md) ·
 [Architecture](docs/ARCHITECTURE.md) · [Contracts](docs/CONTRACTS.md) ·
 [Work plan](docs/PARALLEL_WORK_PLAN.md) · [Acceptance](docs/ACCEPTANCE.md) ·
 [AI disclosure](AI_DISCLOSURE.md)

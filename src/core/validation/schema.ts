@@ -2,9 +2,11 @@ import { z } from 'zod';
 import {
   ID_PATTERN,
   LIMITS,
+  type EventConfig,
   type ProjectDocument,
   type PublishedEventDocument,
   type TeamPassDocument,
+  type ValidationIssue,
 } from '../../contracts';
 
 /*
@@ -184,6 +186,8 @@ const team = z.strictObject({
 
 const revision = z.int().min(1);
 
+export const eventSchema = event satisfies z.ZodType<Unbranded<EventConfig>> as unknown as z.ZodType<EventConfig>;
+
 export const projectSchema = z.strictObject({
   format: z.literal('waymark.project'),
   schemaVersion: z.literal(1),
@@ -222,6 +226,24 @@ type Unbranded<T> = T extends string
     : T extends readonly (infer Item)[]
       ? readonly Unbranded<Item>[]
       : { readonly [K in keyof T]: Unbranded<T[K]> };
+
+const MAX_REPORTED_SHAPE_ISSUES = 50;
+
+/** Shape problems in the contracts' own format; empty if there are none. */
+export function shapeIssues(
+  schema: z.ZodType,
+  value: unknown,
+  at: readonly (string | number)[] = [],
+): readonly ValidationIssue[] {
+  const result = schema.safeParse(value);
+  if (result.success) return [];
+  return result.error.issues.slice(0, MAX_REPORTED_SHAPE_ISSUES).map((issue) => ({
+    code: 'invalid-shape',
+    severity: 'error',
+    path: [...at, ...issue.path.map((key) => (typeof key === 'symbol' ? String(key) : key))],
+    message: issue.message,
+  }));
+}
 
 function isTimeZone(value: string): boolean {
   try {

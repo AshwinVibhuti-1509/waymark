@@ -100,7 +100,7 @@ profile. The visitor knows only what the signs say. Repeat:
 5. None: count the onward options as in section 5. Zero: **dead-end**. Exactly one: take it,
    with the same **blocked** checks. Two or more: **missing-direction**.
 
-A disabled destination fails before the first step. The model says whether the information
+An unknown checkpoint, unknown destination or disabled destination fails before the first step. The model says whether the information
 is complete. It does not predict behaviour, so do not turn it into a "success rate".
 
 ## 7. Venue changes and outdated signs
@@ -130,7 +130,7 @@ event and plan.
   functions therefore never see invalid graphs. Build a new model after every edit.
 - Expected outcomes are discriminated unions on `status`, `kind`, `code` or `ok`. Handle
   them with an exhaustive `switch`.
-- `NotImplementedError` marks a function that has no body yet.
+- `explainRouteFailure` and `explainNavigationFailure` turn failures into plain sentences.
 
 ## 9. Files and versions
 

@@ -24,7 +24,7 @@ files to the owner, who commits them on that agent's branch.
 
 ## Packages
 
-**WM-01E, engine.** Implement `findRoute`, `compileSignage`, `checkCoverage`,
+**WM-01E, engine.** Delivered on `wm-engine`; see `INTEGRATION_CHECKLIST.md`. Scope: implement `findRoute`, `compileSignage`, `checkCoverage`,
 `applyVenueChanges`, `compareSignage`, `assessDisruption` and `createDataService` to the
 semantics in `docs/CONTRACTS.md`. Compare routes with a brute-force reference on random
 graphs. Deliver routing first, because the other functions and the interface depend on it.
