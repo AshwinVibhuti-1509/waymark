@@ -32,7 +32,7 @@ import { explainRouteFailure, parseProject, signFaceId, type VenueModel } from '
 import type { SelectionTarget } from '../components/VenueCanvas';
 import { SignFaceCard } from '../components/SignFaceCard';
 import { DirectionArrow, StepFreeIcon, ToolIcon, TransitionIcon } from '../components/Icons';
-import { downloadTextFile, formatTimeShort } from '../components/format';
+import { downloadTextFile, formatDistance, formatTimeShort } from '../components/format';
 import { LostVisitorPanel } from './LostVisitorPanel';
 
 export type InspectorTab = 'inspect' | 'signs' | 'test' | 'venue' | 'data';
@@ -428,7 +428,7 @@ export function InspectorPanel(props: InspectorPanelProps) {
                 <>
                   <div className="kpi-pair">
                     <div className="kpi-box">
-                      <div className="kpi-val">{activeRoute.distance.status === 'measured' ? `${activeRoute.distance.value} m` : 'Unmeasured'}</div>
+                      <div className="kpi-val">{activeRoute.distance.status === 'measured' ? formatDistance(activeRoute.distance.value) : 'Unmeasured'}</div>
                       <div className="kpi-lbl">Distance</div>
                     </div>
                     <div className="kpi-box">
@@ -559,6 +559,7 @@ export function InspectorPanel(props: InspectorPanelProps) {
                         onClick={() => {
                           props.onSelect({ kind: 'sign', id: face.id });
                           props.onJumpToNode(face.nodeId);
+                          props.onTabChange('inspect');
                         }}
                       >
                         {model.nodes.get(face.nodeId)?.name ?? face.nodeId}

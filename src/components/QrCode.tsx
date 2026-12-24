@@ -1,6 +1,6 @@
 /**
  * Renders a scannable QR code as a single pure SVG <path> from `qrcode` modules.
- * Never uses dangerouslySetInnerHTML or innerHTML.
+ * Safe by design: no dangerouslySetInnerHTML, innerHTML, or injected markup.
  */
 import { useMemo } from 'react';
 import QRCode from 'qrcode';

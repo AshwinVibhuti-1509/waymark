@@ -46,6 +46,11 @@ export function polylineLength(points: readonly DiagramPoint[]): number {
   return len;
 }
 
+export function formatDistance(metres: number): string {
+  const rounded = Math.round(metres * 10) / 10;
+  return Number.isInteger(rounded) ? `${rounded} m` : `${rounded.toFixed(1)} m`;
+}
+
 export function formatTimeShort(iso: string, timeZone: string): string {
   try {
     return new Intl.DateTimeFormat('en-IN', {

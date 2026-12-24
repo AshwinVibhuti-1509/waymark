@@ -347,6 +347,9 @@
     height: 100%;
     border: none;
   }
+  .go-map-frame {
+    height: 215px;
+  }
   .go-tabbar {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }

@@ -1117,7 +1117,7 @@ export function VenueCanvas({
         )}
       </svg>
 
-      {interactive && (
+      {interactive && !compact && (
         <div className="zoom-dock" aria-label="Map zoom controls">
           <button type="button" onClick={() => zoomAt(0.8)} aria-label="Zoom in">
             +
@@ -1134,7 +1134,7 @@ export function VenueCanvas({
         </div>
       )}
 
-      {nextPortalJump && onFloorSelect && (
+      {nextPortalJump && onFloorSelect && !compact && (
         <button type="button" className="floor-jump-banner" onClick={() => onFloorSelect(nextPortalJump.floorId)}>
           Route continues via {nextPortalJump.via} → {nextPortalJump.label}
         </button>

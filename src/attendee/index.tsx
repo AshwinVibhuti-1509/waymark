@@ -26,7 +26,7 @@ import solarisPassText from '../demo/waymark-demo-team-pass-solaris.json?raw';
 import { BrandMark, CategoryIcon, DirectionArrow, StepFreeIcon, ToolIcon, TransitionIcon } from '../components/Icons';
 import { ModeNav } from '../components/ModeNav';
 import { VenueCanvas } from '../components/VenueCanvas';
-import { formatDateTimeShort, formatTimeShort } from '../components/format';
+import { formatDateTimeShort, formatDistance, formatTimeShort } from '../components/format';
 import { buildFloorViewOptions } from '../organizer/FloorElevation';
 
 export interface GoAppProps {
@@ -552,7 +552,7 @@ export function GoApp({ scanned }: GoAppProps) {
                       </div>
                       {route?.status === 'found' && (
                         <div className="mono" style={{ fontSize: 11.5, color: '#EAE4D6' }}>
-                          {route.distance.status === 'measured' ? `${route.distance.value} m` : 'Distance unmeasured'} ·{' '}
+                          {route.distance.status === 'measured' ? formatDistance(route.distance.value) : 'Distance unmeasured'} ·{' '}
                           {route.duration.status === 'measured' ? `~${Math.ceil(route.duration.value / 60)} min (${route.duration.value} s)` : `${route.steps.length - 1} segments`}
                         </div>
                       )}
@@ -607,7 +607,9 @@ export function GoApp({ scanned }: GoAppProps) {
                 {tab === 'team' && (
                   <div className="go-section">
                     <div className="insp-card" data-alert="amber" style={{ fontSize: 11.5 }}>
-                      Browser-local demonstration team filtering is <strong>not</strong> real access control. No team data is inside the public event file or QR codes.
+                      <span>
+                        Browser-local demonstration team filtering is <strong>not</strong> real access control. No team data is inside the public event file or QR codes.
+                      </span>
                     </div>
 
                     {teamNotice && (
