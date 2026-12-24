@@ -24,6 +24,10 @@ const text = serializeDocument(project);           // export
 Keep the `ProjectDocument` as your state and replace it on every edit. Never modify it in
 place. "Reset to the demonstration" is `parseProject(demoProject.text)`.
 
+At startup, open the first entry of `service.projects.list()` (newest first), else the
+demonstration. The demonstration contains every team, so Go must not import it, directly or
+through Studio.
+
 ## Derive everything else
 
 ```ts
@@ -55,7 +59,8 @@ the entity: `['event', 'venue', 'edges', 3, 'cost']`. Do not store derived resul
 **Before and after.** When the organizer confirms that signs are on the walls, save
 `installed: { recordedAt, compilerVersion: COMPILER_VERSION, event, plan }`. From then on,
 compare `installed` with the current event and plan. For a preview of one closure, compare
-the current model with the changed one.
+the current model with the changed one. `modified` and `required` faces are printed;
+`obsolete` faces are taken down and need a list of their own.
 
 ## Printing and QR codes
 
@@ -67,7 +72,9 @@ const { size, data } = QRCode.create(link, { errorCorrectionLevel: 'M' }).module
 ```
 
 Draw the modules as one SVG `<path>`. The link works on another phone only if this site
-hosts the event at `public/events/{eventId}.json`. Say so next to the print button.
+hosts the event at `public/events/{eventId}.json`. Say so next to the print button. The link
+contains the address of the page that printed it, so print from the production site. Keep a
+white margin of 4 modules and print the code at least 3 cm wide.
 
 ## WAYMARK Go
 
@@ -76,7 +83,8 @@ const event = await service.events.load(eventId);   // this browser, then the de
 const pass = await service.teamPass.current(eventId); // one team or null
 ```
 
-`GoApp` receives `scanned`, whose ids may not exist in the event: look them up. Take all
+`GoApp` receives `scanned`, whose ids may not exist in the event: look them up. If the
+checkpoint is unknown, ask where the visitor is; do not route from another one. Take all
 wording about saving and sharing from `service.capabilities`.
 
 ## Errors
@@ -87,5 +95,7 @@ wording about saving and sharing from `service.capabilities`.
 | `findRoute` | `{ status: 'failed', reason: { code, … } }` |
 | `checkCoverage` | `outcome: { status: 'failed', failure: { code, … } }` |
 | `createDataService()` methods | `{ ok: false, error: { code } }` |
+
+Measured totals are sums of decimals: round them for display.
 
 None of these throw for bad data. An exception from the engine is a bug: please report it.
