@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
 import demo from '../../src/demo/waymark-demo-project.json' with { type: 'json' };
 import { parsePublishedEvent, parseProject } from '../../src/core';
 import jsQR from 'jsqr';
@@ -35,8 +35,8 @@ test.beforeEach(async ({ page }) => {
 });
 test('shell mode entry and keyboard focus', async ({ page }) => {
   await page.goto('/');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
+  for (let i = 0; i < 8 && !(await page.locator('a[href="#/studio"]:focus').count()); i++)
+    await page.keyboard.press('Tab');
   await page.screenshot({ path: test.info().outputPath('shell.png') });
   const link = page.locator('a[href="#/studio"]');
   await expect(link).toBeFocused();
@@ -56,7 +56,7 @@ test('shell entry targets at narrow widths', async ({ page }) => {
   for (const width of [320, 375, 390]) {
     await page.setViewportSize({ width, height: 740 });
     expect.soft(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    for (const name of ['Studio', 'Go']) {
+    for (const name of ['Studio', 'Go', 'Explore']) {
       const box = await page.locator('a[href="#/' + name.toLowerCase() + '"]').boundingBox();
       console.log(width, name, box);
       expect
@@ -128,7 +128,7 @@ const button = (p: Page, name: string | RegExp) =>
   p.getByRole('button', { name, exact: typeof name === 'string' });
 const tab = (p: Page, name: string) => p.getByRole('tab', { name, exact: true }).click();
 const metrics = (p: Page) => p.locator('.studio-metric strong');
-const fileInput = (p: Page) => p.locator('.inspector input[type=file]');
+const fileInput = (p: Page) => p.getByLabel('Project file', { exact: true });
 async function studio(p: Page) {
   await p.goto('/#/studio');
   await expect(p.locator('.studio-demo-banner')).toContainText(/fictional/i);
@@ -163,6 +163,11 @@ test('fresh public event, deep link and no roster in projection', async ({ page 
   const response = page.waitForResponse((r) => r.url().endsWith('/events/kinetica-2027.json'));
   await page.goto(deep);
   await expect(page.locator('#go-cp')).toHaveValue('cp-registration');
+  await expect(page.locator('[data-checkpoint="cp-registration"]')).toHaveAttribute(
+    'data-revision',
+    /^[1-9][0-9]*$/,
+  );
+  await expect(page.getByTestId('route-steps')).toContainText('Hack Arena');
   const res = await response;
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('json');
@@ -218,7 +223,7 @@ test('Quiet Loft explains exclusion without promising a confirmed route', async 
   await choose(page, 'Quiet Loft');
   await expect(page.locator('.go-step-card').last()).toContainText('Quiet Loft');
   await button(page, /Step-Free/).click();
-  await expect(page.getByRole('alert')).toContainText('No confirmed step-free route');
+  await expect(page.getByTestId('failure-detail')).toContainText('No confirmed step-free route');
   await expect(page.locator('.go-step-card')).toHaveCount(0);
   await page.screenshot({ path: test.info().outputPath('loft.png') });
   await expect(page.locator('.go-route-summary')).not.toContainText(/confirmed step-free route/i);
@@ -227,7 +232,7 @@ test('local fictional pass, replacement and truthful capabilities', async ({ pag
   await page.goto(deep);
   await tab(page, 'Team');
   await button(page, /Demo: Solaris/).click();
-  const card = page.locator('.go-team-card');
+  const card = page.getByTestId('team').locator('.go-team-card');
   await expect(card).toContainText('Team Pod Alpha');
   await expect(page.locator('body')).toContainText('Nadia Varma');
   await expect(page.locator('body')).not.toContainText(/Kestrel Labs|Devika Nair/);
@@ -243,6 +248,7 @@ test('local fictional pass, replacement and truthful capabilities', async ({ pag
 test('custom team pass from file limits display to held team', async ({ page }) => {
   await page.goto(go);
   await tab(page, 'Team');
+  await expect(page.getByLabel('Team pass', { exact: true })).toBeAttached();
   const pending = page.waitForEvent('filechooser');
   await button(page, /Import team pass/).click();
   await (await pending).setFiles(file(pass));
@@ -271,7 +277,8 @@ test.describe('Studio', () => {
     await button(page, 'Fit map to view').click();
     // Edge gives horizontal SVG paths zero box height. Click the visible stroke in viewport coordinates.
     const midpoint = await page
-      .locator('path[stroke="transparent"][d="M 480 220 L 660 220"]')
+      .getByTestId('map-edge-e-link-corridor')
+      .locator('path[stroke="transparent"]')
       .evaluate((el) => {
         if (!(el instanceof SVGPathElement)) throw Error('Missing corridor');
         const m = el.getScreenCTM();
@@ -281,7 +288,7 @@ test.describe('Studio', () => {
       });
     await page.mouse.click(midpoint.x, midpoint.y);
     await page.locator('#edge-sf').selectOption('unknown');
-    await expect(page.locator('.inspector')).toContainText('Unverified step-free status');
+    await expect(page.getByTestId('connection-details')).toContainText('Unverified step-free status');
     await page.getByTitle(/Undo/).click();
     await button(page, 'Compile').click();
     await expect(page.locator('.inspector')).toContainText('All Sign Faces (44)');
@@ -298,6 +305,15 @@ test.describe('Studio', () => {
     await expect(page.locator('.inspector')).toContainText('n-north-east-jct:edge:e-atrium-ne-jct');
     await expect(metrics(page)).toHaveText(['46', '56', '43', '—', '9', '0']);
     await expect(page.locator('svg circle.beacon-pulse').first()).toBeVisible();
+    await tab(page, 'Test(9)');
+    await page
+      .locator('.inspector button')
+      .filter({ hasText: /Hack Arena/ })
+      .filter({ hasText: /cp-registration.*standard/ })
+      .first()
+      .click();
+    await expect(page.getByTestId('map-failure-n-north-east-jct')).toBeVisible();
+    await tab(page, 'Inspect');
     await button(page, 'Restore Sign Face').click();
     await expect(metrics(page)).toHaveText(['46', '56', '44', '—', '6', '0']);
   });
@@ -305,8 +321,19 @@ test.describe('Studio', () => {
     await button(page, 'Close Link').click();
     await expect(metrics(page)).toHaveText(['46', '56', '38', '17', '6', '1']);
     await expect(page.locator('.inspector')).toContainText('95 m');
+    await expect(page.getByTestId('map-edge-e-link-corridor')).toHaveAttribute('data-status', 'closed');
+    await expect(page.getByTestId('map-sign-n-reg-desk:checkpoint:cp-registration')).toHaveAttribute(
+      'data-status',
+      'modified',
+    );
     await button(page, 'Diff').click();
-    await expect(page.locator('.diff-sheet-body .kpi-val')).toHaveText(['11', '0', '6', '27', '13']);
+    await expect(page.getByTestId('sign-changes').locator('.kpi-val')).toHaveText([
+      '11',
+      '0',
+      '6',
+      '27',
+      '13',
+    ]);
     await expect(page.locator('.diff-sheet-body')).toContainText('n-reg-desk:checkpoint:cp-registration');
     await button(page, 'Close diff overlay').click();
     await button(page, 'Reopen Link').click();
@@ -344,7 +371,12 @@ test.describe('Studio', () => {
     await button(page, 'Save in browser').click();
     const key = 'waymark:project:kinetica-2027';
     expect(await page.evaluate((k) => localStorage.getItem(k), key)).toContain('KINETICA');
-    await page.evaluate((k) => localStorage.setItem(k, '{'), key);
+    await page.evaluate((k) => {
+      const saved = localStorage.getItem(k)!;
+      const newline = saved.indexOf('\n');
+      if (newline < 1) throw Error('Project summary missing');
+      localStorage.setItem(k, saved.slice(0, newline + 1) + '{');
+    }, key);
     await page.reload();
     await expect(page.getByRole('alert')).toContainText(/corrupted/i);
     await tab(page, 'Data');
@@ -356,7 +388,7 @@ test.describe('Studio', () => {
   test('full batch unique IDs, no team data and every QR decodes', async ({ page }) => {
     test.setTimeout(90000);
     await button(page, 'Print').click();
-    const sheets = page.locator('.print-sheet');
+    const sheets = page.getByTestId('print-face');
     await expect(sheets).toHaveCount(44);
     const text = await sheets.allTextContents();
     const ids = text.map((t) => t.match(/ID: ([a-z0-9:-]+)/)?.[1]);
@@ -378,7 +410,7 @@ test.describe('Studio', () => {
   });
   for (const [mode, count] of [
     ['full', 44],
-    ['delta', 11],
+    ['delta', 17],
     ['posters', 6],
   ] as const)
     test('A4 PDF ' + mode, async ({ page }) => {
@@ -386,10 +418,31 @@ test.describe('Studio', () => {
       await button(page, 'Print').click();
       if (mode === 'delta') await button(page, 'Changed Only').click();
       if (mode === 'posters') await button(page, /QR Checkpoints/).click();
-      const sheets = page.locator('.print-sheet');
+      const sheets = page.getByTestId('print-face');
       await expect(sheets).toHaveCount(count);
       await page.emulateMedia({ media: 'print' });
       await expect(sheets.first()).toBeVisible();
+      const manifest = await sheets.evaluateAll((els) =>
+        els.map((el) => ({
+          id: el.getAttribute('data-face-id'),
+          status: el.getAttribute('data-status'),
+          labels: Array.from(el.querySelectorAll('.print-dest-name'), (e) => e.textContent),
+        })),
+      );
+      expect(new Set(manifest.map((m) => m.id)).size).toBe(count);
+      expect(manifest.every((m) => m.id)).toBe(true);
+      if (mode === 'delta') {
+        expect(manifest.filter((m) => m.status === 'active')).toHaveLength(11);
+        expect(manifest.filter((m) => m.status === 'obsolete')).toHaveLength(6);
+        for (const removal of await sheets.filter({ hasText: /remove from wall/i }).all()) {
+          await expect(removal).toContainText(/take it down/i);
+          await expect(removal.locator('[aria-label^="QR code"]')).toHaveCount(0);
+        }
+      }
+      writeFileSync(
+        test.info().outputPath(mode + '.json'),
+        JSON.stringify({ origin: new URL(page.url()).origin, manifest }),
+      );
       const pdf = await page.pdf({
         path: test.info().outputPath(mode + '.pdf'),
         format: 'A4',
