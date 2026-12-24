@@ -8,33 +8,6 @@
   background: var(--paper);
 }
 
-.go-preview-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 4px 12px;
-  background: var(--paper-sunk);
-  border-bottom: var(--rule);
-  font-size: 11px;
-  color: var(--ink-2);
-}
-
-.go-preview-bar button {
-  min-height: var(--tap-min);
-  padding: 0 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  border: 1px solid var(--concrete-strong);
-  background: var(--paper-raised);
-}
-
-.go-preview-bar button[aria-pressed='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
-}
-
 .go-stage {
   flex: 1;
   display: flex;
@@ -582,9 +555,6 @@
   .go-shell {
     height: 100dvh;
     overflow: hidden;
-  }
-  .go-preview-bar {
-    display: none;
   }
   .go-stage {
     padding: 0;

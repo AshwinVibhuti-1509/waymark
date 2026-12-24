@@ -166,6 +166,10 @@ Physics is the Chemical Engineering Dept, with Chemistry on the first and Physic
 nursery are shown without directions, because no path to them is confirmed. Details and differences from
 OpenStreetMap: `examples/campus/rvce-confirmed/README.md`.
 
+**Corrected again later that day, for version 1.2:** MCA is the big building beside the west avenue, the small
+one behind it is the Biotechnology Dept, the building beside IEM is the Innovation Hub, and the one called
+Kriyakalpa belongs to RVU. Kriyakalpa and Thoda Aur are no longer shown. This leaves 23 destinations.
+
 **Visitors go to the New Library** (owner, 24 December 2026), not to the building beside ISE that the
 schematic calls Library. That one is no longer a destination; its point is the junction
 `library-walk`. The New Library lies on none of the 19 paths. OpenStreetMap has one to

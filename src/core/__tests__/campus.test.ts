@@ -124,7 +124,7 @@ describe('campus import', () => {
     it('leave out hostels and places without a confirmed path', () => {
       const names = destinations.map((destination) => destination.name).join();
       expect(names).not.toMatch(/hostel|security|university|bank|green house/i);
-      expect(destinations).toHaveLength(25);
+      expect(destinations).toHaveLength(23);
       expect(names.match(/library/gi)).toEqual(['Library']);
       expect(destinations.filter((destination) => destination.name.includes('Food Court')).map((destination) => destination.id)).toEqual(['to-big-mingos']);
     });

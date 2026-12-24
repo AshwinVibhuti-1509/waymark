@@ -23,10 +23,17 @@ On 24 December 2026 the owner corrected several names. Where they differ from Op
 | Outline | OpenStreetMap | Here |
 | --- | --- | --- |
 | `relation/8833996` | Mechanical Engineering | Workshops |
-| `way/1341013548` | AIML | MCA |
+| `way/132995519` | Biotechnology | MCA |
+| `way/1341013548` | AIML | Biotechnology Dept |
+| `way/133268637` | Kriya kalpa | RVU Building |
+| `way/1286468183` | Innovation Center, under construction | Innovation Hub |
 | `way/581289540` | MM Foods | Mingos Café |
 | `way/1467210439` | MM Foods | MM Café |
 | `relation/9662935` | Chemical Engineering, Chemistry and Physics | Chemical Engineering; Chemistry on the first floor, Physics on the second |
+
+Kriyakalpa and Thoda Aur were removed: the first is somewhere towards IEM, its building is not certain;
+the second is not there. The points on the paths that carried their names remain as plain junctions, so
+no path changed.
 
 The sports ground has OpenStreetMap's boundary. The dashed strip between it and CSE is mapped as
 parking there; it is shown because the owner says that the ground reaches towards CSE. The nursery

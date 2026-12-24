@@ -10,7 +10,7 @@ const { venue, destinations, checkpoints } = model.event;
 test('RVCE surveyed inventory and exclusions', () => {
   expect(venue.nodes).toHaveLength(45);
   expect(venue.edges).toHaveLength(48);
-  expect(destinations).toHaveLength(25);
+  expect(destinations).toHaveLength(23);
   expect(checkpoints).toHaveLength(6);
   expect(checkpoints.every(cp => cp.facing === null)).toBe(true);
   expect(new Set(venue.edges.map(e => e.id.split('-')[1])).size).toBe(20);
@@ -23,7 +23,7 @@ test('RVCE surveyed inventory and exclusions', () => {
   expect(g.buildings.every(b=>source.elements.some(e=>e.id===b.osm))).toBe(true);
 });
 
-test('RVCE all 600 ordered journeys agree with exhaustive filtered walks', { timeout: 120000 }, () => {
+test('RVCE all 506 ordered journeys agree with exhaustive filtered walks', { timeout: 120000 }, () => {
   let journeys=0, alternatives=0;
   for (const a of destinations) for (const b of destinations) {
     if(a.id===b.id) continue;
@@ -40,7 +40,7 @@ test('RVCE all 600 ordered journeys agree with exhaustive filtered walks', { tim
     alternatives+=found.routes.length-1;
   }
   console.log({journeys,alternatives});
-  expect(journeys).toBe(600);
+  expect(journeys).toBe(506);
   expect(alternatives).toBeGreaterThan(0);
 });
 

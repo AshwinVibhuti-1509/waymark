@@ -33,7 +33,9 @@ describe('the corrections the owner gave on 24 December 2026', () => {
   });
 
   it('shows places without a confirmed path, but never sends anyone there', () => {
-    expect(RVCE_LANDMARKS.map((l) => l.id)).toEqual(['mechanical-pg', 'ai-ml', 'mca', 'central-computing-hub', 'mm-foods', 'mm-cafe', 'nursery']);
+    expect(RVCE_LANDMARKS.map((l) => l.id)).toEqual([
+      'mechanical-pg', 'ai-ml', 'mca', 'biotechnology', 'innovation-hub', 'rvu-building', 'central-computing-hub', 'mm-foods', 'mm-cafe', 'nursery',
+    ]);
     const nodes = new Set<string>(RVCE_CONFIRMED_EVENT.venue.nodes.map((node) => node.id));
     expect(RVCE_LANDMARKS.filter((l) => nodes.has(l.id) || RVCE_PLACE_BY_ID.has(l.id))).toEqual([]);
     // A landmark must not take over a building that already has directions.
@@ -52,6 +54,26 @@ describe('the corrections the owner gave on 24 December 2026', () => {
     expect(found('mechanical')).toEqual(['mechanical-pg']);
     expect(found('AI & ML')).toEqual(['ai-ml']);
     expect(found('mca')).toEqual(['mca']);
+  });
+
+  it('puts MCA, Biotechnology, the Innovation Hub and RVU on the outlines the owner chose', () => {
+    const outline = (id: string) => RVCE_LANDMARKS.find((l) => l.id === id)?.outlines[0];
+    const osm = (id: string) => RVCE_OSM_GEOMETRY.buildings.find((b) => b.osm === id)?.outline;
+    expect(outline('mca')).toEqual(osm('way/132995519'));
+    expect(outline('biotechnology')).toEqual(osm('way/1341013548'));
+    expect(outline('ai-ml')).toEqual(osm('way/132995521'));
+    expect(outline('innovation-hub')).toEqual(osm('way/1286468183'));
+    expect(outline('rvu-building')).toEqual(osm('way/133268637'));
+    expect(placeOf('way/132995520')).toBe('biotech-quadrangle');
+  });
+
+  it('knows neither Kriyakalpa nor Thoda Aur any more, but keeps the paths past them', () => {
+    for (const text of ['kriyakalpa', 'kriya', 'thoda', 'aur canteen']) expect(found(text)).toEqual([]);
+    const shown = JSON.stringify([RVCE_CONFIRMED_EVENT, RVCE_LANDMARKS.map(({ name, shortLabel, aliases }) => [name, shortLabel, aliases])]);
+    expect(shown).not.toMatch(/thoda|kriya/i);
+    const kinds = new Map(RVCE_CONFIRMED_EVENT.venue.nodes.map((node) => [String(node.id), node.kind]));
+    expect([kinds.get('corridor-middle'), kinds.get('boulevard-mm-foods')]).toEqual(['junction', 'junction']);
+    expect(RVCE_CONFIRMED_EVENT.venue.edges).toHaveLength(48);
   });
 
   it('ignores accents, in what is typed and in the names', () => {

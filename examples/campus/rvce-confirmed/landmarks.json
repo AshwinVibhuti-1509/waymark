@@ -17,16 +17,43 @@
       "kind": "academic",
       "osm": ["way/132995521"],
       "aliases": ["AIML", "Artificial Intelligence and Machine Learning"],
-      "note": "Behind the Biotech Quadrangle, the building farther from the road."
+      "note": "Behind the Biotech Quadrangle, the building farthest from the road."
     },
     {
       "id": "mca",
       "name": "MCA Dept",
       "label": "MCA",
       "kind": "academic",
-      "osm": ["way/1341013548"],
+      "osm": ["way/132995519"],
       "aliases": ["Master of Computer Applications"],
-      "note": "Behind the Biotech Quadrangle, the building nearer the road. OpenStreetMap calls it AIML; the name MCA comes from the project's author."
+      "note": "Behind the Biotech Quadrangle, the big building beside the road. OpenStreetMap calls it Biotechnology; the name MCA comes from the project's author."
+    },
+    {
+      "id": "biotechnology",
+      "name": "Biotechnology Dept",
+      "label": "BIOTECH DEPT",
+      "kind": "academic",
+      "osm": ["way/1341013548"],
+      "aliases": ["Biotech Department"],
+      "note": "The small building between AI & ML and MCA. Not the round Biotech Quadrangle beside it. OpenStreetMap calls it AIML; the name comes from the project's author."
+    },
+    {
+      "id": "innovation-hub",
+      "name": "Innovation Hub",
+      "label": "INNOVATION HUB",
+      "kind": "academic",
+      "osm": ["way/1286468183"],
+      "aliases": ["Innovation Center", "Innovation Centre"],
+      "note": "Beside the IEM Auditorium. OpenStreetMap calls it Innovation Center and marks it as under construction."
+    },
+    {
+      "id": "rvu-building",
+      "name": "RVU Building",
+      "label": "RVU",
+      "kind": "services",
+      "osm": ["way/133268637"],
+      "aliases": [],
+      "note": "Belongs to another institution on the same grounds, not to RVCE. OpenStreetMap calls it Kriya kalpa; the correction comes from the project's author."
     },
     {
       "id": "central-computing-hub",
@@ -66,5 +93,8 @@
       "note": "In front of the Central Computing Hub. The position is approximate: OpenStreetMap does not show the nursery."
     }
   ],
-  "residential": { "label": "HOSTELS", "osm": "relation/17634694" }
+  "residential": {
+    "label": "HOSTELS",
+    "osm": "relation/17634694"
+  }
 }

@@ -34,23 +34,23 @@ test('RVCE directory isolates every unverified connection from event navigation'
     if (request.url().includes('/events/')) events.push(request.url());
   });
   await page.goto('/');
-  await page.locator('a[href="#/explore"]').click();
+  await page.getByRole('navigation',{name:'Choose how to continue'}).locator('a[href="#/explore"]').click();
   // The archived directory is not a routing source. Walk every current public selection.
-  await page.getByRole('button',{name:'All 25 places'}).click();
+  await page.getByRole('button',{name:'All 23 places'}).click();
   const names = await page.locator('.atlas-list-name').allTextContents();
-  expect(new Set(names).size).toBe(25);
+  expect(new Set(names).size).toBe(23);
   expect(names.join('|')).not.toMatch(/hostel|bank|security cabin|central library|rv university/i);
   const details = page.getByRole('region',{name:'Selected campus destination'});
   for (const name of names) {
     await page.locator('.atlas-list-row').filter({has:page.getByText(name,{exact:true})}).first().click();
     await expect(details.getByRole('heading')).toHaveText(name);
-    await expect(page.locator('#atlas-origin option')).toHaveCount(25);
+    await expect(page.locator('#atlas-origin option')).toHaveCount(23);
     await expect(page.locator('[data-testid="route-steps"],.go-step-card,.route-trace-anim')).toHaveCount(0);
     await expect(page.getByRole('button',{name:/use my location/i})).toHaveCount(0);
     await details.getByRole('button',{name:'Campus',exact:true}).click();
   }
   const search = page.getByLabel('Search RVCE buildings and landmarks');
-  for (const term of ['Pattanagere','Kotak','Central Library','RV University','Hostel','Green House']) {
+  for (const term of ['Pattanagere','Kotak','Central Library','RV University','Hostel','Green House','Kriyakalpa','Kriya kalpa','Thoda']) {
     await search.fill(term);
     await expect(page.getByRole('listbox')).toContainText('No matches');
   }

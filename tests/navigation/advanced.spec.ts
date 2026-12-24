@@ -229,8 +229,7 @@ test('a fix older than 15 seconds cannot be applied as a fresh origin',async({pa
 });
 
 test('CSV importer excludes a path without survey evidence',async({page})=>{
-  await page.goto('/#/explore');
-  await page.getByRole('button',{name:'Map layers and tools'}).click();
+  await page.goto('/#/explore/tools');
   await page.getByRole('button',{name:/Import survey CSVs/i}).click();
   for(const [name,text] of [['places.csv',places],['connections.csv',connections]] as const) {
     await page.getByLabel(name+' file').setInputFiles({name,mimeType:'text/csv',buffer:Buffer.from(text)});

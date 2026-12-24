@@ -24,13 +24,11 @@ const BUILDINGS = {
   'ece-dept': ['way/133052270'],
   'cse-dept': ['way/133051269'],
   'iem-auditorium': ['way/133053117'],
-  kriyakalpa: ['way/133268637'],
   'telecommunication-dept': ['way/133259801', 'way/715447530'],
   'workshops': ['relation/8833996'],
   'design-thinking-huddle': ['way/133053072'],
   'biotech-quadrangle': ['way/132995520'],
   'chemical-engineering': ['relation/9662935'],
-  'thoda-aur-canteen': ['way/1313422263'],
   'mingos-cafe': ['way/581289540'],
   'big-mingos': ['way/513025074'],
   'new-library': ['way/1286468176'],
@@ -177,6 +175,8 @@ const geometry = {
   viewBox: { width, height },
   /** Where north is on the plan, in degrees clockwise from up. */
   north: Math.round((((Math.atan2(-sin, cos) / RADIANS) % 360) + 360) % 360),
+  /** How the plan was made, so that the app can place a phone's position on it (see toPlan). */
+  plan: { latitude: lat0, longitude: lon0, cos, sin, left, top, unitsPerMetre: SCALE },
   drawnByHand: Object.keys(DRAWN_BY_HAND),
   courses,
   grounds: Object.entries(GROUNDS).map(([id, use]) => ({ osm: id, use, outline: osm.elements.find((element) => element.id === id).line.slice(0, -1).map(draw) })),

@@ -8,7 +8,7 @@
  * Map data © OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/copyright
  * No schematic-derived shapes remain. QR codes are planned, not yet installed.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   LIMITS,
   asId,
@@ -43,6 +43,8 @@ import {
   type RvcePublicPlace,
 } from '../attendee/rvce/rvce-osm-campus';
 import { importCampusTables, pixelsPerMetreFromFit, type LoadedCampusGraph } from '../attendee/campusLoader';
+import { hereOnPlan } from '../attendee/rvce/position';
+import { useDeviceLocation } from '../attendee/useDeviceLocation';
 import rawCampus from '../attendee/rvce/rvce-campus-dataset.json';
 import { FileCheck } from './FileCheck';
 
@@ -182,18 +184,22 @@ function useIsDesktop(): boolean {
   return isDesktop;
 }
 
-export function AtlasHome() {
+export function AtlasHome({ openPlace = null }: { readonly openPlace?: string | null }) {
   const isDesktop = useIsDesktop();
   const rvceModel = RVCE_CONFIRMED_MODEL;
 
+  // `#/explore/{placeId}` opens with the way to that place, for example from a task.
+  const [asked] = useState(() => (openPlace && RVCE_PUBLIC_PLACES.some((p) => p.id === openPlace) ? openPlace : null));
   const [search, setSearch] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
+  const blurTimer = useRef<number | undefined>(undefined);
   const [category, setCategory] = useState<FilterCat>('all');
   const [directoryExpanded, setDirectoryExpanded] = useState(false);
-  const [demosOpen, setDemosOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
-  const [sheetSnap, setSheetSnap] = useState<SheetSnap>('peek');
-  const [layersOpen, setLayersOpen] = useState(false);
+  const [sheetSnap, setSheetSnap] = useState<SheetSnap>(asked ? 'half' : 'peek');
+  /** `#/explore/tools`, linked from the host pages: the map with the tools for survey files. */
+  const tools = openPlace === 'tools';
+  const [layersOpen, setLayersOpen] = useState(tools);
   const [modal, setModal] = useState<OverlayModal>('none');
   const [layers, setLayers] = useState<AtlasLayerState>({
     massing25D: true,
@@ -203,10 +209,10 @@ export function AtlasHome() {
   });
   const [zoomReq, setZoomReq] = useState<{ readonly id: number; readonly action: 'in' | 'out' | 'fit' } | null>(null);
 
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(asked);
   const [landmark, setLandmark] = useState<RvceLandmark | null>(null);
   const [originNodeId, setOriginNodeId] = useState<NodeId>(DEFAULT_ORIGIN_NODE);
-  const [routeOpen, setRouteOpen] = useState(false);
+  const [routeOpen, setRouteOpen] = useState(asked !== null);
   const [profile, setProfile] = useState<RouteProfile>('standard');
   const [selectedAltIdx, setSelectedAltIdx] = useState(0);
   const [routePulse, setRoutePulse] = useState(0);
@@ -220,6 +226,37 @@ export function AtlasHome() {
   const [graphFromId, setGraphFromId] = useState<NodeId | null>(null);
   const [graphDestId, setGraphDestId] = useState<DestinationId | null>(null);
   const [graphAltIdx, setGraphAltIdx] = useState(0);
+
+  // The visitor's own position: only after they ask, only on this screen, never stored.
+  const location = useDeviceLocation(!loadedGraph);
+  const [follow, setFollow] = useState(true);
+  const [now, setNow] = useState(() => Date.now());
+  const locating = location.status !== 'idle' && location.status !== 'denied' && location.status !== 'unavailable';
+  useEffect(() => {
+    if (!locating) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 5000);
+    return () => window.clearInterval(timer);
+  }, [locating]);
+  const here = useMemo(() => (location.fix ? hereOnPlan(location.fix, Math.max(now, location.fix.takenAt)) : null), [location.fix, now]);
+  // Nobody watches the map while the page is hidden, so the phone need not either.
+  const { stop: stopLocating } = location;
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === 'hidden') stopLocating();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    return () => document.removeEventListener('visibilitychange', onHide);
+  }, [stopLocating]);
+  const stopFollowing = useCallback(() => setFollow(false), []);
+  const hereText =
+    location.status === 'denied' ? 'Your browser does not share your position. You can allow it in the browser settings, or choose your start from the list.'
+    : location.status === 'unavailable' ? 'This browser cannot tell your position. Choose your start from the list.'
+    : location.status === 'error' && !here ? 'No position found yet. It works best outdoors.'
+    : !here ? 'Looking for your position…'
+    : here.status === 'elsewhere' ? 'You seem to be outside the campus.'
+    : here.status === 'too-coarse' ? `Your position is only known to about ${here.metres} m, too little for this map.`
+    : here.old ? 'Waiting for a new position…'
+    : `You are about here, give or take ${here.metres} m.`;
 
   const placesRef = useRef<HTMLInputElement>(null);
   const connRef = useRef<HTMLInputElement>(null);
@@ -404,6 +441,9 @@ export function AtlasHome() {
             zoomRequest={zoomReq}
             insets={mapInsets}
             selectedLandmark={landmark}
+            here={here?.status === 'shown' ? here : null}
+            follow={follow}
+            onMoveMap={stopFollowing}
             onSelectPlace={pickPlace}
             onSelectLandmark={pickLandmark}
             onSelectAlternative={(idx) => {
@@ -465,8 +505,15 @@ export function AtlasHome() {
               aria-label="Search RVCE buildings and landmarks"
               placeholder="Where are you headed?"
               value={search}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
+              onFocus={() => {
+                // Coming straight back must not close the results a moment later.
+                window.clearTimeout(blurTimer.current);
+                setSearchFocused(true);
+              }}
+              onBlur={() => {
+                window.clearTimeout(blurTimer.current);
+                blurTimer.current = window.setTimeout(() => setSearchFocused(false), 180);
+              }}
               onChange={(e) => {
                 setSearch(e.target.value);
                 if (e.target.value.trim()) setSearchFocused(true);
@@ -513,10 +560,10 @@ export function AtlasHome() {
           )}
         </div>
 
-        <nav className="atlas-mode-switch" aria-label="Operating modes">
+        <nav className="atlas-mode-switch" aria-label="Participant pages and host">
           <a href="#/explore" aria-current="page">Explore</a>
-          <a href="#/go">Attend</a>
-          <a href="#/studio">Studio</a>
+          <a href="#/tasks">Tasks</a>
+          <a href="#/host" className="atlas-to-host">Host</a>
         </nav>
       </header>
 
@@ -541,11 +588,28 @@ export function AtlasHome() {
             </button>
           </>
         )}
+        {!loadedGraph && (
+          <button
+            type="button"
+            className="atlas-fab"
+            aria-pressed={locating}
+            aria-label={locating ? 'Stop showing my position' : 'Show my position'}
+            onClick={() => {
+              if (locating) return location.stop();
+              setFollow(true);
+              location.start();
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 4L4 10.8l6.8 2.4L13.200 20 20 4Z" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" fill={locating ? 'currentColor' : 'none'} />
+            </svg>
+          </button>
+        )}
         <button
           type="button"
           className="atlas-fab atlas-fab-layers"
           aria-expanded={layersOpen}
-          aria-label="Map layers and tools"
+          aria-label={tools ? 'Map layers and tools' : 'Map layers'}
           onClick={() => setLayersOpen((v) => !v)}
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -591,21 +655,25 @@ export function AtlasHome() {
               Residential blocks
             </label>
             <div className="atlas-pop-divider" />
-            <div className="atlas-pop-head">Advanced</div>
-            <button
-              type="button"
-              className="atlas-pop-action"
-              onClick={() => { setLayersOpen(false); setModal('csv'); }}
-            >
-              Import survey CSVs…
-            </button>
-            <button
-              type="button"
-              className="atlas-pop-action"
-              onClick={() => { setLayersOpen(false); setModal('filecheck'); }}
-            >
-              Check a project file…
-            </button>
+            {tools && (
+              <>
+                <div className="atlas-pop-head">Advanced</div>
+                <button
+                  type="button"
+                  className="atlas-pop-action"
+                  onClick={() => { setLayersOpen(false); setModal('csv'); }}
+                >
+                  Import survey CSVs…
+                </button>
+                <button
+                  type="button"
+                  className="atlas-pop-action"
+                  onClick={() => { setLayersOpen(false); setModal('filecheck'); }}
+                >
+                  Check a project file…
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>
@@ -618,6 +686,16 @@ export function AtlasHome() {
       >
         {loadedGraph ? 'Local CSV Graph · About' : 'About & licence'}
       </button>
+
+      {!loadedGraph && location.status !== 'idle' && (
+        <div className="atlas-here-note" role="status">
+          <span>
+            {hereText}
+            {locating && <small>Trial, not yet checked on campus. Not precise enough to guide you. It stays on this device.</small>}
+          </span>
+          {here?.status === 'shown' && !follow && <button type="button" className="atlas-text-action" onClick={() => setFollow(true)}>Follow me</button>}
+        </div>
+      )}
 
       <aside className="atlas-sheet" data-snap={sheetSnap} aria-label="Campus explorer panel">
         <button
@@ -801,14 +879,6 @@ export function AtlasHome() {
               <div className="atlas-foot-right">
                 <button
                   type="button"
-                  className="atlas-text-action"
-                  aria-expanded={demosOpen}
-                  onClick={() => setDemosOpen((v) => !v)}
-                >
-                  Demos
-                </button>
-                <button
-                  type="button"
                   className="atlas-text-action atlas-about-inline"
                   onClick={() => setModal('provenance')}
                 >
@@ -817,15 +887,6 @@ export function AtlasHome() {
               </div>
             </div>
 
-            {demosOpen && (
-              <div className="atlas-demo-drawer">
-                <div className="atlas-eyebrow">Fictional demos (not RVCE)</div>
-                <div className="atlas-demo-links">
-                  <a href="#/go/kinetica-2027/at/cp-registration">KINETICA 2027</a>
-                  <a href="#/go/synthetic-campus">GPS Nav Preview</a>
-                </div>
-              </div>
-            )}
           </div>
         ) : navStepIdx !== null && activeRoute?.status === 'found' ? (
           (() => {
@@ -847,7 +908,7 @@ export function AtlasHome() {
                     <div className="atlas-step-dest">{selectedPlace.name}</div>
                   </div>
                   <button type="button" className="atlas-pill-btn" onClick={() => setNavStepIdx(null)}>
-                    Overview
+                    End
                   </button>
                 </div>
 
@@ -882,7 +943,7 @@ export function AtlasHome() {
                     disabled={isFinal}
                     onClick={() => setNavStepIdx(clamped + 1)}
                   >
-                    {isFinal ? 'Arrived' : 'Next step'}
+                    {isFinal ? 'Arrived' : 'Next'}
                   </button>
                 </div>
 
@@ -925,7 +986,7 @@ export function AtlasHome() {
             </div>
 
             <div className="atlas-place-header">
-              <div className="atlas-eyebrow">{KIND_LABELS[selectedPlace.kind]} approach</div>
+              <div className="atlas-eyebrow">{KIND_LABELS[selectedPlace.kind]}</div>
               <h1 className="atlas-sheet-title">{selectedPlace.name}</h1>
               {selectedPlace.inside && (
                 <ul className="atlas-inside">
@@ -959,21 +1020,29 @@ export function AtlasHome() {
 
               {!routeOpen ? (
                 <button type="button" className="btn btn-signal" style={{ width: '100%' }} onClick={openDirections}>
-                  Show Route
+                  Directions
                 </button>
               ) : confirmedAlternatives?.status === 'already-there' ? (
                 <div className="atlas-status-note">Same approach point selected as start.</div>
               ) : confirmedAlternatives?.status === 'failed' ? (
                 <div className="atlas-status-alert" role="alert">
                   <strong>{profile === 'step-free' ? 'Step-free access not checked' : 'Route unavailable'}</strong>
-                  <div>{explainRouteFailure(rvceModel, confirmedAlternatives.reason)}</div>
+                  {profile === 'step-free' ? (
+                    <>
+                      <div>Nobody has confirmed a way without steps to this place yet.</div>
+                      <button type="button" className="btn btn-compact" onClick={() => setProfile('standard')}>Show the usual way</button>
+                    </>
+                  ) : (
+                    <div>{explainRouteFailure(rvceModel, confirmedAlternatives.reason)}</div>
+                  )}
                 </div>
               ) : (
                 <>
                   {altRoutes.length > 0 && (
                     <div className="atlas-alt-wrap">
+                      {altRoutes.length > 1 && (
                       <div className="atlas-alt-row" role="group" aria-label="Route options">
-                        {altRoutes.map((r, idx) => (
+                        {altRoutes.map((_, idx) => (
                           <button
                             key={idx}
                             type="button"
@@ -987,11 +1056,10 @@ export function AtlasHome() {
                             }}
                           >
                             <span className="go-alt-swatch" data-primary={idx === 0} />
-                            <span>{idx === 0 ? 'Shortest on the map' : `Route ${idx + 1}`}</span>
-                            <span className="mono">{r.edgeIds.length} seg</span>
+                            <span>{idx === 0 ? 'Recommended' : `Route ${idx + 1}`}</span>
                           </button>
                         ))}
-                      </div>
+                      </div>)}
                       <div className="atlas-honest-note">{ROUTE_HONESTY_NOTE}</div>
                     </div>
                   )}
@@ -1015,7 +1083,7 @@ export function AtlasHome() {
                           setSheetSnap('half');
                         }}
                       >
-                        Start Guide
+                        Start
                       </button>
 
                       <div className="atlas-steps">
@@ -1120,7 +1188,7 @@ export function AtlasHome() {
                   <strong>Confirmed walking paths</strong> — {RVCE_CONFIRMED_PATH_COUNT} paths walked by the project&apos;s author (24 Dec 2026): {rvceModel.nodes.size} places and {rvceModel.edges.size} connections in <code>examples/campus/rvce-confirmed/</code>. Both staircases are marked not step-free; all other step-free access is unchecked. Building names were checked by the author; places in grey have no confirmed way yet, so they get no directions.
                 </div>
                 <div>
-                  <strong>Honest limits</strong> — distances and durations are not measured (<code>rough_length_m</code> only ranks route order on the map and is never shown). Directions end beside each building. Coordinates are unsurveyed map data, so live GPS is not enabled on RVCE. QR codes are planned, not yet installed.
+                  <strong>Honest limits</strong> — distances and durations are not measured (<code>rough_length_m</code> only ranks route order on the map and is never shown). Directions end beside each building. If you ask for it, the map shows your approximate position; it is not stored or sent. Coordinates are unsurveyed map data, so live GPS is not enabled for directions. QR codes are planned, not yet installed.
                 </div>
                 <div>
                   <strong>Local-only</strong> — no accounts, tracking, location transmission, or runtime AI.

@@ -62,6 +62,10 @@ interface RvceAtlasMapProps {
   readonly zoomRequest: { readonly id: number; readonly action: 'in' | 'out' | 'fit' } | null;
   readonly insets: AtlasViewportInsets;
   readonly selectedLandmark: RvceLandmark | null;
+  /** The visitor's own position, if they asked to see it. */
+  readonly here: { readonly at: DiagramPoint; readonly radius: number; readonly old: boolean } | null;
+  readonly follow: boolean;
+  readonly onMoveMap: () => void;
   readonly onSelectPlace: (place: RvcePublicPlace) => void;
   readonly onSelectLandmark: (landmark: RvceLandmark) => void;
   readonly onSelectAlternative: (index: number) => void;
@@ -289,6 +293,9 @@ export function RvceAtlasMap({
   zoomRequest,
   insets,
   selectedLandmark,
+  here,
+  follow,
+  onMoveMap,
   onSelectPlace,
   onSelectLandmark,
   onSelectAlternative,
@@ -427,6 +434,19 @@ export function RvceAtlasMap({
     }
   }, [activeRoute, alternativeRoutes, fitToBounds, model, selectedId, selectedLandmark]);
 
+  // Keeps the visitor in the middle of the free part of the map, at the zoom they chose.
+  const [hereX, hereY] = here && follow ? [here.at.x, here.at.y] : [null, null];
+  useEffect(() => {
+    if (hereX === null || hereY === null) return;
+    setView((prev) => {
+      const { left, right, top, bottom } = insetsRef.current;
+      const w = Math.min(prev.w, 620);
+      const h = prev.h * (w / prev.w);
+      const perPixel = 1 / Math.min(stage.w / w, stage.h / h);
+      return { x: hereX - (left + (stage.w - left - right) / 2) * perPixel, y: hereY - (top + (stage.h - top - bottom) / 2) * perPixel, w, h };
+    });
+  }, [hereX, hereY, stage]);
+
   const clientToSvg = useCallback(
     (clientX: number, clientY: number): DiagramPoint => {
       const svg = svgRef.current;
@@ -456,11 +476,12 @@ export function RvceAtlasMap({
       const t = e.target as Element;
       if (t.getAttribute('data-atlas-bg') === 'true' || e.button === 1) {
         setIsPanning(true);
+        onMoveMap();
         panRef.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
         e.currentTarget.setPointerCapture(e.pointerId);
       }
     },
-    [view.x, view.y],
+    [onMoveMap, view.x, view.y],
   );
 
   const handlePointerMove = useCallback(
@@ -529,7 +550,7 @@ export function RvceAtlasMap({
             break;
           }
         }
-        return { idx, geom, labelPt, label: idx === 0 ? 'MAP SHORT' : `ROUTE ${idx + 1}` };
+        return { idx, geom, labelPt, label: idx === 0 ? 'FIRST' : `ROUTE ${idx + 1}` };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
   }, [activeRoute, alternativeRoutes, model, routePathFor, selectedAltIndex]);
@@ -1040,6 +1061,14 @@ export function RvceAtlasMap({
             <circle r="12.5" fill="none" stroke="#B83C29" strokeWidth="1.8" className="beacon-pulse" />
             <circle r="7" fill="#B83C29" stroke="#FFFFFF" strokeWidth="2" />
             <circle r="2" fill="#FFFFFF" />
+          </g>
+        )}
+
+        {here && (
+          <g className="atlas-here" data-testid="atlas-here" data-old={here.old} style={{ transform: `translate(${here.at.x}px, ${here.at.y}px)` }} pointerEvents="none">
+            <circle r={Math.max(here.radius, 11 / scale)} fill="#2B63A8" fillOpacity="0.16" stroke="#2B63A8" strokeOpacity="0.45" strokeWidth={1 / scale} />
+            <circle r={8 / scale} fill="#FFFFFF" />
+            <circle r={5.5 / scale} fill={here.old ? '#7C7568' : '#2B63A8'} />
           </g>
         )}
 

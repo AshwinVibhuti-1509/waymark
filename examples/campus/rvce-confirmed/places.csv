@@ -17,7 +17,7 @@ admin-south-end,junction,End of the road south of Admin Block,,yes,,318.7,287.4,
 eee-dept,entrance,EEE Dept,,yes,other,455.2,330.1,,,,,,,,On path 4. Beside the central avenue.
 corridor-east,junction,Corridor at the central avenue,,yes,,455.7,371.2,,,,,,,,On path 4 10.
 stairs-upper-top,junction,Top of the upper stairs,,yes,,411.2,374.4,,,,,,,,On path 10 11.
-kriyakalpa,entrance,Kriyakalpa,,yes,other,382.2,371.4,,,,,,,,On path 10. Beside the corridor south of it.
+corridor-middle,junction,Corridor beside the RVU building,,yes,,382.2,371.4,,,,,,,,"On path 10. Was drawn as Kriyakalpa; the building is an RVU facility (owner, 24 Dec 2026)."
 corridor-west,junction,West end of the corridor,,yes,,317.9,368.5,,,,,,,,On path 10. Drawn as ending at a crossed-out block.
 ground-corner,entrance,Football & Cricket Ground,,yes,other,564.6,280,,,,,,,,"On path 6 7. The corner of the ground, which lies behind Civil and reaches towards CSE (owner, 24 Dec 2026). Its entrance is not marked."
 east-crossing-north,junction,East avenue at the sports road,,yes,,579.6,303.3,,,,,,,,On path 7 8 9.
@@ -27,7 +27,7 @@ temple-turn,junction,East avenue at the temple path,,yes,,581.5,405.7,,,,,,,,On 
 health-centre,entrance,Health Centre,,yes,help,683.2,408.4,,,,,,,,On path 18. Beside the path south of it.
 temple,entrance,Temple,,yes,other,726.1,409.6,,,,,,,,On path 18.
 chemical-engineering,entrance,Chemical Engineering Dept,,yes,other,354.4,460.4,,,,,,,,"On path 12. Beside the boulevard. Chemistry is on the first floor, Physics on the second (owner, 24 Dec 2026)."
-thoda-aur-canteen,entrance,Thoda Aur Canteen,,yes,food,388.8,460.6,,,,,,,,On path 12. Beside the boulevard.
+boulevard-mm-foods,junction,Boulevard near MM Foods,,yes,,388.8,460.6,,,,,,,,"On path 12. Was drawn as Thoda Aur Canteen, which is not there (owner, 24 Dec 2026)."
 stairs-upper-foot,junction,Foot of the upper stairs,,yes,,409.9,439.5,,,,,,,,On path 11 12. The boulevard turns east here.
 stairs-crossing,junction,Top of the lower stairs,,yes,,414.7,460.6,,,,,,yes,,"On path 11 12 13. QR code planned, not installed."
 telecommunication-dept,entrance,Telecommunication Dept,,yes,other,478.3,440.9,,,,,,,,On path 12. Beside the boulevard.

@@ -3,14 +3,15 @@ interface ModeNavProps {
 }
 
 export function ModeNav({ current }: ModeNavProps) {
+  // The advanced tools lead back to the simple host pages, the event guide to the participant's.
+  const [first, second] =
+    current === 'studio'
+      ? [{ href: '#/host', label: 'Host' }, { href: '#/explore', label: 'Participant' }]
+      : [{ href: '#/explore', label: 'Explore' }, { href: '#/tasks', label: 'Tasks' }];
   return (
-    <nav className="mode-nav" aria-label="Switch mode">
-      <a href="#/studio" aria-current={current === 'studio' ? 'page' : undefined}>
-        Studio
-      </a>
-      <a href="#/go" aria-current={current === 'go' ? 'page' : undefined}>
-        Go
-      </a>
+    <nav className="mode-nav" aria-label={current === 'studio' ? 'Leave the advanced tools' : 'Participant pages'}>
+      <a href={first.href}>{first.label}</a>
+      <a href={second.href}>{second.label}</a>
     </nav>
   );
 }

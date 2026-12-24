@@ -35,39 +35,53 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/events/qa-hall.json', (route) => route.fulfill({ json: fixture }));
 });
 test('shell mode entry and keyboard focus', async ({ page }) => {
-  await page.goto('/');
-  for (let i = 0; i < 120 && !(await page.locator('a[href="#/studio"]:focus').count()); i++)
-    await page.keyboard.press('Tab');
-  await page.screenshot({ path: test.info().outputPath('shell.png') });
-  const link = page.locator('a[href="#/studio"]');
-  await expect(link).toBeFocused();
-  expect(
-    await link.evaluate(
-      (el) => getComputedStyle(el).outlineStyle !== 'none' || getComputedStyle(el).boxShadow !== 'none',
-    ),
-  ).toBe(true);
-  await page.keyboard.press('Enter');
-  await expect(page.locator('.studio-shell')).toBeVisible();
-  await page.goto('/');
-  await page.locator('a[href="#/go"]').click();
+  // The two roles, then the advanced tools behind the host pages, by keyboard alone.
+  for (const [start, href, shell] of [
+    ['/', '#/host', '.hs-actions'],
+    ['/#/host', '#/studio', '.studio-shell'],
+  ] as const) {
+    await page.goto(start);
+    const link = page.locator(`a[href="${href}"]`);
+    await expect(link).toBeVisible();
+    for (let i = 0; i < 120 && !(await page.locator(`a[href="${href}"]:focus`).count()); i++) await page.keyboard.press('Tab');
+    await page.screenshot({ path: test.info().outputPath('shell.png') });
+    await expect(link).toBeFocused();
+    expect(
+      await link.evaluate(
+        (el) => getComputedStyle(el).outlineStyle !== 'none' || getComputedStyle(el).boxShadow !== 'none',
+      ),
+    ).toBe(true);
+    await page.keyboard.press('Enter');
+    await expect(page.locator(shell)).toBeVisible();
+  }
+  await page.goto('/#/go');
   await expect(page.locator('#go-cp')).toBeVisible();
 });
 test('shell entry targets at narrow widths', async ({ page }) => {
-  await page.goto('/');
-  for (const width of [320, 375, 390]) {
-    await page.setViewportSize({ width, height: 740 });
-    expect.soft(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    for (const name of ['Studio', 'Go', 'Explore']) {
-      const box = await page.locator('a[href="#/' + name.toLowerCase() + '"]').boundingBox();
-      console.log(width, name, box);
-      expect
-        .soft(Math.min(box?.width ?? 0, box?.height ?? 0), name + ' at ' + width)
-        .toBeGreaterThanOrEqual(44);
+  for (const [start, hrefs] of [
+    ['/', ['#/explore', '#/host']],
+    ['/#/explore', ['#/explore', '#/tasks', '#/host']],
+    ['/#/tasks', ['#/explore', '#/tasks', '#/host']],
+    ['/#/host', ['#/host', '#/host/activities', '#/host/progress', '#/host/toolkit', '#/studio', '#/explore']],
+  ] as const) {
+    await page.goto(start);
+    for (const width of [320, 375, 390]) {
+      await page.setViewportSize({ width, height: 740 });
+      expect.soft(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      for (const href of hrefs) {
+        const link = page.locator(`a[href="${href}"]`).first();
+        await expect(link).toBeVisible();
+        const box = await link.boundingBox();
+        expect
+          .soft(Math.min(box?.width ?? 0, box?.height ?? 0), href + ' at ' + width)
+          .toBeGreaterThanOrEqual(44);
+        expect.soft((box?.x ?? 0) + (box?.width ?? 0), href + ' at ' + width).toBeLessThanOrEqual(width);
+      }
     }
   }
 });
 test('shell file check malformed then valid', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/explore');
   await openChecker(page);
   const input = page.getByLabel('Project file', { exact: true });
   await input.setInputFiles({ ...file(raw), buffer: Buffer.from('{') });
@@ -77,7 +91,7 @@ test('shell file check malformed then valid', async ({ page }) => {
   await expect(page.getByRole('status')).not.toContainText(privateText);
 });
 test('shell byte limit rejects before parsing', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/explore');
   await openChecker(page);
   const buffer = Buffer.from(largeDocument());
   expect(buffer.length).toBeGreaterThan(2000000);

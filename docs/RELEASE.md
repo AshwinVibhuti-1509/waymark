@@ -7,6 +7,14 @@
   that lead to this address, and all six checkpoint links on a fresh emulated phone. The script and
   style files are byte for byte those of the verified local build.
 
+## Version 1.2.0
+
+Two roles instead of three tools: Participant (Explore, Tasks) and Host (Activities, Progress, Toolkit,
+Advanced). Fill in after a deployment: date, deployment number, and what was checked on the live site.
+
+- Poster addresses (`#/go/...`) and `#/studio`, `#/explore` stay as they were. `#/` is now the start page.
+- Publish as one commit on `main`, like 1.1.0 and for the same reason.
+
 ## Version 1.1.0
 
 Adds the RVCE campus map with directions, alternative routes and the optional use of the phone's own
@@ -69,7 +77,7 @@ node examples/check-release.mjs http://localhost:4180/
 npm.cmd run test:browser -- --config tests/navigation.config.ts
 ```
 
-Expected: 580 unit and integration tests, 88 and 30 browser tests, 134 PDF pages with 28 QR codes,
+Expected: 594 unit and integration tests, 114 and 30 browser tests, 134 PDF pages with 28 QR codes,
 and eight lines saying `ok`.
 
 ## GitHub, after the owner says yes

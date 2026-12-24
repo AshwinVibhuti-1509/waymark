@@ -56,6 +56,15 @@ export interface OsmGeometry {
   readonly retrieved: string;
   readonly viewBox: { readonly width: number; readonly height: number };
   readonly north: number;
+  readonly plan: {
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly cos: number;
+    readonly sin: number;
+    readonly left: number;
+    readonly top: number;
+    readonly unitsPerMetre: number;
+  };
   readonly drawnByHand: readonly string[];
   readonly courses: Readonly<Record<string, readonly DiagramPoint[]>>;
   readonly grounds: readonly OsmGround[];
@@ -200,10 +209,6 @@ const META_BY_ID: Readonly<
     kind: 'academic',
     sourceIds: ['SRC-10'],
   },
-  kriyakalpa: {
-    shortLabel: 'KRIYAKALPA',
-    kind: 'event',
-  },
   'ground-corner': {
     shortLabel: 'GROUND',
     kind: 'field',
@@ -238,10 +243,6 @@ const META_BY_ID: Readonly<
       { name: 'Chemistry Department', where: 'first floor' },
       { name: 'Physics Department', where: 'second floor' },
     ],
-  },
-  'thoda-aur-canteen': {
-    shortLabel: 'THODA AUR',
-    kind: 'food',
   },
   'telecommunication-dept': {
     shortLabel: 'TELECOM',

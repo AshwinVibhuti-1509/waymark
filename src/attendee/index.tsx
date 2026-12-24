@@ -37,6 +37,7 @@ import {
 import { createDataService } from '../services';
 import { BrandMark, CategoryIcon, DirectionArrow, StepFreeIcon, ToolIcon, TransitionIcon } from '../components/Icons';
 import { ModeNav } from '../components/ModeNav';
+import { clearGuideRequest, guideRequest } from '../events/handoff';
 import { VenueCanvas, type VisitorPositionOverlay } from '../components/VenueCanvas';
 import { formatDateTimeShort, formatDistance, formatTimeShort } from '../components/format';
 import { buildFloorViewOptions } from '../organizer/FloorElevation';
@@ -60,7 +61,6 @@ export interface GoAppProps {
 }
 
 type GoTab = 'explore' | 'route' | 'team' | 'info';
-type PreviewWidth = '320' | '375' | '390' | 'full';
 
 type ActiveOrigin =
   | { readonly kind: 'none' }
@@ -92,10 +92,12 @@ export function GoApp({ scanned, malformedLink = false, syntheticMode = false }:
   const [loadMessage, setLoadMessage] = useState<string>('');
   const [checkpointError, setCheckpointError] = useState<string | null>(null);
 
-  const [tab, setTab] = useState<GoTab>(() => (scanned || malformedLink || syntheticMode ? 'route' : 'explore'));
-  const [previewWidth, setPreviewWidth] = useState<PreviewWidth>('390');
+  const [tab, setTab] = useState<GoTab>(() => guideRequest().tab ?? (scanned || malformedLink || syntheticMode ? 'route' : 'explore'));
   const [origin, setOrigin] = useState<ActiveOrigin>({ kind: 'none' });
-  const [destinationId, setDestinationId] = useState<DestinationId | null>(null);
+  const [destinationId, setDestinationId] = useState<DestinationId | null>(() => {
+    const wanted = guideRequest().destinationId;
+    return wanted ? asId<DestinationId>(wanted) : null;
+  });
   const [profile, setProfile] = useState<RouteProfile>('standard');
   const [selectedAltIdx, setSelectedAltIdx] = useState(0);
   const [search, setSearch] = useState('');
@@ -124,6 +126,9 @@ export function GoApp({ scanned, malformedLink = false, syntheticMode = false }:
   const [teamPass, setTeamPass] = useState<TeamPass | null>(null);
   const [teamNotice, setTeamNotice] = useState<string | null>(null);
   const [meetingDraftNote, setMeetingDraftNote] = useState('');
+
+  // Used once: a poster scanned later must open as printed.
+  useEffect(clearGuideRequest, []);
 
   const eventFileRef = useRef<HTMLInputElement>(null);
   const passFileRef = useRef<HTMLInputElement>(null);
@@ -267,7 +272,14 @@ export function GoApp({ scanned, malformedLink = false, syntheticMode = false }:
     };
   }, [eventDoc, service, syntheticMode]);
 
-  const floorOptions = useMemo(() => (eventDoc ? buildFloorViewOptions(eventDoc.event) : []), [eventDoc]);
+  const floorOptions = useMemo(
+    () =>
+      (eventDoc ? buildFloorViewOptions(eventDoc.event) : []).map((option) => ({
+        ...option,
+        label: option.label.replace(/^All L0$/, 'Ground floor').replace(/^All L(\d+)$/, 'Level $1'),
+      })),
+    [eventDoc],
+  );
   const activeView = useMemo(
     () => floorOptions.find((o) => o.key === activeViewKey) ?? floorOptions[0] ?? null,
     [activeViewKey, floorOptions],
@@ -927,7 +939,7 @@ export function GoApp({ scanned, malformedLink = false, syntheticMode = false }:
     <div className="go-checkpoint-bar">
       <div className="insp-row">
         <label htmlFor="go-cp" className="micro" style={{ color: 'var(--ink-3)' }}>
-          You are at (QR Checkpoint)
+          You are at
         </label>
         <button
           type="button"
@@ -1048,23 +1060,14 @@ export function GoApp({ scanned, malformedLink = false, syntheticMode = false }:
           <span className="wm-brand-mark"><BrandMark size={18} /></span>
           <span className="wm-brand-text">
             <span className="wm-brand-name">WAYMARK</span>
-            <span className="wm-brand-sub">{syntheticMode ? 'Synthetic Nav Demo' : 'Attendee Guide'}</span>
+            <span className="wm-brand-sub">{syntheticMode ? 'Synthetic Nav Demo' : 'Event guide'}</span>
           </span>
         </a>
         <ModeNav current="go" />
       </header>
 
-      <div className="go-preview-bar" role="group" aria-label="Preview viewport width">
-        <span className="micro" style={{ color: 'var(--ink-3)' }}>Viewport</span>
-        {(['320', '375', '390', 'full'] as const).map((w) => (
-          <button key={w} type="button" aria-pressed={previewWidth === w} onClick={() => setPreviewWidth(w)}>
-            {w === 'full' ? 'Wide' : `${w}px`}
-          </button>
-        ))}
-      </div>
-
       <main className="go-stage">
-        <div className="go-device" data-width={previewWidth}>
+        <div className="go-device">
           {loadState === 'loading' && (
             <div className="go-section" role="status">
               <div className="insp-card">Loading published event “{targetEventId}”…</div>
@@ -1107,7 +1110,7 @@ export function GoApp({ scanned, malformedLink = false, syntheticMode = false }:
               <div className="go-head">
                 <div className="go-head-row">
                   <span className="micro" style={{ color: '#D8D2C6', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {syntheticMode ? 'SYNTHETIC FIXTURE' : 'WAYMARK GO'}
+                    {syntheticMode ? 'SYNTHETIC FIXTURE' : 'EVENT GUIDE'}
                   </span>
                   <span className="micro" style={{ color: '#F2DDD8', border: '1px solid #B83C29', padding: '1px 5px', whiteSpace: 'nowrap', flexShrink: 0 }}>
                     {geo ? 'GPS Opt-In · QR Start' : 'No GPS · QR Start'}
@@ -1465,7 +1468,7 @@ export function GoApp({ scanned, malformedLink = false, syntheticMode = false }:
                         ) : (
                           <div className="go-alt-note">
                             {routeBundle.complete
-                              ? '1 sensible route found under current constraints.'
+                              ? 'There is one sensible way.'
                               : '1 route shown; search stopped after 200 paths so more alternatives may exist.'}
                           </div>
                         )}

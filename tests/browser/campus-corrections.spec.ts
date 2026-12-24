@@ -13,7 +13,7 @@ async function clickMiddle(page: Page, index: number) {
 }
 
 test('the parking strip beside the ground selects nothing', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/#/explore');
   const strip = page.locator('[data-testid=atlas-ground] polygon').nth(1);
   await expect(strip).toBeVisible();
   await expect(strip).toHaveAttribute('stroke-dasharray', /\d/);
@@ -25,7 +25,7 @@ test('the parking strip beside the ground selects nothing', async ({ page }) => 
 
 for (const typed of ['Mingos Cafe', 'Mingos Café']) {
   test(`searching for ${typed} finds the same place`, async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/#/explore');
     await page.getByLabel('Search RVCE buildings and landmarks').fill(typed);
     const results = page.getByRole('listbox').getByRole('button');
     await expect(results).toHaveCount(1);
