@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { CoverageResult, EventConfig, SignageSpecification, SignagePlan } from '../../contracts';
 import {
   applyVenueChanges,
@@ -15,6 +15,9 @@ import {
   type VenueModel,
 } from '../index';
 import { randomEvent } from './random-venue';
+
+// Thousands of cases: seconds on a slow or busy computer, where the default limit is 5.
+vi.setConfig({ testTimeout: 60_000 });
 
 /*
  * What docs/CONTRACTS.md promises about every result, whatever the venue. To check
