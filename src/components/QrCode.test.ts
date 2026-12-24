@@ -13,8 +13,8 @@ describe('QrCode pure SVG path generation', () => {
       asId<CheckpointId>('cp-registration'),
     );
     const { size, data } = QRCode.create(link, { errorCorrectionLevel: 'M' }).modules;
-    const pathResult = buildQrPath(link, 2);
-    expect(pathResult.viewSize).toBe(size + 4);
+    const pathResult = buildQrPath(link, 4);
+    expect(pathResult.viewSize).toBe(size + 8);
     expect(pathResult.pathData.length).toBeGreaterThan(0);
 
     // Rasterize module matrix onto RGBA buffer with 4-module quiet zone to verify with jsQR

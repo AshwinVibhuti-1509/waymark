@@ -97,7 +97,7 @@ export function DisruptionCompare({
           </div>
         </header>
 
-        <div className="diff-sheet-body">
+        <div className="diff-sheet-body" data-testid="sign-changes">
           {!hasInstalled && (
             <div className="insp-card" data-alert="amber">
               <strong>No installed baseline recorded yet.</strong>

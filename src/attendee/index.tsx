@@ -1,4 +1,4 @@
-/** WAYMARK Go. Entry point for WM-01U/WM-02U; export name and props are fixed. */
+/** WAYMARK Go. Entry point for WM-01U/WM-02U-R2; export name and props are fixed. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   LIMITS,
@@ -21,8 +21,6 @@ import {
   type CheckpointTarget,
 } from '../core';
 import { createDataService } from '../services';
-import kestrelPassText from '../demo/waymark-demo-team-pass-kestrel.json?raw';
-import solarisPassText from '../demo/waymark-demo-team-pass-solaris.json?raw';
 import { BrandMark, CategoryIcon, DirectionArrow, StepFreeIcon, ToolIcon, TransitionIcon } from '../components/Icons';
 import { ModeNav } from '../components/ModeNav';
 import { VenueCanvas } from '../components/VenueCanvas';
@@ -32,6 +30,8 @@ import { buildFloorViewOptions } from '../organizer/FloorElevation';
 export interface GoAppProps {
   /** Set when the app was opened from a checkpoint QR code. Checked against the loaded event. */
   readonly scanned: CheckpointTarget | null;
+  /** True when a #/go/... hash could not be parsed as a valid checkpoint link. */
+  readonly malformedLink?: boolean;
 }
 
 type GoTab = 'explore' | 'route' | 'team' | 'info';
@@ -47,7 +47,7 @@ const CATEGORIES: readonly { id: 'all' | DestinationCategory; label: string }[] 
   { id: 'help', label: 'Help' },
 ];
 
-export function GoApp({ scanned }: GoAppProps) {
+export function GoApp({ scanned, malformedLink = false }: GoAppProps) {
   const service = useMemo(() => createDataService(), []);
   const targetEventId = scanned?.eventId ?? DEFAULT_EVENT_ID;
 
@@ -56,7 +56,7 @@ export function GoApp({ scanned }: GoAppProps) {
   const [loadMessage, setLoadMessage] = useState<string>('');
   const [checkpointError, setCheckpointError] = useState<string | null>(null);
 
-  const [tab, setTab] = useState<GoTab>(() => (scanned ? 'route' : 'explore'));
+  const [tab, setTab] = useState<GoTab>(() => (scanned || malformedLink ? 'route' : 'explore'));
   const [previewWidth, setPreviewWidth] = useState<PreviewWidth>('390');
   const [checkpointId, setCheckpointId] = useState<CheckpointId | null>(null);
   const [destinationId, setDestinationId] = useState<DestinationId | null>(null);
@@ -75,7 +75,7 @@ export function GoApp({ scanned }: GoAppProps) {
   const passFileRef = useRef<HTMLInputElement>(null);
 
   // Load published event strictly via service.events.load (browser storage, then /events/{eventId}.json).
-  // Never silently falls back to an unrelated event if a scanned QR names a missing event.
+  // Never silently falls back to an unrelated event or an unconfirmed starting checkpoint.
   useEffect(() => {
     let active = true;
     setLoadState('loading');
@@ -84,6 +84,7 @@ export function GoApp({ scanned }: GoAppProps) {
       if (!active) return;
       if (!res.ok) {
         setEventDoc(null);
+        setCheckpointId(null);
         setLoadState(res.error.code === 'not-found' ? 'missing' : 'error');
         setLoadMessage(
           res.error.code === 'not-found'
@@ -97,21 +98,27 @@ export function GoApp({ scanned }: GoAppProps) {
       const doc = res.value;
       setEventDoc(doc);
       setLoadState('ready');
-      if (scanned) {
+
+      if (malformedLink) {
+        setCheckpointId(null);
+        setCheckpointError('This checkpoint link is incomplete or invalid. Please choose where you are below before viewing directions.');
+      } else if (scanned) {
         const found = doc.event.checkpoints.find((c) => c.id === scanned.checkpointId);
         if (found) {
           setCheckpointId(found.id);
           setCheckpointError(null);
           setTab('route');
         } else {
-          setCheckpointId(doc.event.checkpoints[0]?.id ?? null);
-          setCheckpointError(`The checkpoint "${scanned.checkpointId}" does not exist in "${doc.event.name}". Please pick your current checkpoint below.`);
+          // Do NOT calculate or display directions from a guessed checkpoint.
+          setCheckpointId(null);
+          setCheckpointError(`The checkpoint "${scanned.checkpointId}" does not exist in "${doc.event.name}". Please choose where you are below before viewing directions.`);
         }
       } else {
         setCheckpointId((prev) =>
           prev && doc.event.checkpoints.some((c) => c.id === prev) ? prev : doc.event.checkpoints[0]?.id ?? null,
         );
       }
+
       setDestinationId((prev) =>
         prev && doc.event.destinations.some((d) => d.id === prev)
           ? prev
@@ -121,9 +128,8 @@ export function GoApp({ scanned }: GoAppProps) {
     return () => {
       active = false;
     };
-  }, [scanned, service, targetEventId]);
+  }, [malformedLink, scanned, service, targetEventId]);
 
-  // Load at most one held TeamPass for the active event from local browser storage.
   useEffect(() => {
     let active = true;
     if (!eventDoc) {
@@ -147,8 +153,10 @@ export function GoApp({ scanned }: GoAppProps) {
     [activeViewKey, floorOptions],
   );
 
+  // Only compute a route when a valid starting checkpoint is explicitly confirmed.
   const route = useMemo(() => {
     if (!model || !checkpointId || !destinationId) return null;
+    if (!model.checkpoints.has(checkpointId)) return null;
     return findRoute(model, {
       origin: { kind: 'checkpoint', checkpointId },
       destinationId,
@@ -186,7 +194,7 @@ export function GoApp({ scanned }: GoAppProps) {
     setEventDoc(parsed.document);
     setLoadState('ready');
     setCheckpointError(null);
-    setCheckpointId(parsed.document.event.checkpoints[0]?.id ?? null);
+    setCheckpointId(null);
     setDestinationId(parsed.document.event.destinations[0]?.id ?? null);
   }
 
@@ -207,6 +215,16 @@ export function GoApp({ scanned }: GoAppProps) {
       setTeamNotice(`Loaded ${label} (stored in this browser only).`);
     } else {
       setTeamNotice(`Could not store pass in this browser (${saved.error.code}).`);
+    }
+  }
+
+  async function loadDemoPass(which: 'solaris' | 'kestrel') {
+    if (which === 'solaris') {
+      const { default: text } = await import('../demo/waymark-demo-team-pass-solaris.json?raw');
+      await applyTeamPassText(text, 'Solaris Grid (fictional)');
+    } else {
+      const { default: text } = await import('../demo/waymark-demo-team-pass-kestrel.json?raw');
+      await applyTeamPassText(text, 'Kestrel Labs (fictional)');
     }
   }
 
@@ -237,8 +255,19 @@ export function GoApp({ scanned }: GoAppProps) {
   }
 
   const event = eventDoc?.event ?? null;
-  const activeCheckpoint = event?.checkpoints.find((c) => c.id === checkpointId) ?? null;
+  const activeCheckpoint = event && checkpointId ? event.checkpoints.find((c) => c.id === checkpointId) ?? null : null;
   const activeDest = event?.destinations.find((d) => d.id === destinationId) ?? null;
+
+  // Derive route summary heading strictly from actual computed route outcome.
+  const routeSummaryHeading = (() => {
+    if (!checkpointId || !activeCheckpoint) return 'Starting Checkpoint Required';
+    if (!route) return 'Choose a Destination';
+    if (route.status === 'already-there') return 'Already at Destination';
+    if (route.status === 'failed') {
+      return profile === 'step-free' ? 'Step-Free Route Unavailable' : 'Route Unavailable';
+    }
+    return profile === 'step-free' ? 'Confirmed Step-Free Route' : 'Standard Route';
+  })();
 
   const filteredDests = useMemo(() => {
     if (!event) return [];
@@ -272,7 +301,7 @@ export function GoApp({ scanned }: GoAppProps) {
   };
 
   return (
-    <div className="go-shell">
+    <div className="go-shell" data-revision={eventDoc?.revision ?? undefined} data-checkpoint={checkpointId ?? undefined}>
       <header className="wm-topbar">
         <a href="#/" className="wm-brand" aria-label="WAYMARK Home">
           <span className="wm-brand-mark"><BrandMark size={18} /></span>
@@ -303,13 +332,14 @@ export function GoApp({ scanned }: GoAppProps) {
 
           {(loadState === 'missing' || loadState === 'error') && (
             <div className="go-section">
-              <div className="insp-card" data-alert="signal" role="alert">
+              <div className="insp-card" data-alert="signal" role="alert" data-testid="failure-detail">
                 <strong>Event unavailable</strong>
                 <div style={{ fontSize: 12.5 }}>{loadMessage}</div>
                 <input
                   ref={eventFileRef}
                   type="file"
                   accept="application/json,.json"
+                  aria-label="Published event file"
                   className="sr-only"
                   onChange={(e) => {
                     const f = e.target.files?.[0];
@@ -352,7 +382,7 @@ export function GoApp({ scanned }: GoAppProps) {
               )}
 
               {checkpointError && (
-                <div className="insp-card" data-alert="signal" role="alert" style={{ margin: 8, fontSize: 12 }}>
+                <div className="insp-card" data-alert="signal" role="alert" data-testid="failure-detail" style={{ margin: 8, fontSize: 12 }}>
                   {checkpointError}
                 </div>
               )}
@@ -382,10 +412,18 @@ export function GoApp({ scanned }: GoAppProps) {
                   className="select"
                   value={checkpointId ?? ''}
                   onChange={(e) => {
-                    setCheckpointId(asId<CheckpointId>(e.target.value));
+                    const next = e.target.value;
+                    if (!next) {
+                      setCheckpointId(null);
+                      return;
+                    }
+                    setCheckpointId(asId<CheckpointId>(next));
                     setCheckpointError(null);
                   }}
                 >
+                  <option value="" disabled>
+                    Choose where you are
+                  </option>
                   {event.checkpoints.map((cp) => (
                     <option key={cp.id} value={cp.id}>{cp.name}</option>
                   ))}
@@ -538,11 +576,9 @@ export function GoApp({ scanned }: GoAppProps) {
                       ))}
                     </div>
 
-                    <div className="go-route-summary" data-failed={route?.status === 'failed'}>
+                    <div className="go-route-summary" data-failed={route?.status === 'failed' || !checkpointId} data-status={route?.status ?? 'no-origin'}>
                       <div className="insp-row">
-                        <span className="micro" style={{ color: '#D8D2C6' }}>
-                          {profile === 'step-free' ? 'Confirmed Step-Free Route' : 'Standard Route'}
-                        </span>
+                        <span className="micro" style={{ color: '#D8D2C6' }}>{routeSummaryHeading}</span>
                         <button type="button" className="btn btn-ghost btn-compact" style={{ color: '#FFFFFF', textDecoration: 'underline' }} onClick={() => setTab('explore')}>
                           Change
                         </button>
@@ -558,14 +594,21 @@ export function GoApp({ scanned }: GoAppProps) {
                       )}
                     </div>
 
-                    <div className="go-section">
+                    <div className="go-section" data-testid="route-steps">
+                      {!checkpointId && (
+                        <div className="insp-card" data-alert="amber">
+                          <span>
+                            <strong>Select a valid starting checkpoint</strong> in “You are at” above to calculate directions.
+                          </span>
+                        </div>
+                      )}
                       {route?.status === 'already-there' && (
                         <div className="insp-card" style={{ borderColor: 'var(--valid)', background: 'var(--valid-soft)' }}>
                           <strong>You are already at {activeDest?.name}.</strong>
                         </div>
                       )}
                       {route?.status === 'failed' && (
-                        <div className="insp-card" data-alert="signal" role="alert">
+                        <div className="insp-card" data-alert="signal" role="alert" data-testid="failure-detail">
                           <strong style={{ color: 'var(--signal-dark)' }}>
                             {route.reason.code === 'no-confirmed-step-free-route'
                               ? 'No confirmed step-free route'
@@ -605,7 +648,7 @@ export function GoApp({ scanned }: GoAppProps) {
                 )}
 
                 {tab === 'team' && (
-                  <div className="go-section">
+                  <div className="go-section" data-testid="team">
                     <div className="insp-card" data-alert="amber" style={{ fontSize: 11.5 }}>
                       <span>
                         Browser-local demonstration team filtering is <strong>not</strong> real access control. No team data is inside the public event file or QR codes.
@@ -622,6 +665,7 @@ export function GoApp({ scanned }: GoAppProps) {
                       ref={passFileRef}
                       type="file"
                       accept="application/json,.json"
+                      aria-label="Team pass"
                       className="sr-only"
                       onChange={(e) => {
                         const f = e.target.files?.[0];
@@ -634,17 +678,17 @@ export function GoApp({ scanned }: GoAppProps) {
                       <div className="insp-card">
                         <strong>No team pass loaded on this browser.</strong>
                         <div style={{ fontSize: 12, color: 'var(--ink-3)' }}>
-                          Import a <code>waymark.team-pass</code> JSON file, or load one fictional KINETICA 2027 demonstration pass:
+                          Import a <code>waymark.team-pass</code> JSON file, or load one fictional demonstration pass on demand:
                         </div>
                         <button type="button" className="btn btn-primary" onClick={() => passFileRef.current?.click()}>
                           <ToolIcon name="import" size={14} /> Import team pass JSON…
                         </button>
                         {event.id === 'kinetica-2027' && (
                           <div className="grid-2">
-                            <button type="button" className="btn btn-compact" onClick={() => void applyTeamPassText(solarisPassText, 'Solaris Grid (fictional)')}>
+                            <button type="button" className="btn btn-compact" onClick={() => void loadDemoPass('solaris')}>
                               Demo: Solaris Grid
                             </button>
-                            <button type="button" className="btn btn-compact" onClick={() => void applyTeamPassText(kestrelPassText, 'Kestrel Labs (fictional)')}>
+                            <button type="button" className="btn btn-compact" onClick={() => void loadDemoPass('kestrel')}>
                               Demo: Kestrel Labs
                             </button>
                           </div>

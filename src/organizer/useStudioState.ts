@@ -84,28 +84,40 @@ export function useStudioState() {
   const [previousRoute, setPreviousRoute] = useState<RouteResult | null>(null);
   const lastRouteRef = useRef<RouteResult | null>(null);
 
-  // Restore saved browser copy if present; report corrupt storage cleanly without blanking the UI.
+  // Restore newest saved project from browser storage (any event id), falling back to the demo.
   useEffect(() => {
     let active = true;
-    const demoId = loadInitialDemo()?.event.id;
-    if (!demoId) return;
-    service.projects.load(demoId).then((res) => {
-      if (!active) return;
-      if (res.ok) {
-        setProject(res.value.project);
-        const errCount = res.value.issues.filter((i) => i.severity === 'error').length;
-        setStatusMessage(
-          errCount > 0
-            ? `Restored from this browser (${errCount} validation error${errCount === 1 ? '' : 's'})`
-            : 'Restored saved copy from this browser',
-        );
-      } else if (res.error.code === 'unreadable') {
-        setLoadError('A saved browser copy was corrupted and could not be read. Showing the fresh demonstration project instead.');
-      }
+    service.projects.list().then((listRes) => {
+      if (!active || !listRes.ok || listRes.value.length === 0) return;
+      const newest = listRes.value[0]!;
+      return service.projects.load(newest.eventId).then((res) => {
+        if (!active) return;
+        if (res.ok) {
+          setProject(res.value.project);
+          const cp = res.value.project.event.checkpoints[0];
+          const dst = res.value.project.event.destinations[0];
+          if (cp && !res.value.project.event.checkpoints.some((c) => c.id === routeCheckpointId)) {
+            setRouteCheckpointId(cp.id);
+          }
+          if (dst && !res.value.project.event.destinations.some((d) => d.id === routeDestinationId)) {
+            setRouteDestinationId(dst.id);
+          }
+          const errCount = res.value.issues.filter((i) => i.severity === 'error').length;
+          setStatusMessage(
+            errCount > 0
+              ? `Restored "${res.value.project.event.name}" (${errCount} validation error${errCount === 1 ? '' : 's'})`
+              : `Restored "${res.value.project.event.name}" from this browser`,
+          );
+        } else if (res.error.code === 'unreadable') {
+          setLoadError(`The saved copy "${newest.name}" was corrupted and could not be read. Showing the fresh demonstration project instead.`);
+        }
+      });
     });
     return () => {
       active = false;
     };
+    // Run once on Studio mount to avoid clobbering subsequent edits.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [service]);
 
   const commit = useCallback((updater: (prev: ProjectDocument) => ProjectDocument, recordUndo = true) => {

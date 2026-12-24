@@ -1,6 +1,7 @@
 /**
- * Print Workbench — prints ALL compiled sign faces (no batch cap), full changed-only sets,
- * single-face sheets, and QR checkpoint posters using pure single-path SVG QR codes.
+ * Print Workbench — prints ALL compiled sign faces (no batch cap), full changed-only sets
+ * including obsolete-sign removal sheets, single-face sheets, and QR checkpoint posters
+ * using pure single-path SVG QR codes (ISO 4-module quiet zone, >= 3 cm on sign plates).
  */
 import { useMemo } from 'react';
 import type { DisruptionReport, EventConfig, SignFace, SignFaceId, SignageSpecification } from '../contracts';
@@ -22,6 +23,12 @@ interface PrintWorkbenchProps {
   readonly onClose: () => void;
 }
 
+interface PrintableSheet {
+  readonly face: SignFace;
+  readonly status: string;
+  readonly obsolete: boolean;
+}
+
 export function PrintWorkbench({
   config,
   event,
@@ -33,21 +40,25 @@ export function PrintWorkbench({
   const floors = useMemo(() => new Map(event.venue.floors.map((f) => [f.id, f])), [event.venue.floors]);
   const nodeMap = useMemo(() => new Map(event.venue.nodes.map((n) => [n.id, n])), [event.venue.nodes]);
 
-  const facesToPrint = useMemo<readonly { face: SignFace; status: string }[]>(() => {
+  const sheetsToPrint = useMemo<readonly PrintableSheet[]>(() => {
     if (!config || !spec) return [];
     if (config.faceId) {
       const single = spec.faces.find((f) => f.id === config.faceId);
-      return single ? [{ face: single, status: 'SELECTED FACE' }] : [];
+      return single ? [{ face: single, status: 'SELECTED FACE', obsolete: false }] : [];
     }
     if (config.mode === 'changed' && disruption) {
-      return disruption.signage.faces
-        .filter((d) => d.status === 'modified' || d.status === 'required')
-        .map((d) => ({
-          face: d.after,
-          status: d.status === 'modified' ? 'REPRINT · OUTDATED' : 'NEW SIGN',
-        }));
+      const items: PrintableSheet[] = [];
+      for (const d of disruption.signage.faces) {
+        if (d.status === 'modified') {
+          items.push({ face: d.after, status: 'REPRINT · OUTDATED', obsolete: false });
+        } else if (d.status === 'required') {
+          items.push({ face: d.after, status: 'NEW SIGN · INSTALL', obsolete: false });
+        } else if (d.status === 'obsolete') {
+          items.push({ face: d.before, status: 'REMOVE FROM WALL · OBSOLETE', obsolete: true });
+        }
+      }
+      return items;
     }
-    // Print every compiled sign face — zero truncation or batch cap.
     return spec.faces.map((f) => {
       const diff = disruption?.signage.faces.find((d) => d.faceId === f.id);
       return {
@@ -56,15 +67,19 @@ export function PrintWorkbench({
           diff?.status === 'modified'
             ? 'REPRINT · OUTDATED'
             : diff?.status === 'required'
-              ? 'NEW SIGN'
+              ? 'NEW SIGN · INSTALL'
               : 'CURRENT',
+        obsolete: false,
       };
     });
   }, [config, disruption, spec]);
 
   if (!config) return null;
 
-  const appUrl = typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}` : 'https://waymark.example/';
+  const appUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}${window.location.pathname}`
+      : 'https://waymark.example/';
 
   return (
     <div className="print-overlay" role="dialog" aria-modal="true" aria-label="Printable signage preview">
@@ -72,7 +87,7 @@ export function PrintWorkbench({
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <BrandMark size={18} />
           <strong style={{ fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-            Print Workbench ({config.mode === 'qr' ? `${event.checkpoints.length} QR` : `${facesToPrint.length} faces`})
+            Print Workbench ({config.mode === 'qr' ? `${event.checkpoints.length} QR` : `${sheetsToPrint.length} sheets`})
           </strong>
           <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
             <button type="button" className={config.mode === 'signs' ? 'btn btn-primary btn-compact' : 'btn btn-compact'} onClick={() => onChangeMode('signs')}>
@@ -98,7 +113,7 @@ export function PrintWorkbench({
       </header>
 
       <div className="print-host-note no-print">
-        QR checkpoint links work on another phone only if this site hosts the published event at <code>public/events/{event.id}.json</code>. Changes edited in this browser are not automatically synced across devices.
+        Print QR codes from the final production address. Links work on another phone only if this site hosts the published event at <code>public/events/{event.id}.json</code>. Browser edits do not sync across devices.
       </div>
 
       <div className="print-stage">
@@ -108,7 +123,7 @@ export function PrintWorkbench({
             const floor = node ? floors.get(node.floorId) : null;
             const link = checkpointLink(appUrl, event.id, cp.id);
             return (
-              <article className="print-sheet" key={cp.id}>
+              <article className="print-sheet" key={cp.id} data-testid="print-face" data-face-id={cp.id}>
                 <span className="crop-mark crop-tl" aria-hidden="true" />
                 <span className="crop-mark crop-tr" aria-hidden="true" />
                 <span className="crop-mark crop-bl" aria-hidden="true" />
@@ -141,21 +156,21 @@ export function PrintWorkbench({
                       {link}
                     </div>
                   </div>
-                  <QrCode value={link} size={184} label={`QR code for ${cp.name}`} />
+                  <QrCode value={link} size={196} label={`QR code for ${cp.name}`} />
                 </div>
 
                 <footer className="print-foot">
                   <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-3)' }}>
                     {cp.id} · {spec ? `Compiler ${spec.compilerVersion}` : 'Uncompiled'}
                   </span>
-                  <span className="micro" style={{ color: 'var(--amber)' }}>
-                    {event.origin.kind === 'demonstration' ? 'DEMONSTRATION PRINT ARTIFACT' : 'A4 VECTOR PLATE'}
+                  <span className="micro" style={{ color: 'var(--ink-3)' }}>
+                    {event.origin.kind === 'demonstration' ? 'Demonstration fixture — do not install' : 'Printed from compiler output'}
                   </span>
                 </footer>
               </article>
             );
           })
-        ) : facesToPrint.length === 0 ? (
+        ) : sheetsToPrint.length === 0 ? (
           <div className="print-sheet" style={{ minHeight: 260, justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
             <div style={{ fontSize: 18, fontWeight: 700 }}>
               {config.mode === 'changed' && !disruption
@@ -169,12 +184,18 @@ export function PrintWorkbench({
             </div>
           </div>
         ) : (
-          facesToPrint.map(({ face, status }) => {
+          sheetsToPrint.map(({ face, status, obsolete }) => {
             const node = nodeMap.get(face.nodeId);
             const floor = node ? floors.get(node.floorId) : null;
-            const qrValue = face.checkpointId ? checkpointLink(appUrl, event.id, face.checkpointId) : null;
+            const qrValue = !obsolete && face.checkpointId ? checkpointLink(appUrl, event.id, face.checkpointId) : null;
             return (
-              <article className="print-sheet" key={face.id}>
+              <article
+                className="print-sheet"
+                key={`${obsolete ? 'obs' : 'cur'}-${face.id}`}
+                data-testid="print-face"
+                data-face-id={face.id}
+                data-status={obsolete ? 'obsolete' : 'active'}
+              >
                 <span className="crop-mark crop-tl" aria-hidden="true" />
                 <span className="crop-mark crop-tr" aria-hidden="true" />
                 <span className="crop-mark crop-bl" aria-hidden="true" />
@@ -182,37 +203,45 @@ export function PrintWorkbench({
 
                 <header className="print-head">
                   <div>
-                    <div className="micro" style={{ color: 'var(--ink-3)', marginBottom: 4 }}>
+                    <div className="micro" style={{ color: obsolete ? 'var(--signal-dark)' : 'var(--ink-3)', marginBottom: 4 }}>
                       {event.name} · {floor?.label ?? ''}
                     </div>
-                    <h2 style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>{node?.name ?? face.nodeId}</h2>
+                    <h2 style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>
+                      {obsolete ? `REMOVE: ${node?.name ?? face.nodeId}` : node?.name ?? face.nodeId}
+                    </h2>
                     <div className="mono" style={{ fontSize: 11, color: 'var(--ink-3)', marginTop: 3 }}>
                       ID: {face.id} · Facing {face.facing !== null ? `${Math.round(face.facing)}°` : 'unrecorded'}
                     </div>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
-                    <div style={{ background: 'var(--ink)', color: 'var(--white)', padding: '5px 9px', fontWeight: 700, letterSpacing: '0.12em', fontSize: 10.5 }}>
-                      WAYMARK
+                    <div style={{ background: obsolete ? 'var(--signal)' : 'var(--ink)', color: 'var(--white)', padding: '5px 9px', fontWeight: 700, letterSpacing: '0.12em', fontSize: 10.5 }}>
+                      {obsolete ? 'REMOVE' : 'WAYMARK'}
                     </div>
-                    <span className={`tag ${status.includes('REPRINT') ? 'tag-amber' : status.includes('NEW') ? 'tag-valid' : ''}`}>
+                    <span className={`tag ${obsolete ? 'tag-signal' : status.includes('REPRINT') ? 'tag-amber' : status.includes('NEW') ? 'tag-valid' : ''}`}>
                       {status}
                     </span>
                   </div>
                 </header>
 
-                <div className="print-dir-list">
+                {obsolete && (
+                  <div style={{ border: '2px solid var(--signal)', padding: '10px 14px', background: 'var(--signal-soft)', color: 'var(--signal-dark)', fontSize: 13, fontWeight: 600 }}>
+                    Removal notice: this sign face is no longer required by the current compilation. Take it down from the wall at {node?.name ?? face.nodeId}.
+                  </div>
+                )}
+
+                <div className="print-dir-list" style={obsolete ? { opacity: 0.72, textDecoration: 'line-through' } : undefined}>
                   {face.directions.map((dir) => (
                     <div className="print-dir-row" key={dir.outgoingEdgeId}>
                       <div className="print-arrow-box">
                         {dir.transition ? (
-                          <TransitionIcon kind={dir.transition.by} size={38} />
+                          <TransitionIcon kind={dir.transition.by} size={34} />
                         ) : (
-                          <DirectionArrow turn={dir.turn} heading={dir.heading} size={40} />
+                          <DirectionArrow turn={dir.turn} heading={dir.heading} size={34} />
                         )}
                       </div>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                         {dir.transition && (
-                          <div className="micro" style={{ color: 'var(--signal)', fontSize: 11 }}>
+                          <div className="micro" style={{ color: 'var(--signal)', fontSize: 10.5 }}>
                             {dir.transition.change === 'up' ? '↑' : '↓'} {dir.transition.by} ·{' '}
                             {floors.get(dir.transition.toFloorId)?.label ?? dir.transition.toFloorId}
                           </div>
@@ -225,7 +254,7 @@ export function PrintWorkbench({
                         {dir.items.map((item) => (
                           <div key={`${dir.outgoingEdgeId}-${item.destinationId}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
                             <span className="print-dest-name">{item.label}</span>
-                            {item.profiles.includes('step-free') && <StepFreeIcon size={24} />}
+                            {item.profiles.includes('step-free') && <StepFreeIcon size={22} />}
                           </div>
                         ))}
                       </div>
@@ -239,7 +268,7 @@ export function PrintWorkbench({
                       {face.approach.kind === 'checkpoint' ? `START ${face.approach.checkpointId}` : `APPROACH ${face.approach.edgeId}`}
                     </span>
                     <span className="micro" style={{ color: 'var(--ink-3)' }}>
-                      Compiler {spec?.compilerVersion ?? '—'} · {event.origin.kind === 'demonstration' ? 'Demonstration fixture — do not install' : 'Verified plate'}
+                      Compiler {spec?.compilerVersion ?? '—'} · {event.origin.kind === 'demonstration' ? 'Demonstration fixture — do not install' : 'Printed from compiler output'}
                     </span>
                   </div>
                   {qrValue && (
@@ -247,7 +276,7 @@ export function PrintWorkbench({
                       <span className="micro" style={{ color: 'var(--ink-3)', textAlign: 'right' }}>
                         Scan for<br />directions
                       </span>
-                      <QrCode value={qrValue} size={74} label={`QR code for ${face.checkpointId}`} />
+                      <QrCode value={qrValue} size={124} label={`QR code for ${face.checkpointId}`} />
                     </div>
                   )}
                 </footer>

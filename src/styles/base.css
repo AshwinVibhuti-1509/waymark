@@ -49,10 +49,11 @@ button:disabled {
   opacity: 0.45;
 }
 
-/* Enforce 44px minimum height on all links and buttons */
+/* Enforce 44×44px minimum touch target on all links and buttons */
 a,
 button {
   min-height: var(--tap-min);
+  min-width: var(--tap-min);
 }
 
 /* Native accessible focus rings */

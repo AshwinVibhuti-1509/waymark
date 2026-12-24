@@ -240,7 +240,7 @@ export function InspectorPanel(props: InspectorPanelProps) {
             )}
 
             {selectedEdge && (
-              <div className="insp-section">
+              <div className="insp-section" data-testid="connection-details">
                 <div className="insp-head">
                   <span className="insp-title">Selected Connection</span>
                   <span className={`tag ${selectedEdge.availability.status === 'closed' ? 'tag-signal' : 'tag-valid'}`}>{selectedEdge.availability.status}</span>
@@ -796,6 +796,7 @@ export function InspectorPanel(props: InspectorPanelProps) {
                 ref={fileInputRef}
                 type="file"
                 accept="application/json,.json"
+                aria-label="Project file"
                 className="sr-only"
                 onChange={(e) => {
                   const f = e.target.files?.[0];

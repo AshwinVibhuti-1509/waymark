@@ -10,7 +10,7 @@ export interface QrPathResult {
   readonly pathData: string;
 }
 
-export function buildQrPath(value: string, quietZone = 2): QrPathResult {
+export function buildQrPath(value: string, quietZone = 4): QrPathResult {
   const { size, data } = QRCode.create(value, { errorCorrectionLevel: 'M' }).modules;
   const segments: string[] = [];
   for (let row = 0; row < size; row += 1) {
@@ -31,10 +31,10 @@ interface QrCodeProps {
   readonly label?: string;
 }
 
-export function QrCode({ value, size = 112, label }: QrCodeProps) {
+export function QrCode({ value, size = 128, label }: QrCodeProps) {
   const encoded = useMemo(() => {
     try {
-      return { ok: true as const, value: buildQrPath(value, 2) };
+      return { ok: true as const, value: buildQrPath(value, 4) };
     } catch {
       return { ok: false as const };
     }

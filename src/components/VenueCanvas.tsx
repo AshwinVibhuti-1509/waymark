@@ -708,6 +708,8 @@ export function VenueCanvas({
               return (
                 <g
                   key={edge.id}
+                  data-testid={`map-edge-${edge.id}`}
+                  data-status={edge.availability.status}
                   style={{ cursor: interactive ? 'pointer' : 'default' }}
                   onClick={(e) => {
                     if (!interactive) return;
@@ -998,6 +1000,8 @@ export function VenueCanvas({
               return (
                 <g
                   key={`sf-${compilePulse}-${face.id}`}
+                  data-testid={`map-sign-${face.id}`}
+                  data-status={status}
                   transform={`translate(${pos.x}, ${pos.y})`}
                   className={compilePulse > 0 ? 'sign-appear-anim' : undefined}
                   style={{ animationDelay: `${delay}ms`, cursor: interactive ? 'pointer' : 'default' }}
@@ -1074,7 +1078,11 @@ export function VenueCanvas({
 
           {/* Modeled Visitor Puck (Lost Visitor Test) */}
           {walkRender?.node && (
-            <g transform={`translate(${walkRender.node.position.x}, ${walkRender.node.position.y})`} pointerEvents="none">
+            <g
+              data-testid={walkRender.isAtFailure ? `map-failure-${walkRender.node.id}` : undefined}
+              transform={`translate(${walkRender.node.position.x}, ${walkRender.node.position.y})`}
+              pointerEvents="none"
+            >
               {walkRender.isAtFailure && (
                 <>
                   <circle r="22" fill="#B83C29" fillOpacity="0.14" stroke="#B83C29" strokeWidth="2" strokeDasharray="4 3" className="beacon-pulse" />

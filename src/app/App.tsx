@@ -1,17 +1,28 @@
-import { useSyncExternalStore } from 'react';
+import { Suspense, lazy, useSyncExternalStore } from 'react';
 import { GoApp } from '../attendee';
 import { BrandMark } from '../components/Icons';
 import { readCheckpointLink } from '../core';
-import { StudioApp } from '../organizer';
 import { createDataService } from '../services';
 import { FileCheck } from './FileCheck';
+
+// Lazy-load Studio so ordinary attendee/public entry points do not download organizer
+// workflows or the bundled demonstration project (note: code splitting is not access control).
+const StudioApp = lazy(() => import('../organizer').then((m) => ({ default: m.StudioApp })));
 
 /* Routes: #/studio, #/go, #/go/{eventId}/at/{checkpointId}; anything else is the index. */
 export function App() {
   const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash);
-  if (hash === '#/studio') return <StudioApp />;
+  if (hash === '#/studio') {
+    return (
+      <Suspense fallback={<div className="index-shell"><main className="index-main"><p role="status">Loading WAYMARK Studio…</p></main></div>}>
+        <StudioApp />
+      </Suspense>
+    );
+  }
   if (hash === '#/go' || hash.startsWith('#/go/')) {
-    return <GoApp scanned={readCheckpointLink(hash)} />;
+    const scanned = readCheckpointLink(hash);
+    const malformedLink = hash.startsWith('#/go/') && scanned === null;
+    return <GoApp scanned={scanned} malformedLink={malformedLink} />;
   }
 
   const capabilities = createDataService().capabilities;

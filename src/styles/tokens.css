@@ -32,9 +32,9 @@
   --amber-soft: #f3e6ce;
   --amber-border: #d5b278;
 
-  /* Typography */
-  --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  /* Typography — local system grotesque & monospace (zero external network blocking) */
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace;
 
   /* Radii & Hairlines */
   --radius-xs: 2px;
