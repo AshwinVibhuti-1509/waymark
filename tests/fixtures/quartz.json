@@ -1,0 +1,326 @@
+{
+  "format": "waymark.project",
+  "schemaVersion": 1,
+  "event": {
+    "id": "qa-hall",
+    "name": "Quartz Hall",
+    "schemaVersion": 1,
+    "timeZone": "UTC",
+    "startsAt": "2027-01-01T09:00:00Z",
+    "endsAt": "2027-01-01T18:00:00Z",
+    "origin": {
+      "kind": "demonstration",
+      "notice": "All data fictional"
+    },
+    "activities": [],
+    "notices": [],
+    "destinations": [
+      {
+        "id": "to-s",
+        "nodeId": "s",
+        "name": "Room s",
+        "category": "workspace",
+        "enabled": true
+      },
+      {
+        "id": "to-j",
+        "nodeId": "j",
+        "name": "Room j",
+        "category": "workspace",
+        "enabled": true
+      },
+      {
+        "id": "to-n",
+        "nodeId": "n",
+        "name": "Room n",
+        "category": "workspace",
+        "enabled": true
+      },
+      {
+        "id": "to-e",
+        "nodeId": "e",
+        "name": "Room e",
+        "category": "workspace",
+        "enabled": true
+      },
+      {
+        "id": "to-w",
+        "nodeId": "w",
+        "name": "Room w",
+        "category": "workspace",
+        "enabled": true
+      },
+      {
+        "id": "to-u",
+        "nodeId": "u",
+        "name": "Room u",
+        "category": "workspace",
+        "enabled": true
+      },
+      {
+        "id": "to-island",
+        "nodeId": "island",
+        "name": "Room island",
+        "category": "workspace",
+        "enabled": true
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "cp-s",
+        "nodeId": "s",
+        "name": "Entry s",
+        "facing": 0
+      },
+      {
+        "id": "cp-n",
+        "nodeId": "n",
+        "name": "Entry n",
+        "facing": 180
+      }
+    ],
+    "venue": {
+      "schemaVersion": 1,
+      "name": "Quartz",
+      "buildings": [
+        {
+          "id": "b",
+          "name": "Block"
+        }
+      ],
+      "spaces": [],
+      "nodes": [
+        {
+          "id": "s",
+          "name": "Node s",
+          "kind": "junction",
+          "floorId": "low",
+          "position": {
+            "x": 10,
+            "y": 20
+          }
+        },
+        {
+          "id": "j",
+          "name": "Node j",
+          "kind": "junction",
+          "floorId": "low",
+          "position": {
+            "x": 10,
+            "y": 10
+          }
+        },
+        {
+          "id": "n",
+          "name": "Node n",
+          "kind": "junction",
+          "floorId": "low",
+          "position": {
+            "x": 10,
+            "y": 0
+          }
+        },
+        {
+          "id": "e",
+          "name": "Node e",
+          "kind": "junction",
+          "floorId": "low",
+          "position": {
+            "x": 20,
+            "y": 10
+          }
+        },
+        {
+          "id": "w",
+          "name": "Node w",
+          "kind": "junction",
+          "floorId": "low",
+          "position": {
+            "x": 0,
+            "y": 10
+          }
+        },
+        {
+          "id": "u",
+          "name": "Node u",
+          "kind": "junction",
+          "floorId": "high",
+          "position": {
+            "x": 20,
+            "y": 10
+          }
+        },
+        {
+          "id": "island",
+          "name": "Node island",
+          "kind": "junction",
+          "floorId": "low",
+          "position": {
+            "x": 50,
+            "y": 50
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "in",
+          "from": "s",
+          "to": "j",
+          "cost": 1,
+          "direction": "both",
+          "kind": "corridor",
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Synthetic fixture"
+          }
+        },
+        {
+          "id": "north",
+          "from": "n",
+          "to": "j",
+          "cost": 1,
+          "direction": "both",
+          "kind": "corridor",
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Synthetic fixture"
+          }
+        },
+        {
+          "id": "east",
+          "from": "j",
+          "to": "e",
+          "cost": 1,
+          "direction": "both",
+          "kind": "corridor",
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Synthetic fixture"
+          }
+        },
+        {
+          "id": "west",
+          "from": "w",
+          "to": "j",
+          "cost": 1,
+          "direction": "forward",
+          "kind": "corridor",
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Synthetic fixture"
+          }
+        },
+        {
+          "id": "lift",
+          "from": "e",
+          "to": "u",
+          "cost": 4,
+          "direction": "both",
+          "kind": "lift",
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "confirmed",
+            "basis": "Synthetic fixture"
+          }
+        },
+        {
+          "id": "stairs",
+          "from": "j",
+          "to": "u",
+          "cost": 1,
+          "direction": "both",
+          "kind": "stairs",
+          "availability": {
+            "status": "open"
+          },
+          "stepFree": {
+            "status": "not-step-free"
+          }
+        }
+      ],
+      "floors": [
+        {
+          "id": "low",
+          "level": 0,
+          "label": "low",
+          "buildingId": "b"
+        },
+        {
+          "id": "high",
+          "level": 1,
+          "label": "high",
+          "buildingId": "b"
+        }
+      ]
+    }
+  },
+  "teams": [
+    {
+      "id": "amber",
+      "name": "Private amber",
+      "workspaceId": "to-e",
+      "meetingPoint": {
+        "destinationId": "to-n",
+        "setAt": "2027-01-01T09:00:00Z",
+        "note": "Secret amber"
+      },
+      "members": [
+        {
+          "id": "member-amber",
+          "displayName": "Canary amber",
+          "fictional": true
+        }
+      ]
+    },
+    {
+      "id": "blue",
+      "name": "Private blue",
+      "workspaceId": "to-e",
+      "meetingPoint": {
+        "destinationId": "to-n",
+        "setAt": "2027-01-01T09:00:00Z",
+        "note": "Secret blue"
+      },
+      "members": [
+        {
+          "id": "member-blue",
+          "displayName": "Canary blue",
+          "fictional": true
+        }
+      ]
+    }
+  ],
+  "installed": null,
+  "publication": {
+    "status": "unpublished"
+  },
+  "plan": {
+    "checkpointIds": [
+      "cp-s",
+      "cp-n"
+    ],
+    "destinationIds": [
+      "to-e",
+      "to-u"
+    ],
+    "profiles": [
+      "standard",
+      "step-free"
+    ],
+    "overrides": []
+  }
+}
