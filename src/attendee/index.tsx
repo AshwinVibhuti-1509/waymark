@@ -549,7 +549,7 @@ export function GoApp({ scanned, malformedLink = false }: GoAppProps) {
 
                 {tab === 'route' && (
                   <>
-                    <div className="go-map-frame">
+                    <div className="go-map-frame" style={navActive ? { height: 150 } : undefined}>
                       <VenueCanvas
                         event={event}
                         model={model}

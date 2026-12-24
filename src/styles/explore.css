@@ -49,6 +49,16 @@
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+  min-width: 0;
+}
+
+.explore-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow-x: hidden;
 }
 
 .explore-map-slot {
@@ -83,6 +93,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .explore-chips {
@@ -90,6 +101,8 @@
   gap: 6px;
   overflow-x: auto;
   padding-bottom: 2px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .explore-cards {

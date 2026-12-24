@@ -258,23 +258,24 @@ export function ExploreCampus() {
                 </text>
                 {refPoints.map((pt) => {
                   const isMetro = pt.id === 'rvce-pattanagere-metro-a';
-                  const cx = isMetro ? 115 : 275;
-                  const cy = isMetro ? 96 : 152;
+                  const cx = isMetro ? 108 : 292;
+                  const cy = isMetro ? 128 : 162;
                   return (
                     <g key={pt.id}>
                       <circle cx={cx} cy={cy} r={isMetro ? 10 : 18} fill={isMetro ? '#24231F' : 'rgba(184, 60, 41, 0.14)'} stroke={isMetro ? '#24231F' : '#B83C29'} strokeWidth="2" />
                       {!isMetro && <circle cx={cx} cy={cy} r="5" fill="#B83C29" />}
-                      <text x={cx} y={cy + (isMetro ? 24 : 34)} textAnchor="middle" fontSize="10" fontWeight="700" fill="#24231F">
+                      <text x={cx} y={cy + (isMetro ? 25 : 35)} textAnchor="middle" fontSize="10" fontWeight="700" fill="#24231F">
                         {isMetro ? 'Pattanagere Metro (Exit A)' : 'RVCE Campus Centroid'}
                       </text>
-                      <text x={cx} y={cy + (isMetro ? 37 : 47)} textAnchor="middle" fontSize="8.5" fontFamily="monospace" fill="#5F5A50">
+                      <text x={cx} y={cy + (isMetro ? 38 : 48)} textAnchor="middle" fontSize="8.5" fontFamily="monospace" fill="#5F5A50">
                         {pt.coordinates!.lat.toFixed(5)}°N, {pt.coordinates!.lng.toFixed(5)}°E
                       </text>
                     </g>
                   );
                 })}
-                <line x1="125" y1="100" x2="257" y2="146" stroke="#8A560C" strokeWidth="1.5" strokeDasharray="4 4" />
-                <text x="192" y="114" textAnchor="middle" fontSize="8" fontFamily="monospace" fontWeight="700" fill="#8A560C">
+                <line x1="118" y1="130" x2="274" y2="158" stroke="#8A560C" strokeWidth="1.5" strokeDasharray="4 4" />
+                <rect x="148" y="96" width="118" height="16" fill="#F3E6CE" stroke="#8A560C" strokeWidth="1" rx="2" />
+                <text x="207" y="107" textAnchor="middle" fontSize="7.5" fontFamily="monospace" fontWeight="700" fill="#6F4407">
                   NOT A VERIFIED ROUTE
                 </text>
               </svg>
