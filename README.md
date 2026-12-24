@@ -4,6 +4,8 @@
 festival or exhibition) into directional signs, checks that those signs are complete, and
 works out which printed signs become wrong when the venue changes.
 
+**Live: <https://waymark-seven-zeta.vercel.app>**
+
 An independent student project, not affiliated with or endorsed by RV College of Engineering.
 
 ## What it does
@@ -31,7 +33,7 @@ An independent student project, not affiliated with or endorsed by RV College of
 - The visitor check follows fixed rules. It shows whether the signs are complete, not how people
   behave. In KINETICA, 114 of 120 journeys arrive; the other six are step-free trips to a place
   that has no step-free route.
-- Tested in desktop Edge and an emulated phone. Not yet with a physical phone, printer or venue.
+- Tested in desktop Edge and an emulated phone, locally and on the live site. Not yet with a physical phone, printer or venue.
 - WAYMARK is not an evacuation, life-safety or certified accessibility system.
 
 ## Run it

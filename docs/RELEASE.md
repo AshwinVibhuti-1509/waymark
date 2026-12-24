@@ -1,17 +1,30 @@
 # Release
 
-`v1.0.0-rc.1` is the stable candidate. The commands below publish it. Run none of them until the
-owner says so. The navigation extension stays on `wm-navigation` and is not part of it.
+`v1.0.0-rc.1` (`3ca6745`) is the stable candidate, live since 24 December 2026, 09:03 IST:
 
-## Before anything is public
+- <https://waymark-seven-zeta.vercel.app>, deployment `dpl_AdHeCT78B3pRsYZsK2znN43x5tho`
+- Checked there: the release check (8 of 8), all 78 browser tests, 134 PDF pages with 28 QR codes
+  that lead to this address, and all six checkpoint links on a fresh emulated phone. The script and
+  style files are byte for byte those of the verified local build.
 
-- **Email address.** The commits carry the owner's personal address, and a public repository
-  shows it. If the GitHub account blocks pushes that expose it, the push is refused. History was
-  not rewritten. To avoid it, keep the repository private or publish a fresh copy without history.
-- **Name and folder names.** The owner's full name is in `AI_DISCLOSURE.md` and `prompts/WM-00.md`.
-  A local Windows path with a user name is in `prompts/WM-02E.md`, which is kept word for word.
-- **Licence.** There is none: others may read the code but not reuse it. The owner decides.
-- No keys, passwords, participant data or build output were found in the files or the history.
+The navigation extension stays on `wm-navigation` and is not part of it.
+
+## Publishing the source
+
+Recommended: publish `main` with its existing history. It shows how the project was built and by
+which tools, and it matches the commit numbers quoted in the documents. What becomes public:
+
+- **Email address** on every commit. It is the one the owner's GitHub profile already shows, so
+  nothing new is revealed. If that changes, publish a snapshot instead (below).
+- **Full name** in `AI_DISCLOSURE.md` and `prompts/WM-00.md`, as author.
+- **A Windows user name** in one folder path, in `prompts/WM-02E.md` and an old `docs/RELEASE.md`.
+- No keys, passwords, participant data or build output, in the files or the history of `main`.
+
+Alternative: a snapshot. Export `main` into a new folder and commit it once with GitHub's no-reply
+address. It hides the address but loses the history that shows authorship, and quoted commit
+numbers lead nowhere. The local repository stays as it is in both cases.
+
+There is no licence: others may read the code but not reuse it. The owner decides.
 
 ## Verify
 
@@ -41,12 +54,12 @@ node examples/check-release.mjs http://localhost:4180/
 Expected: 291 unit and integration tests, 78 browser tests, 134 PDF pages with 28 QR codes, and
 eight lines saying `ok`.
 
-## GitHub
+## GitHub, after the owner says yes
 
-Use `--public` instead of `--private` if the competition requires it. Push only `main` and the tag.
+The competition requires a public repository. Push only `main` and the tag.
 
 ```powershell
-gh repo create waymark --private --source . --remote origin
+gh repo create waymark --public --source . --remote origin --homepage https://waymark-seven-zeta.vercel.app
 ```
 ```powershell
 git push origin main
@@ -57,19 +70,20 @@ git push origin v1.0.0-rc.1
 
 ## Vercel
 
-Framework Vite, output `dist`, no environment variables, no rewrites. GitHub is not needed.
+Project `waymark`, framework Vite, output `dist`, no environment variables, no rewrites. To deploy
+again, export the verified commit into an empty folder, so that nothing else is uploaded:
 
 ```powershell
-vercel link
+git archive -o ..\waymark-release.zip main; Expand-Archive ..\waymark-release.zip ..\waymark-release
 ```
 ```powershell
-vercel deploy --prod
+cd ..\waymark-release; vercel link --yes --project waymark; vercel deploy --prod
 ```
 
-Then check the production address. Preview addresses may ask for a login.
+Then check the production address. Addresses of single deployments ask for a login.
 
 ```powershell
-node examples/check-release.mjs https://PRODUCTION-ADDRESS/
+node examples/check-release.mjs https://waymark-seven-zeta.vercel.app/
 ```
 
 If the release is bad, `vercel rollback` restores the previous deployment.
