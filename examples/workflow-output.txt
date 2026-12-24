@@ -1,0 +1,26 @@
+1. Read the project
+  Sample day: 10 nodes, 11 connections
+  Fictional venue used in the engine examples.
+2. Find routes
+  5 found. The longest:
+    Go through the doorway straight ahead towards Foyer.
+    Take the stairs up to First floor.
+    Turn right towards Lift, first floor.
+    Go straight towards Lab.
+    You have arrived at Workshop lab.
+3. Compile signs
+  10 sign faces, 0 conflicts
+  Not signed: cp-gate to reading-loft, step-free. None of the open routes is step-free.
+  Not signed: cp-desk to reading-loft, step-free. None of the open routes is step-free.
+4. Check coverage
+  10 of 12 modeled journeys arrive
+  Without the sign lift-first:edge:gallery-lift: 9 arrive
+    cp-gate to workshop-lab, standard: At Lift, first floor there are 2 ways on and no sign.
+5. Close a connection
+  Closed lift-lab
+  unchanged: 1
+  modified: 6 (crossing:edge:crossing-desk, crossing:edge:foyer-crossing, desk:checkpoint:cp-desk, foyer:edge:gate-foyer, gallery:edge:main-stairs, gate:checkpoint:cp-gate)
+  required: 0
+  obsolete: 3 (lift-first:edge:gallery-lift, lift-first:edge:lift, lift-ground:edge:crossing-lift)
+  Journeys affected: 4
+  No longer reachable: workshop-lab

@@ -7,7 +7,7 @@ import type {
   TeamPassDocument,
   WaymarkDocument,
 } from '../../contracts';
-import { validateProject } from '../validation/semantics';
+import { validateProject } from '../validation';
 
 export function serializeDocument(document: WaymarkDocument): string {
   return `${JSON.stringify(document, null, 2)}\n`;

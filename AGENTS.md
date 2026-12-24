@@ -11,17 +11,16 @@ Change only what you own. Read anything.
 
 | Path | Owner |
 | --- | --- |
-| `src/contracts/`, `src/core/`, `src/services/` | Claude Code |
+| `src/contracts/`, `src/core/`, `src/services/`, `examples/` | Claude Code |
 | `src/organizer/`, `src/attendee/`, `src/components/`, `src/styles/`, `src/app/`, `index.html`, `public/` except below | Antigravity |
 | `src/demo/`, `public/events/` | Gemini Task Mode |
 | `tests/`, `scripts/` | Codex |
 | `package.json`, lockfile, `tsconfig*.json`, `vite.config.ts`, `playwright.config.ts` | Claude Code until integration starts, then Codex |
-| `AGENTS.md`, `CONTRACT_DIGEST.md`, `docs/` | Claude Code; others propose text in their report |
+| `*.md` in the root, `docs/` | Claude Code; others propose text in their report |
 | `prompts/`, `AI_DISCLOSURE.md` | Everyone appends their own entries |
 
 Unit tests may sit next to the code they test (`src/**/*.test.ts`) and belong to that
-code's owner. `tests/` stays independent of the implementers. One exception: Claude Code
-removes the "unimplemented" cases from `tests/unit/baseline.test.ts` as it implements them.
+code's owner. `tests/` stays independent of the implementers.
 
 ## Branches
 

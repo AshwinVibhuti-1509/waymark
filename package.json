@@ -14,7 +14,10 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.core.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "engine:demo": "node examples/run.mjs",
+    "examples": "vitest run examples -u",
+    "verify": "npm run typecheck && npm run test && npm run build && npm run test:browser"
   },
   "dependencies": {
     "qrcode": "1.5.4",

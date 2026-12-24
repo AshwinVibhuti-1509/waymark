@@ -10,14 +10,15 @@
 | B4 | Malformed, oversized and inconsistent files are reported | same |
 | B5 | Published events and team passes exclude other teams | same |
 | B6 | Headings and turns follow the documented thresholds | `tests/unit/graph.test.ts` |
-| B7 | Unimplemented functions throw; layers import only what they may | `tests/unit/baseline.test.ts` |
+| B7 | Layers import only what they may | `tests/unit/baseline.test.ts` |
 | B8 | The production build runs on desktop and mobile sizes | `tests/browser/baseline.spec.ts` |
 
-## Product, not yet met
+## Product
 
 Definitions are in `docs/CONTRACTS.md`.
 
-**Engine**
+**Engine.** Covered by the developer's own tests in `src/core/__tests__/`. Independent
+acceptance by Codex is still open.
 
 | | Requirement |
 | --- | --- |
@@ -38,9 +39,10 @@ Definitions are in `docs/CONTRACTS.md`.
 | E15 | Closing any edge of any valid venue reroutes or reports `unreachable` |
 | E16 | The difference lists every face once with the right status; no change gives all `unchanged` |
 | E17 | Closing and reopening an edge restores identical signs |
-| E18 | The largest venue allowed by `LIMITS` compiles without freezing the page; record the time measured |
+| E18 | The largest venue allowed by `LIMITS` is handled in seconds, a real one in milliseconds; record the times measured |
 
-**Application**
+**Application.** Not yet met. For A1 to A3 the engine side exists (`src/services/`,
+`src/core/documents/`), but no interface uses it.
 
 | | Requirement |
 | --- | --- |

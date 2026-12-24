@@ -2,11 +2,12 @@
 
 The short version for writing mandates and starting work. Types: `src/contracts/`.
 Semantics: `docs/CONTRACTS.md`. Ownership and rules: `AGENTS.md`. Baseline: tag `wm00-baseline`.
+Changes since the baseline: `CONTRACT_CHANGES.md`. How to call it: `FRONTEND_INTEGRATION.md`.
 
 ## Engine: import from `src/core`
 
 ```ts
-// Implemented in the baseline
+// Documents and geometry
 parseProject(text): ParseResult<ProjectDocument>
 parsePublishedEvent(text): ParseResult<PublishedEventDocument>
 parseTeamPass(text): ParseResult<TeamPassDocument>
@@ -23,16 +24,18 @@ edgeHeadings(edge, from, to, startNodeId, changesLevel): { departure; arrival }
 changesLevel(model, edge): boolean
 signFaceId(nodeId, approach): SignFaceId
 
-// Signature fixed; throws NotImplementedError until WM-01E
+// Navigation compiler
 findRoute(model, query): RouteResult
 compileSignage(model, plan): SignageSpecification
 checkCoverage(model, signage, query): CoverageResult
 applyVenueChanges(event, changes): Result<EventConfig>
 compareSignage(before, after): SignageDifference
 assessDisruption({ model, plan }, { model, plan }): DisruptionReport
+onwardOptions(model, nodeId, approach): readonly Connection[]
+explainRouteFailure(model, reason) / explainNavigationFailure(model, failure): string
 ```
 
-`src/services`: `createDataService(): WaymarkDataService` (also WM-01E).
+`src/services`: `createDataService(): WaymarkDataService`.
 `src/demo`: `demoProject` (WM-01D). `src/organizer`: `StudioApp`. `src/attendee`:
 `GoApp({ scanned })`.
 
@@ -67,7 +70,8 @@ reason        unknown-origin | unknown-destination | destination-disabled |
 SignFace      { id, nodeId, approach, facing, checkpointId, directions }
 SignDirection { outgoingEdgeId, turn | null, heading | null, transition | null, items }
 VisitorWalk   { checkpointId, destinationId, profile, steps, outcome: arrived | failed { failure } }
-failure       missing-direction | conflicting-directions | loop | blocked | dead-end | destination-disabled
+failure       missing-direction | conflicting-directions | loop | blocked | dead-end | destination-disabled |
+              unknown-checkpoint | unknown-destination
 SignDifference unchanged | modified | required | obsolete
 ```
 
