@@ -1,6 +1,8 @@
 /* WAYMARK Studio — Desktop-First Architectural Drafting Instrument */
 
 .studio-shell {
+  /* Small labels here stand on darker paper than on the plain screens. */
+  --ink-3: #645e55;
   height: 100vh;
   height: 100dvh;
   display: flex;
@@ -81,7 +83,7 @@
 }
 
 .studio-metric[data-alert='true'] strong {
-  color: var(--signal);
+  color: var(--signal-dark);
 }
 
 .studio-metric[data-warn='true'] strong {

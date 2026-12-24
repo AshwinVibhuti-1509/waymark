@@ -1,25 +1,28 @@
 /* WAYMARK Design System — Swiss International Typographic Style / Architectural Drafting */
 
 :root {
-  /* 60% Paper & Drafting Ground */
-  --paper: #f3efe5;
-  --paper-raised: #f9f6f0;
-  --paper-sunk: #e8e2d5;
+  /* 60% Warm Limestone Paper & Drafting Ground */
+  --paper: #f5f1e8;
+  --paper-raised: #fffcf6;
+  --paper-sunk: #e9e3d7;
   --white: #ffffff;
 
-  /* 30% Architectural Ink & Concrete Structure */
-  --ink: #24231f;
-  --ink-2: #46433c;
-  --ink-3: #5f5a50;
-  --concrete: #d8d2c6;
-  --concrete-strong: #b4ab9a;
-  --concrete-wash: #e5dfd2;
+  /* 30% Architectural Ink & Building Geometry */
+  --ink: #262521;
+  --ink-2: #4a4740;
+  --ink-3: #726c62;
+  --concrete: #ddd5c7;
+  --concrete-strong: #b8af9e;
+  --concrete-wash: #ebe5d9;
 
-  /* 10% Signal Semantics */
-  --signal: #b83c29;
-  --signal-dark: #8e2c1c;
-  --signal-soft: #f2ddd8;
-  --signal-border: #d99d92;
+  /* 10% Terracotta Signal, Copper Secondary & Semantics */
+  --signal: #b44935;
+  --signal-dark: #913626;
+  --signal-soft: #f5e2dd;
+  --signal-border: #d99f93;
+
+  --copper: #99613f;
+  --copper-soft: #f4e9df;
 
   --team: #8d759e;
   --team-dark: #604870;
@@ -29,8 +32,13 @@
   --valid-soft: #dde9e2;
 
   --amber: #8a560c;
-  --amber-soft: #f3e6ce;
+  --amber-soft: #f4e8d2;
   --amber-border: #d5b278;
+
+  /* Elevation */
+  --shadow-float: 0 3px 14px rgba(38, 37, 33, 0.08);
+  --shadow-panel: 0 12px 38px rgba(38, 37, 33, 0.12);
+  --shadow-modal: 0 22px 54px rgba(38, 37, 33, 0.22);
 
   /* Typography — local system grotesque & monospace (zero external network blocking) */
   --font-sans: 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;

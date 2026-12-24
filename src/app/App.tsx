@@ -42,7 +42,7 @@ export function App() {
   const hostPage = HOST_PAGES[hash];
   if (hostPage) {
     return (
-      <Suspense fallback={<div className="pr-page"><main className="pr-main"><p role="status">Loading…</p></main></div>}>
+      <Suspense fallback={<div className="pr-page"><main className="pr-main pr-loading"><p role="status">Loading…</p></main></div>}>
         <HostApp page={hostPage} />
       </Suspense>
     );

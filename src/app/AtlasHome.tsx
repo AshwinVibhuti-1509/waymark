@@ -912,7 +912,7 @@ export function AtlasHome({ openPlace = null }: { readonly openPlace?: string | 
                   </button>
                 </div>
 
-                <div className="atlas-active-hero">
+                <div key={clamped} className="atlas-active-hero">
                   <span className="atlas-active-arrow">
                     {step.kind === 'move' ? (
                       <DirectionArrow turn={step.turn} heading={step.heading} size={24} />
@@ -939,7 +939,7 @@ export function AtlasHome({ openPlace = null }: { readonly openPlace?: string | 
                   </button>
                   <button
                     type="button"
-                    className="btn btn-primary btn-compact"
+                    className={isFinal ? 'btn btn-primary btn-compact' : 'btn btn-signal btn-compact'}
                     disabled={isFinal}
                     onClick={() => setNavStepIdx(clamped + 1)}
                   >

@@ -7,6 +7,11 @@
   that lead to this address, and all six checkpoint links on a fresh emulated phone. The script and
   style files are byte for byte those of the verified local build.
 
+## Version 1.2.1
+
+Appearance only: Antigravity's final polish of 1.2.0 with the owner's palette. Places, routes, events, stored
+data and addresses are the same.
+
 ## Version 1.2.0
 
 Two roles instead of three tools: Participant (Explore, Tasks) and Host (Activities, Progress, Toolkit,

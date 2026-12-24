@@ -180,7 +180,7 @@ function fillForKind(kind: PlaceVisualKind): string {
 }
 
 function strokeForKind(kind: PlaceVisualKind, isSelected: boolean): string {
-  if (isSelected) return '#B83C29';
+  if (isSelected) return '#B44935';
   switch (kind) {
     case 'hero':
       return '#2E2B25';

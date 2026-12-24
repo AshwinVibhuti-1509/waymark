@@ -84,7 +84,7 @@ export function Toolkit() {
         </div>
         <p className="pr-demo" role="note"><strong>Made-up venue.</strong> The toolkit works on the example {project.event.name}. There are no signs for RVCE yet.</p>
 
-        <section className="kit-step" data-state={step === 'start' ? 'now' : 'done'}>
+        <section className="kit-step" data-step="01" data-state={step === 'start' ? 'now' : 'done'}>
           <h2>1. Generate direction signs</h2>
           {!before ? (
             <>
@@ -106,7 +106,7 @@ export function Toolkit() {
         </section>
 
         {before && (
-          <section className="kit-step" data-state={step === 'signs' ? 'now' : 'done'}>
+          <section className="kit-step" data-step="02" data-state={step === 'signs' ? 'now' : 'done'}>
             <h2>2. Lost Visitor Test</h2>
             <p>Follows only the signs, from every start to every place, and reports where someone would be lost.</p>
             {step === 'signs' ? <button type="button" className="btn btn-signal" onClick={() => setStep('checked')}>Check visitor journeys</button> : shown && (
@@ -123,7 +123,7 @@ export function Toolkit() {
         )}
 
         {before && step !== 'signs' && (
-          <section className="kit-step" data-state={step === 'checked' ? 'now' : 'done'}>
+          <section className="kit-step" data-step="03" data-state={step === 'checked' ? 'now' : 'done'}>
             <h2>3. A corridor closes</h2>
             <div className="kit-close">
               <div className="field">
@@ -141,11 +141,11 @@ export function Toolkit() {
             {report && (
               <div className="kit-changes">
                 <h3 role="status">Sign changes{closedName ? `: ${closedName} closed` : ''}</h3>
-                <p className="hs-facts" data-testid="kit-changes">
-                  <span><strong>{reprint.length}</strong> to reprint</span>
-                  <span><strong>{removed.length}</strong> to take down</span>
-                  {added.length > 0 && <span><strong>{added.length}</strong> new</span>}
-                  <span><strong>{kept}</strong> to keep</span>
+                <p className="hs-facts kit-delta-strip" data-testid="kit-changes">
+                  <span className="kit-delta" data-tone="reprint"><strong>{reprint.length}</strong> to reprint</span>
+                  <span className="kit-delta" data-tone="remove"><strong>{removed.length}</strong> to take down</span>
+                  {added.length > 0 && <span className="kit-delta" data-tone="new"><strong>{added.length}</strong> new</span>}
+                  <span className="kit-delta" data-tone="keep"><strong>{kept}</strong> to keep</span>
                 </p>
                 {longer && was && now && <p>For example, {names.get(checkpoints.find(({ id }) => id === longer.checkpointId)!.nodeId)} to {destination(longer.destinationId)}: {was} becomes {now}.</p>}
                 {report.unreachableDestinationIds.length > 0 && <p className="kit-gap"><strong>No longer reachable:</strong> {report.unreachableDestinationIds.map(destination).join(', ')}.</p>}

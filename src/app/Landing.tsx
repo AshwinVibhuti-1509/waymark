@@ -47,11 +47,11 @@ function CampusDrawing() {
         <polyline key={i} points={line(road.line)} fill="none" stroke="#FBF9F4" strokeWidth={road.kind === 'road' ? 11 : 5} strokeLinecap="round" strokeLinejoin="round" />
       ))}
       {RVCE_OSM_GEOMETRY.buildings.map((b) => (
-        <polygon key={b.osm} points={line(b.outline)} fill={b.placeId === 'new-library' ? '#FFFFFF' : '#E4DCCE'} stroke={b.placeId === 'new-library' ? '#24231F' : '#CFC5B4'} strokeWidth="1" />
+        <polygon key={b.osm} points={line(b.outline)} fill={b.placeId === 'new-library' ? '#FFFFFF' : '#DDD5C7'} stroke={b.placeId === 'new-library' ? '#262521' : '#C6BCAE'} strokeWidth="1" />
       ))}
-      <polyline className="ld-route" points={line(route)} pathLength={1} fill="none" stroke="#B83C29" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
-      {route.length > 0 && <circle cx={route[0]!.x} cy={route[0]!.y} r="7" fill="#24231F" stroke="#FFF" strokeWidth="2.5" />}
-      {route.length > 0 && <circle cx={route.at(-1)!.x} cy={route.at(-1)!.y} r="7.5" fill="#B83C29" stroke="#FFF" strokeWidth="2.5" />}
+      <polyline className="ld-route" points={line(route)} pathLength={1} fill="none" stroke="#B44935" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      {route.length > 0 && <circle cx={route[0]!.x} cy={route[0]!.y} r="7" fill="#262521" stroke="#FFF" strokeWidth="2.5" />}
+      {route.length > 0 && <circle cx={route.at(-1)!.x} cy={route.at(-1)!.y} r="7.5" fill="#B44935" stroke="#FFF" strokeWidth="2.5" />}
     </svg>
   );
 }
