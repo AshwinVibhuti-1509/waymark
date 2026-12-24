@@ -48,6 +48,6 @@ Requires Node 22.12 or newer. In PowerShell use `npm.cmd` if scripts are blocked
 [Contract changes](CONTRACT_CHANGES.md) · [Agent rules](AGENTS.md) · [Contract digest](CONTRACT_DIGEST.md) ·
 [Architecture](docs/ARCHITECTURE.md) · [Contracts](docs/CONTRACTS.md) ·
 [Work plan](docs/PARALLEL_WORK_PLAN.md) · [Acceptance](docs/ACCEPTANCE.md) ·
-[AI disclosure](AI_DISCLOSURE.md)
+[Release](docs/RELEASE.md) · [AI disclosure](AI_DISCLOSURE.md)
 
 WAYMARK is not an evacuation, life-safety or certified accessibility system.
