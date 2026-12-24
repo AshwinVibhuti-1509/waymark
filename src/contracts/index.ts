@@ -9,4 +9,6 @@ export * from './coverage';
 export * from './disruption';
 export * from './validation';
 export * from './documents';
+export * from './geography';
+export * from './navigation';
 export * from './services';

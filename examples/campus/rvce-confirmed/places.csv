@@ -1,0 +1,46 @@
+id,kind,name,building,visitor_access,category,map_x,map_y,latitude,longitude,accuracy_m,coordinates_basis,landmark,qr,qr_facing,notes
+main-entrance,entrance,Main Entrance,,yes,registration,473.6,120,,,,,,yes,,"On path 1. QR code planned, not installed."
+north-crossing,junction,North crossing,,yes,,466.9,137.8,,,,,,,,On path 1 2 4.
+parking,entrance,Parking,,yes,facilities,209.2,133.4,,,,,,,,On path 2. The drawing does not say who may park.
+design-thinking-huddle,entrance,Design Thinking Huddle,,yes,other,123,129.9,,,,,,yes,,"On path 2 3. QR code planned, not installed."
+workshops,entrance,Workshops,,yes,other,120.9,214.1,,,,,,,,"On path 3. Workshops area, formerly drawn as Mechanical Engineering (owner, 24 Dec 2026)."
+founder-statue,entrance,Founder Statue,,yes,other,120,283.3,,,,,,,,On path 3.
+iem-auditorium,entrance,IEM Auditorium,,yes,stage,121.6,321.6,,,,,,,,On path 3. Beside the west avenue. OpenStreetMap has doors on the north and south sides.
+biotech-quadrangle,entrance,Biotech Quadrangle,,yes,other,123.8,376.5,,,,,,,,On path 3.
+west-crossing,junction,West avenue at the boulevard,,yes,,127.7,475.4,,,,,,,,On path 3 12. The Green House stood here; the site is under construction (owner
+big-mingos,entrance,Food Court (Big Mingos),,yes,food,131,557.2,,,,,,,,On path 3. From OpenStreetMap. The owner confirms that this is the Food Court. Not on the schematic.
+west-avenue-south,junction,South end of the west avenue,,yes,,141.3,652.7,,,,,,,,"On path 3. The road goes on, but that part is not among the 19 paths."
+admin-block,entrance,Admin Block,,yes,registration,314.9,136,,,,,,,,"On path 2. The door is on this road: stated by the owner, and in OpenStreetMap. Only the first building; the next one is Mechanical PG (owner, 24 Dec 2026)."
+civil-dept,entrance,Civil Dept,,yes,other,466.9,218.4,,,,,,,,On path 4. Beside the central avenue.
+central-crossing,junction,Central crossing,,yes,,466.9,282.2,,,,,,yes,,"On path 4 5 6. QR code planned, not installed."
+admin-south-end,junction,End of the road south of Admin Block,,yes,,318.7,287.4,,,,,,,,On path 5. Drawn as ending at a crossed-out block.
+eee-dept,entrance,EEE Dept,,yes,other,455.2,330.1,,,,,,,,On path 4. Beside the central avenue.
+corridor-east,junction,Corridor at the central avenue,,yes,,455.7,371.2,,,,,,,,On path 4 10.
+stairs-upper-top,junction,Top of the upper stairs,,yes,,411.2,374.4,,,,,,,,On path 10 11.
+kriyakalpa,entrance,Kriyakalpa,,yes,other,382.2,371.4,,,,,,,,On path 10. Beside the corridor south of it.
+corridor-west,junction,West end of the corridor,,yes,,317.9,368.5,,,,,,,,On path 10. Drawn as ending at a crossed-out block.
+ground-corner,entrance,Football & Cricket Ground,,yes,other,564.6,280,,,,,,,,"On path 6 7. The corner of the ground, which lies behind Civil and reaches towards CSE (owner, 24 Dec 2026). Its entrance is not marked."
+east-crossing-north,junction,East avenue at the sports road,,yes,,579.6,303.3,,,,,,,,On path 7 8 9.
+cse-dept,entrance,CSE Dept,,yes,other,600.6,313.6,,,,,,,,On path 8. Beside the road north of it.
+pe-sports-dept,entrance,PE & Sports Dept,,yes,other,712.8,299.3,,,,,,,,On path 8. Beside the road south of it.
+temple-turn,junction,East avenue at the temple path,,yes,,581.5,405.7,,,,,,,,On path 9 18.
+health-centre,entrance,Health Centre,,yes,help,683.2,408.4,,,,,,,,On path 18. Beside the path south of it.
+temple,entrance,Temple,,yes,other,726.1,409.6,,,,,,,,On path 18.
+chemical-engineering,entrance,Chemical Engineering Dept,,yes,other,354.4,460.4,,,,,,,,"On path 12. Beside the boulevard. Chemistry is on the first floor, Physics on the second (owner, 24 Dec 2026)."
+thoda-aur-canteen,entrance,Thoda Aur Canteen,,yes,food,388.8,460.6,,,,,,,,On path 12. Beside the boulevard.
+stairs-upper-foot,junction,Foot of the upper stairs,,yes,,409.9,439.5,,,,,,,,On path 11 12. The boulevard turns east here.
+stairs-crossing,junction,Top of the lower stairs,,yes,,414.7,460.6,,,,,,yes,,"On path 11 12 13. QR code planned, not installed."
+telecommunication-dept,entrance,Telecommunication Dept,,yes,other,478.3,440.9,,,,,,,,On path 12. Beside the boulevard.
+ece-dept,entrance,ECE Dept,,yes,other,521.2,441.8,,,,,,,,On path 12. Beside the boulevard.
+mingos-cafe,entrance,Mingos Café,,yes,food,552.1,442.4,,,,,,,,"On path 12. Beside Telecommunication, facing the pathway (owner, 24 Dec 2026). OpenStreetMap has MM Foods here."
+east-crossing,junction,East avenue at the boulevard,,yes,,580.9,442.5,,,,,,yes,,"On path 9 12. QR code planned, not installed."
+stairs-lower-foot,junction,Foot of the lower stairs,,yes,,420.7,475.3,,,,,,,,On path 13 14.
+library-fork,junction,Fork below the lower stairs,,yes,,466.4,518.7,,,,,,,,"On path 14, where the path to the New Library leaves."
+new-library,entrance,New Library,,yes,facilities,327.1,555.1,,,,,,,,"On path 20. The library for visitors (owner, 24 Dec 2026). The door is not marked in OpenStreetMap."
+library-corner,junction,Corner north-east of the Library,,yes,,498.3,539,,,,,,,,On path 14 15.
+library-walk,junction,Garden path crossing,,yes,,527.9,565,,,,,,yes,,"On path 15 16. Beside the building the schematic calls Library. Visitors are sent to the New Library instead (owner, 24 Dec 2026). QR code planned, not installed."
+ise-aerospace-dept,entrance,ISE & Aerospace Dept,,yes,other,544.8,590.7,,,,,,,,On path 15 17.
+east-garden-turn,junction,East avenue at the library garden path,,yes,,580.1,536.8,,,,,,,,On path 9 16.
+mathematics-turn,junction,East avenue at the Mathematics road,,yes,,580.7,565.1,,,,,,,,On path 9 19.
+mathematics-dept,entrance,Mathematics Dept,,yes,other,655.5,567.2,,,,,,,,On path 19. Beside the road north of it.
+east-avenue-south,junction,South end of the east avenue,,yes,,582.2,601.6,,,,,,,,On path 9 17.

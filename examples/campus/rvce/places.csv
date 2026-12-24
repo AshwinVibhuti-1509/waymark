@@ -1,0 +1,15 @@
+id,kind,name,building,visitor_access,category,map_x,map_y,latitude,longitude,accuracy_m,coordinates_basis,landmark,qr,qr_facing,notes
+pattanagere-metro-a,entrance,Pattanagere Metro Station (Exit A),,,exit,,,,,,,,,,Public transit station outside campus gate. Source: SRC-14.
+campus-main,entrance,RVCE Campus Main Gate,,,registration,,,,,,,,,,Confirm which gate visitors use and its name. Subject to campus security / event pass check. Source: SRC-01 SRC-09 SRC-13.
+cafe-mingos,entrance,Food Court (Cafe Mingos),,,food,,,,,,,,,,Open to campus community & event visitors; verify weekend hours. Source: SRC-02 SRC-03 SRC-09.
+mini-canteen,entrance,Mini Canteen / Extension Counter,,,food,,,,,,,,,,Verify operating status during events. Source: SRC-09.
+reprographics,entrance,Reprographic Services,,,facilities,,,,,,,,,,Verify operating hours. Source: SRC-09.
+iem-auditorium,entrance,IEM Auditorium & Seminar Halls,,,stage,,,,,,,,,,Access governed by scheduled event program. Source: SRC-04 SRC-05.
+central-library,entrance,Central Library (Library Block 3F/4F),,,other,,,,,,,,,,RFID gates restrict entry to members; visitors need permission. Source: SRC-06 SRC-07.
+football-athletics-field,entrance,Football & Athletics Field,,,other,,,,,,,,,,Outdoor public area; may be cordoned during matches/fests. Source: SRC-08.
+tennis-volleyball-courts,entrance,Tennis & Volleyball Courts (New Sports Complex),,,other,,,,,,,,,,Perimeter viewing open; courts restricted to players. Source: SRC-08.
+old-sports-complex,entrance,Old Sports Complex,,,other,,,,,,,,,,Indoor courts restricted to students/registered players. Source: SRC-08.
+health-centre,entrance,Campus Health Centre,,,help,,,,,,,,,,Medical support (published 9 AM-7 PM; 5-7 PM hostel clinical slot). Source: SRC-02 SRC-09.
+kotak-bank-atm,entrance,Kotak Mahindra Bank (RVCE Branch & ATM),,,facilities,,,,,,,,,,Standard banking hours; ATM subject to campus entry. Source: SRC-02 SRC-09.
+post-office,entrance,R.V. Vidyaniketan Post Office,,,facilities,,,,,,,,,,Standard postal hours (unpublished on RVCE site). Source: SRC-09.
+academic-blocks-zone,entrance,Academic Department Blocks (Exteriors / Event Foyers),,,other,,,,,,,,,,Not one place: replace this row by one row per block. Exteriors & event-designated halls only; labs/offices excluded. Source: SRC-01 SRC-08 SRC-10.

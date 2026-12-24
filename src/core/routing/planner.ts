@@ -44,7 +44,7 @@ export class RoutePlanner {
 
   find(query: RouteQuery): RouteResult {
     const way = this.findWay(query);
-    return way.status === 'found' ? this.#describe(query, way.start, way.hops) : { query, ...way };
+    return way.status === 'found' ? this.describe(query, way.start, way.hops) : { query, ...way };
   }
 
   findWay({ origin, destinationId, constraints }: RouteQuery): Way {
@@ -75,6 +75,10 @@ export class RoutePlanner {
   }
 
   #path(start: NodeId, target: NodeId, rule: EdgeRule): readonly Connection[] | null {
+    return pathFrom(this.distances(target, rule), start);
+  }
+
+  distances(target: NodeId, rule: EdgeRule): Distances {
     const key = `${rule}:${target}`;
     let distances = this.#distances.get(key);
     if (!distances) {
@@ -83,10 +87,10 @@ export class RoutePlanner {
       distances = distancesTo(network, target);
       this.#distances.set(key, distances);
     }
-    return pathFrom(distances, start);
+    return distances;
   }
 
-  #describe(query: RouteQuery, start: NodeId, path: readonly Connection[]): RouteFound {
+  describe(query: RouteQuery, start: NodeId, path: readonly Connection[]): RouteFound {
     const { model } = this;
     const steps: RouteStep[] = [];
     let nodeId = start;

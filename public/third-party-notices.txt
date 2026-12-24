@@ -92,6 +92,17 @@ THE SOFTWARE.
 ```
 
 ========================================================================
+Map of the RVCE campus
+========================================================================
+
+Buildings, roads and paths: (c) OpenStreetMap contributors,
+https://www.openstreetmap.org/copyright
+Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Fetched on 24 December 2026. The data derived from it is offered under the same
+licence in the folder examples/campus/rvce-confirmed of the source code. The path
+to PE & Sports was added by hand.
+
+========================================================================
 Data in the RVCE campus directory
 ========================================================================
 

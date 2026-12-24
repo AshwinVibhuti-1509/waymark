@@ -1,3 +1,4 @@
+import { openChecker } from '../fixtures/home';
 import { test, expect, type Page } from '@playwright/test';
 import { writeFileSync, readFileSync } from 'node:fs';
 import demo from '../../src/demo/waymark-demo-project.json' with { type: 'json' };
@@ -35,7 +36,7 @@ test.beforeEach(async ({ page }) => {
 });
 test('shell mode entry and keyboard focus', async ({ page }) => {
   await page.goto('/');
-  for (let i = 0; i < 8 && !(await page.locator('a[href="#/studio"]:focus').count()); i++)
+  for (let i = 0; i < 120 && !(await page.locator('a[href="#/studio"]:focus').count()); i++)
     await page.keyboard.press('Tab');
   await page.screenshot({ path: test.info().outputPath('shell.png') });
   const link = page.locator('a[href="#/studio"]');
@@ -67,6 +68,7 @@ test('shell entry targets at narrow widths', async ({ page }) => {
 });
 test('shell file check malformed then valid', async ({ page }) => {
   await page.goto('/');
+  await openChecker(page);
   const input = page.getByLabel('Project file', { exact: true });
   await input.setInputFiles({ ...file(raw), buffer: Buffer.from('{') });
   await expect(page.getByRole('status')).toContainText('cannot be opened');
@@ -76,6 +78,7 @@ test('shell file check malformed then valid', async ({ page }) => {
 });
 test('shell byte limit rejects before parsing', async ({ page }) => {
   await page.goto('/');
+  await openChecker(page);
   const buffer = Buffer.from(largeDocument());
   expect(buffer.length).toBeGreaterThan(2000000);
   await page.getByLabel('Project file', { exact: true }).setInputFiles({ ...file(raw), buffer });

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { LIMITS, type EdgeId } from '../../contracts';
-import { applyVenueChanges, assessDisruption, checkCoverage, compileSignage } from '../index';
+import { applyVenueChanges, assessDisruption, checkCoverage, compileSignage, findAlternatives } from '../index';
 import { randomEvent } from './random-venue';
 import { model } from './sketch';
 
@@ -29,6 +29,15 @@ it('handles the largest permitted venue', { timeout: 120_000 }, () => {
   const signage = time('compile', () => compileSignage(venue, plan));
   const coverage = time('coverage', () => checkCoverage(venue, signage, plan));
   expect(coverage.failedCount).toBe(signage.unsigned.length);
+
+  const alternatives = time('alternatives', () =>
+    findAlternatives(venue, {
+      origin: { kind: 'checkpoint', checkpointId: plan.checkpointIds[0]! },
+      destinationId: plan.destinationIds.at(-1)!,
+      constraints: { profile: 'standard' },
+    }),
+  );
+  expect(alternatives.status).toBe('found');
 
   const closed = applyVenueChanges(event, [{ kind: 'close-edge', edgeId: 'e1' as EdgeId }]);
   if (!closed.ok) throw new Error('expected the closure to apply');

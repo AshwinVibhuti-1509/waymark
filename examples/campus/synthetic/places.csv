@@ -1,0 +1,11 @@
+id,kind,name,building,visitor_access,category,map_x,map_y,latitude,longitude,accuracy_m,coordinates_basis,landmark,qr,qr_facing,notes
+gate,entrance,Sample Gate,,yes,registration,300,300,10.000000,-140.000000,3,Synthetic test data,,yes,0,
+plaza,junction,Sample Plaza,,yes,,300,220,10.000719,-140.000000,3,Synthetic test data,flagpole,yes,,
+west-corner,junction,West Corner,,yes,,210,220,10.000719,-140.000822,3,Synthetic test data,,,,
+east-corner,junction,East Corner,,yes,,390,220,10.000719,-139.999178,3,Synthetic test data,,,,
+north-corner,junction,North Corner,,yes,,300,140,10.001439,-140.000000,3,Synthetic test data,,,,
+library-main,entrance,Main Entrance,Sample Library,yes,facilities,210,150,10.001349,-140.000822,3,Synthetic test data,,yes,0,
+hall-south,entrance,South Entrance,Sample Hall,yes,stage,390,150,10.001349,-139.999178,3,Synthetic test data,,,,
+hall-north,entrance,North Entrance,Sample Hall,yes,stage,390,100,10.001799,-139.999178,3,Synthetic test data,,,,
+cafe,entrance,Sample Cafe,,yes,food,300,90,10.001889,-140.000000,3,Synthetic test data,,,,
+staff-yard,junction,Staff Yard,,no,,450,150,10.001349,-139.998630,3,Synthetic test data,,,,

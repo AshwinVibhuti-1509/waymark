@@ -102,3 +102,32 @@ export function followSigns(
   }
   return walked;
 }
+
+export interface ListedPath {
+  readonly cost: number;
+  readonly edgeIds: readonly string[];
+  readonly nodes: readonly string[];
+}
+
+/** Every path without repeated nodes: cheapest first, then fewest edges, then by edge ids. */
+export function allPaths(event: EventConfig, start: string, target: string, profile: RouteProfile): readonly ListedPath[] {
+  const paths: ListedPath[] = [];
+  const explore = (path: ListedPath): void => {
+    const here = path.nodes.at(-1)!;
+    if (here === target) {
+      paths.push(path);
+      return;
+    }
+    for (const { edge, to } of stepsFrom(event, here)) {
+      if (path.nodes.includes(to) || (profile === 'step-free' && edge.stepFree.status !== 'confirmed')) continue;
+      explore({ cost: path.cost + edge.cost, edgeIds: [...path.edgeIds, edge.id], nodes: [...path.nodes, to] });
+    }
+  };
+  explore({ cost: 0, edgeIds: [], nodes: [start] });
+  return paths.sort((a, b) => {
+    if (a.cost !== b.cost) return a.cost - b.cost;
+    if (a.edgeIds.length !== b.edgeIds.length) return a.edgeIds.length - b.edgeIds.length;
+    const i = a.edgeIds.findIndex((id, k) => id !== b.edgeIds[k]);
+    return i < 0 ? 0 : a.edgeIds[i]! < b.edgeIds[i]! ? -1 : 1;
+  });
+}

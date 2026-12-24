@@ -1,3 +1,4 @@
+import { openChecker } from '../fixtures/home';
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(({ page }) => {
@@ -8,12 +9,14 @@ test.beforeEach(({ page }) => {
 
 test('checks a valid project file', async ({ page }) => {
   await page.goto('/');
+  await openChecker(page);
   await page.getByLabel('Project file', { exact: true }).setInputFiles('tests/fixtures/minimal-project.json');
   await expect(page.getByRole('status')).toContainText('Smoke test venue: valid. 4 nodes, 3 connections.');
 });
 
 test('refuses a file that is not a project', async ({ page }) => {
   await page.goto('/');
+  await openChecker(page);
   await page.getByLabel('Project file', { exact: true }).setInputFiles('package.json');
   await expect(page.getByRole('status')).toContainText('This file cannot be opened.');
 });

@@ -10,6 +10,7 @@ import type {
   NavigationEdge,
   NavigationNode,
   NodeId,
+  RouteFound,
   RouteResult,
   SignDifference,
   SignFace,
@@ -40,6 +41,15 @@ export type SelectionTarget =
   | { readonly kind: 'sign'; readonly id: SignFaceId }
   | { readonly kind: 'missing-sign'; readonly nodeId: NodeId; readonly approach: Approach };
 
+export interface VisitorPositionOverlay {
+  readonly point: DiagramPoint;
+  readonly accuracyMetres?: number | null;
+  readonly pixelsPerMetre?: number | null;
+  readonly heading?: number | null;
+  readonly status?: 'on-route' | 'arriving' | 'arrived' | 'uncertain' | 'off-route' | 'matched';
+  readonly label?: string;
+}
+
 interface VenueCanvasProps {
   readonly event: EventConfig;
   readonly model: VenueModel;
@@ -54,6 +64,15 @@ interface VenueCanvasProps {
   readonly suppressedFaces: readonly { readonly nodeId: NodeId; readonly approach: Approach }[];
   readonly activeRoute: RouteResult | null;
   readonly previousRoute?: RouteResult | null;
+  readonly alternativeRoutes?: readonly RouteFound[];
+  readonly selectedRouteIndex?: number;
+  readonly onSelectAlternative?: (index: number) => void;
+  readonly visitorPosition?: VisitorPositionOverlay | null;
+  readonly headingUp?: boolean;
+  readonly followVisitor?: boolean;
+  readonly onFollowCancel?: () => void;
+  readonly scaleMetresPerUnit?: number | null;
+  readonly showCompass?: boolean;
   readonly routePulse: number;
   readonly compilePulse: number;
   readonly teams?: readonly Team[];
@@ -156,6 +175,15 @@ export function VenueCanvas({
   suppressedFaces,
   activeRoute,
   previousRoute,
+  alternativeRoutes = [],
+  selectedRouteIndex = 0,
+  onSelectAlternative,
+  visitorPosition = null,
+  headingUp = false,
+  followVisitor = false,
+  onFollowCancel,
+  scaleMetresPerUnit = null,
+  showCompass = false,
   routePulse,
   compilePulse,
   teams = [],
@@ -185,6 +213,15 @@ export function VenueCanvas({
   useEffect(() => {
     setView(baseBounds);
   }, [baseBounds.x, baseBounds.y, baseBounds.w, baseBounds.h]);
+
+  useEffect(() => {
+    if (!followVisitor || !visitorPosition) return;
+    setView((prev) => ({
+      ...prev,
+      x: visitorPosition.point.x - prev.w / 2,
+      y: visitorPosition.point.y - prev.h / 2,
+    }));
+  }, [followVisitor, visitorPosition?.point.x, visitorPosition?.point.y]);
 
   useEffect(() => {
     if (tool !== 'edge') setEdgeDraftFrom(null);
@@ -246,6 +283,7 @@ export function VenueCanvas({
         setIsPanning(true);
         panOriginRef.current = { clientX: e.clientX, clientY: e.clientY, viewX: view.x, viewY: view.y };
         e.currentTarget.setPointerCapture(e.pointerId);
+        onFollowCancel?.();
         if (onBg && tool === 'select') onSelect({ kind: 'none' });
         return;
       }
@@ -255,7 +293,7 @@ export function VenueCanvas({
         onAddNode(activeFloorIds[0], Math.round(pt.x / 10) * 10, Math.round(pt.y / 10) * 10);
       }
     },
-    [activeFloorIds, clientToSvg, interactive, onAddNode, onSelect, tool, view],
+    [activeFloorIds, clientToSvg, interactive, onAddNode, onFollowCancel, onSelect, tool, view],
   );
 
   const handlePointerMove = useCallback(
@@ -388,6 +426,46 @@ export function VenueCanvas({
 
   const activeRouteSegments = useMemo(() => computeRouteSegments(activeRoute), [activeRoute, computeRouteSegments]);
   const prevRouteSegments = useMemo(() => computeRouteSegments(previousRoute), [previousRoute, computeRouteSegments]);
+  const altRouteRender = useMemo(() => {
+    if (alternativeRoutes.length <= 1) return [];
+    const activeEdges = new Set<EdgeId>(activeRoute && activeRoute.status === 'found' ? activeRoute.edgeIds : []);
+    return alternativeRoutes
+      .map((alt, index) => {
+        if (index === selectedRouteIndex) return null;
+        const segments = computeRouteSegments(alt);
+        if (segments.length === 0) return null;
+        let labelPt: DiagramPoint | null = null;
+        for (let i = 0; i < alt.edgeIds.length; i += 1) {
+          const eid = alt.edgeIds[i]!;
+          if (activeEdges.has(eid)) continue;
+          const edge = model.edges.get(eid);
+          const fromN = model.nodes.get(alt.nodeIds[i]!);
+          const toN = model.nodes.get(alt.nodeIds[i + 1]!);
+          if (!edge || !fromN || !toN) continue;
+          if (!floorIdSet.has(fromN.floorId) || !floorIdSet.has(toN.floorId)) continue;
+          labelPt = polylineMidpoint(edgePolyline(edge, model.nodes.get(edge.from)!, model.nodes.get(edge.to)!)).point;
+          break;
+        }
+        return { index, label: index === 0 ? 'BEST' : `ALT ${index + 1}`, segments, labelPt };
+      })
+      .filter((item): item is { index: number; label: string; segments: { d: string; length: number; edgeId: EdgeId }[]; labelPt: DiagramPoint | null } => item !== null);
+  }, [activeRoute, alternativeRoutes, computeRouteSegments, floorIdSet, model, selectedRouteIndex]);
+
+  const mapRotation =
+    headingUp && visitorPosition && typeof visitorPosition.heading === 'number' && Number.isFinite(visitorPosition.heading)
+      ? -visitorPosition.heading
+      : 0;
+  const rotOrigin = visitorPosition?.point ?? { x: view.x + view.w / 2, y: view.y + view.h / 2 };
+
+  const scaleBar = useMemo(() => {
+    if (!scaleMetresPerUnit || !Number.isFinite(scaleMetresPerUnit) || scaleMetresPerUnit <= 0) return null;
+    const targetUnits = view.w * 0.16;
+    const rawMetres = targetUnits * scaleMetresPerUnit;
+    const niceSteps = [5, 10, 20, 25, 50, 100, 200, 500];
+    const metres = niceSteps.find((s) => s >= rawMetres * 0.6) ?? Math.round(rawMetres / 10) * 10;
+    const units = metres / scaleMetresPerUnit;
+    return { metres, units };
+  }, [scaleMetresPerUnit, view.w]);
 
   const routeOriginNodeId = (() => {
     if (!activeRoute || activeRoute.status === 'failed') return null;
@@ -602,6 +680,7 @@ export function VenueCanvas({
           />
         </g>
 
+        <g transform={mapRotation !== 0 ? `rotate(${mapRotation} ${rotOrigin.x} ${rotOrigin.y})` : undefined}>
         <g key={activeFloorIds.join(',')} className={animClass}>
           {/* Building footprints */}
           {event.venue.buildings.map((b) => {
@@ -752,10 +831,10 @@ export function VenueCanvas({
                       </text>
                     </g>
                   )}
-                  {!isClosed && isUnknownSF && (
+                  {!isClosed && isUnknownSF && !compact && (
                     <g transform={`translate(${mid.point.x}, ${mid.point.y})`}>
                       <rect x="-34" y="-19" width="68" height="14" rx="2" fill="#F3E6CE" stroke="#8A560C" strokeWidth="1" />
-                      <text x="0" y="-9.5" textAnchor="middle" fontSize="7.5" fontFamily="IBM Plex Mono, monospace" fontWeight="700" fill="#6F4407">
+                      <text x="0" y="-9.5" textAnchor="middle" fontSize="7.5" fontFamily="SFMono-Regular, Consolas, monospace" fontWeight="700" fill="#6F4407">
                         ? UNVERIFIED
                       </text>
                     </g>
@@ -778,6 +857,44 @@ export function VenueCanvas({
               strokeLinejoin="round"
               pointerEvents="none"
             />
+          ))}
+
+          {/* Subdued Alternative Routes (selectable) */}
+          {altRouteRender.map((alt) => (
+            <g
+              key={`alt-${alt.index}`}
+              data-testid={`map-alt-route-${alt.index}`}
+              style={{ cursor: onSelectAlternative ? 'pointer' : 'default' }}
+              onClick={(e) => {
+                if (!onSelectAlternative) return;
+                e.stopPropagation();
+                onSelectAlternative(alt.index);
+              }}
+            >
+              {alt.segments.map((seg, i) => (
+                <g key={`alt-seg-${alt.index}-${i}-${seg.edgeId}`}>
+                  <path d={seg.d} fill="none" stroke="transparent" strokeWidth="18" strokeLinecap="round" />
+                  <path d={seg.d} fill="none" stroke="#FFFFFF" strokeWidth="7.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.88" />
+                  <path
+                    d={seg.d}
+                    fill="none"
+                    stroke="#6B665D"
+                    strokeWidth="3.2"
+                    strokeDasharray="7 5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </g>
+              ))}
+              {alt.labelPt && (
+                <g transform={`translate(${alt.labelPt.x}, ${alt.labelPt.y})${mapRotation !== 0 ? ` rotate(${-mapRotation})` : ''}`}>
+                  <rect x="-22" y="-9" width="44" height="17" rx="2" fill="#F9F6F0" stroke="#6B665D" strokeWidth="1.2" />
+                  <text x="0" y="2.8" textAnchor="middle" fontSize="7.5" fontFamily="SFMono-Regular, Consolas, monospace" fontWeight="700" fill="#46433C">
+                    {alt.label}
+                  </text>
+                </g>
+              )}
+            </g>
           ))}
 
           {/* Active Route Trace Ribbon */}
@@ -924,9 +1041,10 @@ export function VenueCanvas({
                   {firstDest && (
                     <text
                       y={node.kind === 'entrance' ? 21 : 20}
+                      transform={mapRotation !== 0 ? `rotate(${-mapRotation} 0 ${node.kind === 'entrance' ? 21 : 20})` : undefined}
                       textAnchor="middle"
                       fontSize="9.2"
-                      fontFamily="IBM Plex Sans, sans-serif"
+                      fontFamily="Helvetica Neue, Helvetica, Arial, sans-serif"
                       fontWeight="700"
                       fill={isDest ? '#B83C29' : '#24231F'}
                       paintOrder="stroke"
@@ -1097,7 +1215,80 @@ export function VenueCanvas({
               <circle r="4.5" fill={walkRender.isAtFailure ? '#B83C29' : '#295944'} />
             </g>
           )}
+          {/* Device-local outdoor visitor position puck */}
+          {visitorPosition && (() => {
+            const pStatus = visitorPosition.status ?? 'matched';
+            const puckColor =
+              pStatus === 'arrived'
+                ? '#295944'
+                : pStatus === 'off-route'
+                  ? '#B83C29'
+                  : pStatus === 'uncertain'
+                    ? '#8A560C'
+                    : '#24231F';
+            const haloRadius =
+              visitorPosition.accuracyMetres != null &&
+              visitorPosition.pixelsPerMetre != null &&
+              Number.isFinite(visitorPosition.accuracyMetres) &&
+              visitorPosition.pixelsPerMetre > 0
+                ? Math.max(10, Math.min(180, visitorPosition.accuracyMetres * visitorPosition.pixelsPerMetre))
+                : null;
+            const hasHeading = typeof visitorPosition.heading === 'number' && Number.isFinite(visitorPosition.heading);
+            return (
+              <g
+                data-testid="map-visitor-position"
+                data-status={pStatus}
+                transform={`translate(${visitorPosition.point.x}, ${visitorPosition.point.y})`}
+                pointerEvents="none"
+              >
+                {haloRadius !== null && (
+                  <circle r={haloRadius} fill={puckColor} fillOpacity="0.11" stroke={puckColor} strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="3 3" />
+                )}
+                {hasHeading && (
+                  <g transform={`rotate(${visitorPosition.heading})`}>
+                    <path d="M 0 0 L -11 -28 A 30 30 0 0 1 11 -28 Z" fill={puckColor} fillOpacity="0.22" />
+                  </g>
+                )}
+                <circle r="10.5" fill="#FFFFFF" stroke={puckColor} strokeWidth="2.8" />
+                <circle r="4.5" fill={puckColor} />
+                {visitorPosition.label && (
+                  <g transform={`translate(0, -18)${mapRotation !== 0 ? ` rotate(${-mapRotation})` : ''}`}>
+                    <rect x={-(visitorPosition.label.length * 3.1 + 8)} y="-11" width={visitorPosition.label.length * 6.2 + 16} height="14" rx="2" fill={puckColor} />
+                    <text x="0" y="-1" textAnchor="middle" fontSize="7.2" fontFamily="SFMono-Regular, Consolas, monospace" fontWeight="700" fill="#FFFFFF">
+                      {visitorPosition.label}
+                    </text>
+                  </g>
+                )}
+              </g>
+            );
+          })()}
         </g>
+        </g>
+
+        {/* Optional metric scale bar (only when fitMap succeeded) */}
+        {scaleBar && (
+          <g transform={`translate(${sheetX + 14}, ${sheetY + sheetH - 26})`} pointerEvents="none">
+            <rect x="-4" y="-14" width={Math.max(54, scaleBar.units + 12)} height="22" rx="1" fill="#F9F6F0" fillOpacity="0.92" stroke="#24231F" strokeWidth="0.9" />
+            <path d={`M 2 1 L 2 4 L ${2 + scaleBar.units} 4 L ${2 + scaleBar.units} 1`} fill="none" stroke="#24231F" strokeWidth="1.6" />
+            <text x={2 + scaleBar.units / 2} y="-3" textAnchor="middle" fontSize="8" fontFamily="SFMono-Regular, Consolas, monospace" fontWeight="700" fill="#24231F">
+              {scaleBar.metres} m
+            </text>
+          </g>
+        )}
+
+        {/* Optional compass rose (rotates cleanly with heading-up) */}
+        {showCompass && (
+          <g transform={`translate(${sheetX + sheetW - 28}, ${sheetY + 28})`} pointerEvents="none">
+            <circle r="17" fill="#F9F6F0" fillOpacity="0.94" stroke="#24231F" strokeWidth="1.1" />
+            <g transform={mapRotation !== 0 ? `rotate(${mapRotation})` : undefined}>
+              <path d="M 0 -11 L 4 2 L 0 -1 L -4 2 Z" fill="#B83C29" />
+              <path d="M 0 11 L 4 2 L 0 -1 L -4 2 Z" fill="#D8D2C6" stroke="#24231F" strokeWidth="0.6" />
+              <text x="0" y="-12.5" textAnchor="middle" fontSize="6.5" fontFamily="SFMono-Regular, Consolas, monospace" fontWeight="700" fill="#24231F">
+                N
+              </text>
+            </g>
+          </g>
+        )}
 
         {/* Bottom-right architectural cartouche */}
         {!compact && (

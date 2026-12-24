@@ -32,7 +32,7 @@ export interface Distances {
  * Cost and edge count combined into one exact integer: cost * (nodes + 1) + edges. A
  * shortest path has fewer edges than there are nodes, so the count never spills over.
  */
-function weightOf(edge: NavigationEdge, { model }: Network): number {
+export function weightOf(edge: NavigationEdge, { model }: Network): number {
   return edge.cost * (model.nodes.size + 1) + 1;
 }
 

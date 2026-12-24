@@ -1,10 +1,11 @@
 import type { EventConfig } from './event';
+import type { GeographyDocument } from './geography';
 import type { SignagePlan } from './signage';
 import type { Team, TeamPass } from './team';
 import type { IsoDateTime } from './units';
 import type { ValidationIssue } from './validation';
 
-/* The three JSON documents WAYMARK reads and writes. They hold source data only;
+/* The JSON documents WAYMARK reads and writes. A fourth, optional one is in geography.ts. They hold source data only;
  * computed results are always recomputed. */
 
 export type PublicationState =
@@ -51,7 +52,7 @@ export interface TeamPassDocument {
   readonly pass: TeamPass;
 }
 
-export type WaymarkDocument = ProjectDocument | PublishedEventDocument | TeamPassDocument;
+export type WaymarkDocument = ProjectDocument | PublishedEventDocument | TeamPassDocument | GeographyDocument;
 export type DocumentFormat = WaymarkDocument['format'];
 
 /**

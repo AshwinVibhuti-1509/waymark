@@ -42,6 +42,10 @@ export type ValidationCode =
   | 'step-free-contradiction'
   | 'invalid-time-range'
   | 'real-person-in-demonstration'
+  /* An outdoor node has no verified coordinates, so positions cannot be matched. */
+  | 'missing-coordinates'
+  /** Too far from the rest, or farther apart than the measured walking distance. */
+  | 'implausible-coordinates'
   /* Usable, but probably not intended. */
   /** The override no longer fits the venue. The compiler ignores it. */
   | 'stale-override'

@@ -36,12 +36,12 @@
   --font-sans: 'Helvetica Neue', Helvetica, Arial, system-ui, -apple-system, sans-serif;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', ui-monospace, monospace;
 
-  /* Radii & Hairlines */
-  --radius-xs: 2px;
-  --rule: 1px solid var(--concrete);
-  --rule-strong: 1px solid var(--concrete-strong);
-  --rule-ink: 1px solid var(--ink);
-  --rule-heavy: 2px solid var(--ink);
+  /* Radii & Hairlines (unified architectural warmth across Atlas, Go, and Studio) */
+  --radius-xs: 6px;
+  --rule: 1px solid rgba(36, 35, 31, 0.12);
+  --rule-strong: 1px solid rgba(36, 35, 31, 0.22);
+  --rule-ink: 1px solid rgba(36, 35, 31, 0.34);
+  --rule-heavy: 1.5px solid var(--ink);
 
   /* Accessible touch target floor */
   --tap-min: 44px;

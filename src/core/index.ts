@@ -16,5 +16,8 @@ export * from './signage';
 export * from './coverage';
 export * from './disruption';
 export * from './documents';
+export * from './geography';
+export * from './navigation';
+export * from './campus';
 export * from './validation';
 export * from './explain';

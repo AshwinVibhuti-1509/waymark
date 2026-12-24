@@ -30,37 +30,34 @@ test('RVCE directory isolates every unverified connection from event navigation'
   expect(parseProject(raw).ok).toBe(false);
   expect(parsePublishedEvent(raw).ok).toBe(false);
   const events: string[] = [];
-  page.on('request', (request) => {
+  page.on('request', request => {
     if (request.url().includes('/events/')) events.push(request.url());
   });
   await page.goto('/');
   await page.locator('a[href="#/explore"]').click();
-  await expect(page.locator('main')).toContainText(/directory-only.*routes unverified/i);
-  const cards = page.locator('.landmark-card');
-  await expect(cards).toHaveCount(14);
-  const details = page.getByRole('region', { name: 'Selected landmark details' });
-  for (const card of await cards.all()) {
-    const name = await card.locator('h3').innerText();
-    const action = card.getByRole('button', { name: 'Details' });
-    // Keep the actual hit point below the sticky search and mode navigation.
-    await action.evaluate((element) => element.scrollIntoView({ block: 'center', inline: 'nearest' }));
-    await action.click({ timeout: 5000 });
-    await expect(details).toContainText(name);
-    await expect(details).toContainText(/unavailable.*survey required/i);
-    await expect(
-      page.locator('[data-testid="route-steps"],.go-step-card, a[href*="/at/"]:not([href*="kinetica-2027"])'),
-    ).toHaveCount(0);
-    await expect(page.getByRole('button', { name: /navigate|directions|start route/i })).toHaveCount(0);
+  // The archived directory is not a routing source. Walk every current public selection.
+  await page.getByRole('button',{name:'All 25 places'}).click();
+  const names = await page.locator('.atlas-list-name').allTextContents();
+  expect(new Set(names).size).toBe(25);
+  expect(names.join('|')).not.toMatch(/hostel|bank|security cabin|central library|rv university/i);
+  const details = page.getByRole('region',{name:'Selected campus destination'});
+  for (const name of names) {
+    await page.locator('.atlas-list-row').filter({has:page.getByText(name,{exact:true})}).first().click();
+    await expect(details.getByRole('heading')).toHaveText(name);
+    await expect(page.locator('#atlas-origin option')).toHaveCount(25);
+    await expect(page.locator('[data-testid="route-steps"],.go-step-card,.route-trace-anim')).toHaveCount(0);
+    await expect(page.getByRole('button',{name:/use my location/i})).toHaveCount(0);
+    await details.getByRole('button',{name:'Campus',exact:true}).click();
   }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  const search = page.getByRole('searchbox');
-  await search.fill('Pattanagere');
-  await expect(cards.first()).toContainText('Pattanagere');
-  await expect(page.locator('main')).toContainText('Confirmed step-free edges: 0');
-  await expect(page.locator('main')).toContainText(/separate fictional/i);
+  const search = page.getByLabel('Search RVCE buildings and landmarks');
+  for (const term of ['Pattanagere','Kotak','Central Library','RV University','Hostel','Green House']) {
+    await search.fill(term);
+    await expect(page.getByRole('listbox')).toContainText('No matches');
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(events).toEqual([]);
-  await page.screenshot({ path: test.info().outputPath('directory.png') });
 });
+
 test('manual steps progress only by user action and reset on invalid scan', async ({ page }) => {
   await page.goto('/#/go/kinetica-2027/at/cp-registration');
   await page.getByRole('button', { name: 'Start Navigation' }).click();

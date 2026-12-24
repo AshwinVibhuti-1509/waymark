@@ -96,4 +96,5 @@ SignDifference unchanged | modified | required | obsolete
 ## Backend
 
 Mode A only: static site, browser storage, files. Events reach other devices as
-`public/events/{eventId}.json` in the deployment. No accounts, no syncing, no location.
+`public/events/{eventId}.json` in the deployment. No accounts, no syncing. The optional use of a
+visitor's own location stays on their device: `docs/NAVIGATION.md`.

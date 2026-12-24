@@ -3,6 +3,7 @@ import {
   ID_PATTERN,
   LIMITS,
   type EventConfig,
+  type GeographyDocument,
   type ProjectDocument,
   type PublishedEventDocument,
   type TeamPassDocument,
@@ -98,6 +99,11 @@ const change = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('move-activity'), activityId: id(), destinationId: id() }),
 ]);
 
+const origin = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('demonstration'), notice: text.min(1) }),
+  z.strictObject({ kind: z.literal('organizer') }),
+]);
+
 const event = z.strictObject({
   schemaVersion: z.literal(1),
   id: id(),
@@ -106,10 +112,7 @@ const event = z.strictObject({
   timeZone,
   startsAt: instant,
   endsAt: instant,
-  origin: z.discriminatedUnion('kind', [
-    z.strictObject({ kind: z.literal('demonstration'), notice: text.min(1) }),
-    z.strictObject({ kind: z.literal('organizer') }),
-  ]),
+  origin,
   venue,
   destinations: list(
     z.strictObject({
@@ -214,6 +217,31 @@ export const teamPassSchema = z.strictObject({
   schemaVersion: z.literal(1),
   pass: z.strictObject({ eventId: id(), team }),
 }) satisfies z.ZodType<Unbranded<TeamPassDocument>> as unknown as z.ZodType<TeamPassDocument>;
+
+const geoPoint = z.strictObject({
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
+});
+
+export const geographySchema = z.strictObject({
+  format: z.literal('waymark.geography'),
+  schemaVersion: z.literal(1),
+  eventId: id(),
+  origin,
+  nodes: list(
+    z.strictObject({
+      nodeId: id(),
+      position: geoPoint,
+      accuracy: measurement,
+      verification: z.discriminatedUnion('status', [
+        z.strictObject({ status: z.literal('verified'), basis: text.min(1) }),
+        z.strictObject({ status: z.literal('unverified') }),
+      ]),
+    }),
+    LIMITS.nodes,
+  ),
+  edges: list(z.strictObject({ edgeId: id(), bends: list(geoPoint, LIMITS.outlinePoints) }), LIMITS.edges),
+}) satisfies z.ZodType<Unbranded<GeographyDocument>> as unknown as z.ZodType<GeographyDocument>;
 
 /** The same structure with branded ids widened to string. */
 type Unbranded<T> = T extends string

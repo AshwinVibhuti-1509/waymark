@@ -1,0 +1,70 @@
+{
+  "basis": "Names and what stands where: the project owner, 24 December 2026. Outlines: OpenStreetMap. No path to these places is confirmed, so they are shown and can be found, but get no directions.",
+  "landmarks": [
+    {
+      "id": "mechanical-pg",
+      "name": "Mechanical Engineering PG Building",
+      "label": "MECH PG",
+      "kind": "academic",
+      "osm": ["way/133001682"],
+      "aliases": ["Mechanical Dept", "Postgraduate"],
+      "note": "Between the Admin Block and the Design Thinking Huddle."
+    },
+    {
+      "id": "ai-ml",
+      "name": "AI & ML Dept",
+      "label": "AI & ML",
+      "kind": "academic",
+      "osm": ["way/132995521"],
+      "aliases": ["AIML", "Artificial Intelligence and Machine Learning"],
+      "note": "Behind the Biotech Quadrangle, the building farther from the road."
+    },
+    {
+      "id": "mca",
+      "name": "MCA Dept",
+      "label": "MCA",
+      "kind": "academic",
+      "osm": ["way/1341013548"],
+      "aliases": ["Master of Computer Applications"],
+      "note": "Behind the Biotech Quadrangle, the building nearer the road. OpenStreetMap calls it AIML; the name MCA comes from the project's author."
+    },
+    {
+      "id": "central-computing-hub",
+      "name": "Central Computing Hub",
+      "label": "COMPUTING HUB",
+      "kind": "academic",
+      "osm": ["way/1286468181", "way/1313422260"],
+      "aliases": ["CCH"],
+      "note": "Opposite the Food Court (Big Mingos)."
+    },
+    {
+      "id": "mm-foods",
+      "name": "MM Foods",
+      "label": "MM FOODS",
+      "kind": "food",
+      "osm": ["way/133052269"],
+      "aliases": [],
+      "note": "In front of the Chemical Engineering Dept. Not the same as MM Café or Mingos Café."
+    },
+    {
+      "id": "mm-cafe",
+      "name": "MM Café",
+      "label": "MM CAFÉ",
+      "kind": "food",
+      "osm": ["way/1467210439"],
+      "aliases": ["MM Cafe"],
+      "note": "In front of the ISE & Aerospace Dept. OpenStreetMap calls it MM Foods; the name MM Café comes from the project's author."
+    },
+    {
+      "id": "nursery",
+      "name": "Nursery",
+      "label": "NURSERY",
+      "kind": "services",
+      "osm": [],
+      "inFrontOf": "way/1313422260",
+      "aliases": [],
+      "note": "In front of the Central Computing Hub. The position is approximate: OpenStreetMap does not show the nursery."
+    }
+  ],
+  "residential": { "label": "HOSTELS", "osm": "relation/17634694" }
+}

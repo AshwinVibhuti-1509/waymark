@@ -1,0 +1,11 @@
+{
+  "id": "synthetic-campus",
+  "name": "Synthetic Campus",
+  "timeZone": "UTC",
+  "startsAt": "2027-01-01T09:00:00Z",
+  "endsAt": "2027-01-01T18:00:00Z",
+  "origin": {
+    "kind": "demonstration",
+    "notice": "Invented campus for testing."
+  }
+}

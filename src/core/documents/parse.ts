@@ -2,6 +2,7 @@ import type { z } from 'zod';
 import {
   LIMITS,
   type DocumentFormat,
+  type GeographyDocument,
   type ParseResult,
   type ProjectDocument,
   type PublishedEventDocument,
@@ -10,7 +11,7 @@ import {
   type ValidationIssue,
   type WaymarkDocument,
 } from '../../contracts';
-import { projectSchema, publishedEventSchema, shapeIssues, teamPassSchema } from '../validation/schema';
+import { geographySchema, projectSchema, publishedEventSchema, shapeIssues, teamPassSchema } from '../validation/schema';
 import { checkEvent, checkProject, checkTeamPass } from '../validation/semantics';
 
 /** The only ways to turn outside text into a document. */
@@ -24,6 +25,11 @@ export function parsePublishedEvent(text: string): ParseResult<PublishedEventDoc
 
 export function parseTeamPass(text: string): ParseResult<TeamPassDocument> {
   return parse(text, 'waymark.team-pass', teamPassSchema, checkTeamPass);
+}
+
+/** References to the event are checked by `buildGeoModel`, which has the event at hand. */
+export function parseGeography(text: string): ParseResult<GeographyDocument> {
+  return parse(text, 'waymark.geography', geographySchema, () => []);
 }
 
 function parse<D extends WaymarkDocument>(

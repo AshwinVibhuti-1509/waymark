@@ -1,0 +1,10 @@
+{
+  "id": "rvce-campus",
+  "name": "RVCE Campus",
+  "timeZone": "Asia/Kolkata",
+  "startsAt": "",
+  "endsAt": "",
+  "origin": {
+    "kind": "organizer"
+  }
+}

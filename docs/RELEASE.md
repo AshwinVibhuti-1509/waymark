@@ -7,7 +7,19 @@
   that lead to this address, and all six checkpoint links on a fresh emulated phone. The script and
   style files are byte for byte those of the verified local build.
 
-The navigation extension stays on `wm-navigation` and is not part of it.
+## Version 1.1.0
+
+Adds the RVCE campus map with directions, alternative routes and the optional use of the phone's own
+location. Fill in after the deployment: date, deployment number, and what was checked on the live
+site.
+
+- The map needs its credit "© OpenStreetMap contributors", linked, on every screen that shows it.
+- The development branches stay private: their history contains a layout drawn by someone else.
+  Everything reaches `main` as one commit. Before pushing, check that this prints nothing:
+
+```powershell
+git rev-list --objects main | Select-String "rvce-schematic-project|wm-05x"
+```
 
 ## Publishing the source
 
@@ -51,21 +63,25 @@ npm.cmd run preview -- --port 4180 --strictPort
 node examples/check-release.mjs http://localhost:4180/
 ```
 
-Expected: 291 unit and integration tests, 78 browser tests, 134 PDF pages with 28 QR codes, and
-eight lines saying `ok`.
+`verify` does not include the browser tests for the phone's own location and the campus import:
+
+```powershell
+npm.cmd run test:browser -- --config tests/navigation.config.ts
+```
+
+Expected: 580 unit and integration tests, 88 and 30 browser tests, 134 PDF pages with 28 QR codes,
+and eight lines saying `ok`.
 
 ## GitHub, after the owner says yes
 
-The competition requires a public repository. Push only `main` and the tag.
+The competition requires a public repository. It exists since 24 December 2026:
+<https://github.com/AshwinVibhuti-1509/waymark>. Push only `main` and the tag, never all branches.
 
-```powershell
-gh repo create waymark --public --source . --remote origin --homepage https://waymark-seven-zeta.vercel.app
-```
 ```powershell
 git push origin main
 ```
 ```powershell
-git push origin v1.0.0-rc.1
+git tag v1.1.0; git push origin v1.1.0
 ```
 
 ## Vercel

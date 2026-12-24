@@ -163,6 +163,52 @@
   line-height: 1.45;
 }
 
+.explore-canvas-box {
+  height: 300px;
+  width: 100%;
+  background: var(--paper-sunk);
+  border-bottom: var(--rule);
+}
+
+.explore-graph-controls {
+  padding: 12px;
+  background: var(--paper-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.explore-route-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.explore-import-panel {
+  background: var(--paper-raised);
+  border: var(--rule-strong);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.explore-import-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.explore-import-body .grid-2 {
+  min-width: 0;
+}
+
+.explore-import-body .btn {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 @media (max-width: 860px) {
   .explore-grid {
     grid-template-columns: 1fr;

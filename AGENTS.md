@@ -80,4 +80,6 @@ The organizers will reject it, and so do we.
 - Team data never goes into `EventConfig`, a published event, a URL or a QR code.
 - Hiding something in the interface is not authorization. Say "stored in this browser",
   not "private" or "secure".
-- No tracking, analytics, location access, secrets or real participants' data.
+- No tracking, analytics, secrets or real participants' data.
+- Location (WM-03N): only in Go, only after the attendee asks for it, only through
+  `matchPosition` and `updateProgress`. Never store it, log it, put it in a URL or send it.

@@ -1,0 +1,11 @@
+{
+  "id": "rvce-campus",
+  "name": "RVCE Campus",
+  "description": "Paths walked by the project's author. Map data © OpenStreetMap contributors (ODbL). Directions end beside a building, not at its door. Distances are not measured. Step-free access is not checked.",
+  "timeZone": "Asia/Kolkata",
+  "startsAt": "2026-12-24T00:00:00+05:30",
+  "endsAt": "2027-12-24T00:00:00+05:30",
+  "origin": {
+    "kind": "organizer"
+  }
+}
