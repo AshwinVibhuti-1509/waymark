@@ -11,3 +11,4 @@ word for word in `prompts/`.
 | 2026-12-24 | ChatGPT | Supervisory architecture role, as described in mandate WM-00 | | |
 | 2026-12-24 | Claude Code (Claude Opus 5.6) | WM-00: contracts, validation, document handling, venue geometry, baseline app, tests and documentation | Supplied the mandate and directives | `wm00-baseline` |
 | 2026-12-24 | Claude Code (Claude Opus 5.6) | WM-01E: routing, sign compiler, coverage check, disruption comparison, browser storage, their tests, examples and integration guides | Supplied the directives | branch `wm-engine` |
+| 2026-12-24 | Claude Code (Claude Opus 5.6) | WM-02E: test of the six demonstration scenarios, release check script, review of the interface's use of the engine, release guide | Supplied the mandate | branch `wm-engine` |

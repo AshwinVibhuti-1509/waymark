@@ -1,5 +1,7 @@
 # Integration checklist
 
+The order of the final merges, the checks and the deployment is in `docs/RELEASE.md`.
+
 ## Verify the engine on its own
 
 In the `WAYMARK-ENGINE` worktree, on branch `wm-engine`:
@@ -27,9 +29,9 @@ $env:CONFORMANCE_PROJECT = "src/demo/waymark-demo-project.json"; npx.cmd vitest 
 If `examples/outputs.json` differs, the engine's answers changed. Record new ones with
 `npm.cmd run examples` only after confirming that the change is intended.
 
-## Merge the engine into main (Codex, once authorized)
+## Merges into main
 
-- [ ] `git merge wm-engine` on `main`, then `npm.cmd ci` and `npm.cmd run verify`
+- [x] Engine and demonstration merged at `161c18b`
 - [ ] `AI_DISCLOSURE.md` conflicts when several branches append a row: keep every row
 - [ ] Replace the text in `src/app/App.tsx` that says routing and signage do not exist
 
@@ -42,12 +44,12 @@ If `examples/outputs.json` differs, the engine's answers changed. Record new one
 - [ ] `turn: null`, `not-measured` and unknown step-free status each have a visible treatment
 - [ ] The demonstration notice shows in both modes
 
-## Gemini, branch `wm-01d/deliverables`
+## Demonstration
 
-- [ ] `demoProject` in `src/demo/index.ts` returns the project's text
-- [ ] The conformance suite passes on the project file
-- [ ] The project includes a missing sign (an override in `plan.overrides`)
-- [ ] The published event is at `public/events/kinetica-2027.json`
+- [x] `demoProject` in `src/demo/index.ts` returns the project's text
+- [x] The conformance suite passes on the project file
+- [x] The six scenarios run on the engine (`src/core/__tests__/demo-scenarios.test.ts`)
+- [ ] The published event is at `public/events/kinetica-2027.json` (Antigravity)
 
 ## Codex
 
